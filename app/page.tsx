@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, BookOpen, Check, ChefHat, Clock3, Heart, Menu, Search, X, Utensils, Wheat, CakeSlice, CupSoda, Salad, CookingPot, Printer, Users, BookmarkCheck, Flame, Soup, Wrench, House, Copy, Camera } from 'lucide-react'
 import { recipes, categories, tags, withBase, type Ingredient, type Recipe } from '@/lib/recipes'
 import { useFavorites } from '@/lib/favorites'
+import { CookMode } from './cook-mode'
 import './recipe-print.css'
 
 const quickTags = ['Instant Pot', 'Oven', 'Kid-Friendly', 'Quick', 'Make-Ahead']
@@ -53,6 +54,7 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
   const { has, toggle, count: favCount } = useFavorites()
   const saved = has(recipe.slug)
   const [copied, setCopied] = useState(false)
+  const [cooking, setCooking] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const allIngredientsChecked = checked.length === recipe.ingredients.length
   const servingsLabel = recipe.category === 'Home & Non-Food' ? 'bottle' : recipe.category === 'Techniques & Skills' ? 'batch' : recipe.servings === 1 ? 'serving' : 'servings'
@@ -160,8 +162,9 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
               </li>)}
             </ul>
           </section>}
+          {cooking && <CookMode recipe={recipe} groups={ingredientGroups} checked={checked} onToggle={toggleIngredient} onClose={() => setCooking(false)} />}
           <section className="step-by-step no-print mx-auto mt-12 max-w-3xl">
-            <div className="mb-6"><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">{hasGuide ? 'See it in action' : 'From start to finish'}</p><h2 className="mt-2 font-serif text-3xl sm:text-4xl">{hasGuide ? 'Step by step' : 'Directions'}</h2>{hasGuide && <button type="button" onClick={() => document.getElementById('recipe-card')?.scrollIntoView({ behavior: 'smooth' })} className="mt-3 inline-block text-sm font-semibold text-primary underline-offset-4 hover:underline">Jump to recipe card ↓</button>}</div>
+            <div className="mb-6"><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">{hasGuide ? 'See it in action' : 'From start to finish'}</p><h2 className="mt-2 font-serif text-3xl sm:text-4xl">{hasGuide ? 'Step by step' : 'Directions'}</h2><div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">{recipe.steps.length > 0 && <button type="button" onClick={() => setCooking(true)} className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"><ChefHat className="size-4" />Cook mode</button>}{hasGuide && <button type="button" onClick={() => document.getElementById('recipe-card')?.scrollIntoView({ behavior: 'smooth' })} className="inline-block text-sm font-semibold text-primary underline-offset-4 hover:underline">Jump to recipe card ↓</button>}</div></div>
             <ol>
               {recipe.steps.map((step, index) => <li key={step.title} className="step-photo-item border-b border-border py-7 first:pt-0 last:border-b-0">
                 <div className="flex gap-4">
