@@ -2432,7 +2432,7 @@
   },
   {
     "slug": "homemade-cocktail-sauce",
-    "photo": "",
+    "photo": "/images/homemade-cocktail-sauce-photo-3.jpg",
     "difficulty": "Easy",
     "servings": null,
     "tags": [
@@ -2481,11 +2481,23 @@
     "steps": [
       {
         "title": "Mix",
-        "text": "Stir all ingredients together in a bowl until smooth."
+        "text": "Stir all ingredients together in a bowl until smooth.",
+        "photos": [
+          {
+            "src": "/images/homemade-cocktail-sauce-photo-1.jpg",
+            "caption": "Mix"
+          }
+        ]
       },
       {
         "title": "Chill",
-        "text": "Refrigerate briefly before serving."
+        "text": "Refrigerate briefly before serving.",
+        "photos": [
+          {
+            "src": "/images/homemade-cocktail-sauce-photo-2.jpg",
+            "caption": "Chill"
+          }
+        ]
       }
     ],
     "tips": [
@@ -2907,7 +2919,7 @@
   },
   {
     "slug": "frozen-yogurt-bark",
-    "photo": "",
+    "photo": "/images/frozen-yogurt-bark-photo-4.jpg",
     "difficulty": "Easy",
     "servings": null,
     "tags": [
@@ -2947,15 +2959,33 @@
     "steps": [
       {
         "title": "Mix",
-        "text": "Mix Greek yogurt with frozen fruit and a drizzle of honey if using."
+        "text": "Mix Greek yogurt with frozen fruit and a drizzle of honey if using.",
+        "photos": [
+          {
+            "src": "/images/frozen-yogurt-bark-photo-1.jpg",
+            "caption": "Mix"
+          }
+        ]
       },
       {
         "title": "Spread",
-        "text": "Spread onto a baking sheet lined with parchment."
+        "text": "Spread onto a baking sheet lined with parchment.",
+        "photos": [
+          {
+            "src": "/images/frozen-yogurt-bark-photo-2.jpg",
+            "caption": "Spread"
+          }
+        ]
       },
       {
         "title": "Freeze and break",
-        "text": "Freeze until solid, then break into pieces."
+        "text": "Freeze until solid, then break into pieces.",
+        "photos": [
+          {
+            "src": "/images/frozen-yogurt-bark-photo-3.jpg",
+            "caption": "Freeze and break"
+          }
+        ]
       }
     ]
   },
