@@ -1,0 +1,108 @@
+@media print {
+  @page { margin: 16mm; }
+
+  body,
+  .recipe-page {
+    background: #ffffff !important;
+    color: #211f1b !important;
+    color-scheme: light !important;
+    --background: #ffffff;
+    --foreground: #211f1b;
+    --card: #ffffff;
+    --card-foreground: #211f1b;
+    --primary: #993c1d;
+    --primary-foreground: #ffffff;
+    --muted: #f4f2ed;
+    --muted-foreground: #504b43;
+    --border: #d8d4cc;
+    --accent: #ffffff;
+  }
+
+  .no-print,
+  .detail-topbar,
+  .detail-sidebar,
+  .recipe-page footer {
+    display: none !important;
+  }
+
+  .recipe-page,
+  .recipe-page .min-h-screen,
+  .recipe-page .flex-1 {
+    min-height: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .recipe-banner { display: none !important; }
+
+  .recipe-content-container {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .recipe-summary {
+    max-width: none !important;
+    margin-top: 0 !important;
+  }
+
+  .recipe-summary h1 {
+    color: #211f1b !important;
+    font-size: 30pt !important;
+  }
+
+  .recipe-summary p,
+  .recipe-page p,
+  .recipe-page span {
+    color: #504b43;
+  }
+
+  .recipe-stats {
+    border-color: #d8d4cc !important;
+  }
+
+  .recipe-layout {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 24px !important;
+    margin-top: 18px !important;
+  }
+
+  .recipe-page h2,
+  .recipe-page h3 {
+    color: #211f1b !important;
+  }
+
+  .ingredient-checklist > li:first-child { display: none !important; }
+
+  .ingredient-row,
+  .method-step,
+  .notes-box {
+    break-inside: avoid;
+    border-color: #d8d4cc !important;
+  }
+
+  .ingredient-row button {
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+    color: #211f1b !important;
+  }
+
+  .notes-box {
+    background: #ffffff !important;
+    color: #211f1b !important;
+  }
+
+  .step-photo-item,
+  .step-photo-item figure {
+    break-inside: avoid;
+  }
+
+  .step-photo {
+    height: 2in !important;
+    aspect-ratio: auto !important;
+    object-fit: cover !important;
+    print-color-adjust: exact;
+  }
+
+  .step-photo-item figcaption {
+    color: #504b43 !important;
+  }
+}

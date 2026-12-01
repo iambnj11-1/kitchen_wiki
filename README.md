@@ -1,2 +1,31 @@
-# kitchen_wiki
-Keeping track of my families recipes.
+# Kitchen Wiki
+
+A family recipe site. Right now it shows demo recipes (Notion is **not** connected). The code is ready to pull recipes from the Kitchen Wiki database in Notion later; nothing syncs until a `NOTION_TOKEN` secret is added.
+
+## When Notion is connected (not yet)
+
+1. Add or edit a page in the Kitchen Wiki database in Notion.
+2. Rebuild the site: re-enable the schedule in `.github/workflows/deploy.yml`, or run it now: GitHub, **Actions**, **Rebuild and publish Kitchen Wiki**, **Run workflow**.
+
+### How to write a recipe page in Notion
+
+- Fill in the Name, Category, Difficulty, Tags, and Time columns.
+- First paragraph on the page: a one-line description (shows under the title).
+- `## Ingredients`: one bullet per ingredient, like `1 lb ground beef`.
+- `## Steps`: a numbered list. Start each step with a **bold** short title, then the instruction.
+- Photos: add an image directly after the step it shows, or a main photo right under the first paragraph. The page cover image or a Files column also work for the main photo.
+- `## Notes`: bullets shown in the Kitchen notes box.
+
+## One-time setup
+
+1. Notion: Settings, Connections, create an internal integration (read access only). Open the Kitchen Wiki database, `...`, Connections, add that integration.
+2. GitHub repo: Settings, Secrets and variables, Actions, new repository secret named `NOTION_TOKEN`.
+3. GitHub repo: Settings, Pages, Source: GitHub Actions.
+
+## Local development
+
+```
+pnpm install
+NOTION_TOKEN=... pnpm sync   # optional; without it, demo recipes are shown
+pnpm dev
+```

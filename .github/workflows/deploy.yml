@@ -1,0 +1,49 @@
+name: Rebuild and publish Kitchen Wiki
+
+on:
+  push:
+    branches: [main]
+  # Notion is not connected yet. To refresh from Notion later, add the NOTION_TOKEN
+  # secret and uncomment this schedule:
+  # schedule:
+  #   - cron: '17 */2 * * *'
+  workflow_dispatch:          # "Run workflow" button in the Actions tab = rebuild now
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build (pulls recipes from Notion first)
+        run: pnpm build
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NEXT_PUBLIC_BASE_PATH: /kitchen_wiki
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
