@@ -158,7 +158,7 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
             </ul>
           </section>}
           <section className="step-by-step no-print mx-auto mt-12 max-w-3xl">
-            <div className="mb-6"><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">{hasGuide ? 'See it in action' : 'From start to finish'}</p><h2 className="mt-2 font-serif text-3xl sm:text-4xl">{hasGuide ? 'Step by step' : 'Directions'}</h2></div>
+            <div className="mb-6"><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">{hasGuide ? 'See it in action' : 'From start to finish'}</p><h2 className="mt-2 font-serif text-3xl sm:text-4xl">{hasGuide ? 'Step by step' : 'Directions'}</h2>{hasGuide && <button type="button" onClick={() => document.getElementById('recipe-card')?.scrollIntoView({ behavior: 'smooth' })} className="mt-3 inline-block text-sm font-semibold text-primary underline-offset-4 hover:underline">Jump to recipe card ↓</button>}</div>
             <ol>
               {recipe.steps.map((step, index) => <li key={step.title} className="step-photo-item border-b border-border py-7 first:pt-0 last:border-b-0">
                 <div className="flex gap-4">
@@ -169,8 +169,8 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
                   {step.photos?.length
                     ? <div className={`grid gap-4 ${step.photos.length === 1 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'}`}>
                         {step.photos.map(photo => <figure key={photo.src}>
-                          <img src={withBase(photo.src)} alt={`${step.title}: ${photo.caption}`} loading="lazy" className="step-photo aspect-[4/3] w-full rounded-xl object-cover" />
-                          <figcaption className="mt-2 text-sm text-muted-foreground">{photo.caption}</figcaption>
+                          <img src={withBase(photo.src)} alt={photo.caption ? `${step.title}: ${photo.caption}` : step.title} loading="lazy" className="step-photo aspect-[4/3] w-full rounded-xl object-cover" />
+                          {photo.caption && <figcaption className="mt-2 text-sm text-muted-foreground">{photo.caption}</figcaption>}
                         </figure>)}
                       </div>
                     : <div className="flex h-40 w-full flex-col items-center justify-center gap-2 rounded-xl bg-muted text-muted-foreground sm:h-48"><Camera className="size-6" /><span className="text-sm">Step photo coming soon</span></div>}
@@ -183,7 +183,7 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
               </li>)}
             </ol>
           </section>
-          {hasGuide && <section className="recipe-card mx-auto mt-14 max-w-3xl rounded-xl border border-border p-5 sm:p-8">
+          {hasGuide && <section id="recipe-card" className="recipe-card mx-auto mt-14 max-w-3xl rounded-xl border border-border p-5 sm:p-8">
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Recipe card</p>
             <h2 className="mt-2 font-serif text-2xl sm:text-3xl">{recipe.name}</h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base"><span className="font-bold text-foreground">Yield:</span> {yieldText}{recipe.times?.map(t => <span key={t.label}> · <span className="font-bold text-foreground">{t.label}:</span> {t.value}</span>)}</p>
