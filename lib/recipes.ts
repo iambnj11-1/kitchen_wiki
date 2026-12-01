@@ -10,7 +10,7 @@ export type Recipe = {
   name: string
   slug: string
   category: string
-  difficulty: 'Easy' | 'Medium' | 'Hard'
+  difficulty: 'Easy' | 'Medium' | 'Hard' | ''
   time: string
   servings: number | null
   yield?: string
@@ -23,12 +23,14 @@ export type Recipe = {
   steps: RecipeStep[]
   card?: { title: string; text: string }[]
   closing?: string
+  guide?: boolean
   tips?: string[]
   makeAhead?: string[]
 }
 
 import generated from '@/data/recipes.json'
 import { sampleRecipes } from './sample-recipes'
+import { mainsRecipes } from './mains'
 
 export const withBase = (src: string) => (src.startsWith('/') ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${src}` : src)
 
@@ -37,7 +39,12 @@ const slugify = (name: string) => name.toLowerCase().replace(/&/g, 'and').replac
 const fromNotion = generated as unknown as Recipe[]
 export const recipes: Recipe[] = fromNotion.length
   ? fromNotion
-  : sampleRecipes.map(r => ({ ...r, slug: slugify(r.name), tagline: (r as { tagline?: string }).tagline ?? r.notes }) as Recipe)
+  : [
+      ...sampleRecipes
+        .filter(r => r.name === 'Copycat Popeyes Crispy Chicken Sandwiches' || r.category !== 'Mains')
+        .map(r => ({ ...r, slug: slugify(r.name), tagline: (r as { tagline?: string }).tagline ?? r.notes }) as Recipe),
+      ...mainsRecipes,
+    ]
 
 export const categories = ['Mains', 'Sides', 'Condiments & Sauces', 'Baked Goods & Breads', 'Desserts', 'Beverages', 'Snacks', 'Techniques & Skills', 'Home & Non-Food']
 export const tags = ['Instant Pot', 'Air Fryer', 'Oven', 'Stovetop', 'No-Cook', 'Freezer-Friendly', 'Meal Prep', 'High-Protein', 'Kid-Friendly', 'Quick', 'Make-Ahead']

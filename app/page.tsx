@@ -54,7 +54,7 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
   const allIngredientsChecked = checked.length === recipe.ingredients.length
   const servingsLabel = recipe.category === 'Home & Non-Food' ? 'bottle' : recipe.category === 'Techniques & Skills' ? 'batch' : recipe.servings === 1 ? 'serving' : 'servings'
   const yieldText = recipe.yield ?? (recipe.servings ? `${recipe.servings} ${servingsLabel}` : '—')
-  const hasGuide = recipe.steps.some(step => step.details?.length || step.photos?.length || step.callout)
+  const hasGuide = recipe.guide || recipe.steps.some(step => step.details?.length || step.photos?.length || step.callout)
   const cardSteps = recipe.card ?? recipe.steps.map(step => ({ title: step.title, text: step.text }))
   const stats = recipe.times?.length
     ? [...recipe.times, { label: 'Yield', value: yieldText }]
