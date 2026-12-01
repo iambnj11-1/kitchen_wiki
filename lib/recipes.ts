@@ -31,6 +31,7 @@ export type Recipe = {
 import generated from '@/data/recipes.json'
 import { sampleRecipes } from './sample-recipes'
 import { mainsRecipes } from './mains'
+import { moreRecipes } from './more-recipes'
 
 export const withBase = (src: string) => (src.startsWith('/') ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${src}` : src)
 
@@ -41,9 +42,10 @@ export const recipes: Recipe[] = fromNotion.length
   ? fromNotion
   : [
       ...sampleRecipes
-        .filter(r => r.name === 'Copycat Popeyes Crispy Chicken Sandwiches' || r.category !== 'Mains')
+        .filter(r => r.name === 'Copycat Popeyes Crispy Chicken Sandwiches')
         .map(r => ({ ...r, slug: slugify(r.name), tagline: (r as { tagline?: string }).tagline ?? r.notes }) as Recipe),
       ...mainsRecipes,
+      ...moreRecipes,
     ]
 
 export const categories = ['Mains', 'Sides', 'Condiments & Sauces', 'Baked Goods & Breads', 'Desserts', 'Beverages', 'Snacks', 'Techniques & Skills', 'Home & Non-Food']

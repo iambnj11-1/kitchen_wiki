@@ -132,7 +132,7 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
             </div>
           </section>
           <div className="recipe-divider no-print mt-8 border-t border-border" />
-          <section className="no-print mx-auto mt-8 max-w-3xl">
+          {recipe.ingredients.length > 0 && <section className="no-print mx-auto mt-8 max-w-3xl">
             <div className="mb-4 flex items-end justify-between gap-4"><div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Gather & check off</p><h2 className="mt-2 font-serif text-3xl sm:text-4xl">Ingredients</h2></div><span className="shrink-0 text-xs text-muted-foreground">{checked.length}/{recipe.ingredients.length} ready</span></div>
             <ul className="ingredient-checklist">
               <li className="border-b border-border">
@@ -156,7 +156,7 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
                 </ul>
               </li>)}
             </ul>
-          </section>
+          </section>}
           <section className="step-by-step no-print mx-auto mt-12 max-w-3xl">
             <div className="mb-6"><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">{hasGuide ? 'See it in action' : 'From start to finish'}</p><h2 className="mt-2 font-serif text-3xl sm:text-4xl">{hasGuide ? 'Step by step' : 'Directions'}</h2></div>
             <ol>
@@ -187,7 +187,7 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Recipe card</p>
             <h2 className="mt-2 font-serif text-2xl sm:text-3xl">{recipe.name}</h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base"><span className="font-bold text-foreground">Yield:</span> {yieldText}{recipe.times?.map(t => <span key={t.label}> · <span className="font-bold text-foreground">{t.label}:</span> {t.value}</span>)}</p>
-            <h3 className="mt-6 font-serif text-xl">Ingredients</h3>
+            {recipe.ingredients.length > 0 && <h3 className="mt-6 font-serif text-xl">Ingredients</h3>}
             {ingredientGroups.map(({ group, items }) => <div key={group || 'all'} className="mt-3">
               {group && <p className="text-sm font-bold">{group}</p>}
               <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-relaxed sm:text-base">{items.map(({ ingredient, index }) => <li key={index}>{ingredient.amount} {ingredient.name}</li>)}</ul>
@@ -200,7 +200,11 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
             {!!recipe.tips?.length && <><h3 className="mt-6 font-serif text-xl">Important tips</h3><ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed sm:text-base">{recipe.tips.map(tip => <li key={tip}>{tip}</li>)}</ul></>}
             {!!recipe.makeAhead?.length && <><h3 className="mt-6 font-serif text-xl">Make-ahead</h3><div className="mt-2 space-y-2 text-sm leading-relaxed sm:text-base">{recipe.makeAhead.map(line => <p key={line}>{line}</p>)}</div></>}
           </section>}
-          <aside className="notes-box mt-10 rounded-xl border border-border bg-accent p-5 sm:p-6"><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Kitchen notes</p><p className="mt-2 font-serif text-sm italic leading-relaxed text-foreground sm:text-base">{recipe.notes}</p></aside>
+          {(!!recipe.notes || (!hasGuide && (!!recipe.tips?.length || !!recipe.makeAhead?.length))) && <aside className="notes-box mt-10 rounded-xl border border-border bg-accent p-5 sm:p-6"><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Kitchen notes</p>
+            {!!recipe.notes && <p className="mt-2 font-serif text-sm italic leading-relaxed text-foreground sm:text-base">{recipe.notes}</p>}
+            {!hasGuide && !!recipe.tips?.length && <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-foreground sm:text-base">{recipe.tips.map(tip => <li key={tip}>{tip}</li>)}</ul>}
+            {!hasGuide && !!recipe.makeAhead?.length && <div className="mt-3 space-y-2 text-sm leading-relaxed text-foreground sm:text-base">{recipe.makeAhead.map(line => <p key={line}>{line}</p>)}</div>}
+          </aside>}
           <footer className="mt-10 border-t border-border px-5 py-6 text-center text-xs text-muted-foreground">Made for the love of a home-cooked meal</footer>
         </div>
       </div>
