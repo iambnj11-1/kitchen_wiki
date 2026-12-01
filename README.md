@@ -1,6 +1,6 @@
 # Kitchen Wiki
 
-A family recipe site. Right now it shows demo recipes (Notion is **not** connected). The code is ready to pull recipes from the Kitchen Wiki database in Notion later; nothing syncs until a `NOTION_TOKEN` secret is added.
+A family recipe site. All recipes live in `data/recipes.json` and are edited through Pages CMS (app.pagescms.org, config in `.pages.yml`); each save commits to `main` and the site redeploys. Notion is **not** connected. The code is ready to pull recipes from the Kitchen Wiki database in Notion later; nothing syncs until a `NOTION_TOKEN` secret is added.
 
 ## When Notion is connected (not yet)
 
@@ -26,6 +26,6 @@ A family recipe site. Right now it shows demo recipes (Notion is **not** connect
 
 ```
 pnpm install
-NOTION_TOKEN=... pnpm sync   # optional; without it, demo recipes are shown
+NOTION_TOKEN=... pnpm sync   # optional, overwrites data/recipes.json from Notion; leave unset
 pnpm dev
 ```

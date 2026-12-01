@@ -1,0 +1,146 @@
+# Pages CMS config: lets you edit recipes and upload photos at https://app.pagescms.org
+# Every save becomes a commit on main, and the site rebuilds and goes live in about a minute.
+
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: recipes
+    label: Recipes
+    type: file
+    path: data/recipes.json
+    list: true
+    fields:
+      - name: name
+        label: Recipe name
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values:
+            - Mains
+            - Sides
+            - Condiments & Sauces
+            - Baked Goods & Breads
+            - Desserts
+            - Beverages
+            - Snacks
+            - Techniques & Skills
+            - Home & Non-Food
+      - name: difficulty
+        label: Difficulty
+        type: select
+        options:
+          values: [Easy, Medium, Hard]
+      - name: tagline
+        label: Intro line (shown under the title)
+        type: text
+      - name: photo
+        label: Hero photo (the finished dish)
+        type: image
+      - name: time
+        label: Total time (shown on recipe cards)
+        type: string
+      - name: times
+        label: Time strip (Prep, Cook, Rest, etc.)
+        type: object
+        list: true
+        fields:
+          - name: label
+            type: string
+          - name: value
+            type: string
+      - name: yield
+        label: Yield (e.g. 4 sandwiches)
+        type: string
+      - name: servings
+        label: Servings (number)
+        type: number
+      - name: tags
+        label: Tags
+        type: select
+        list: true
+        options:
+          values:
+            - Instant Pot
+            - Air Fryer
+            - Oven
+            - Stovetop
+            - No-Cook
+            - Freezer-Friendly
+            - Meal Prep
+            - High-Protein
+            - Kid-Friendly
+            - Quick
+            - Make-Ahead
+      - name: ingredients
+        label: Ingredients
+        type: object
+        list: true
+        fields:
+          - name: amount
+            label: Amount (e.g. 2 tbsp)
+            type: string
+          - name: name
+            label: Ingredient
+            type: string
+          - name: group
+            label: Group (optional, e.g. Spicy mayo)
+            type: string
+      - name: guide
+        label: Show photo spot on every step plus the recipe card?
+        type: boolean
+      - name: steps
+        label: Steps
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Step title
+            type: string
+          - name: text
+            label: Instructions
+            type: text
+          - name: details
+            label: Mini-list under the step (optional)
+            type: string
+            list: true
+          - name: callout
+            label: Callout box (optional)
+            type: object
+            fields:
+              - name: label
+                type: string
+              - name: text
+                type: text
+          - name: photos
+            label: Step photos
+            type: object
+            list: true
+            fields:
+              - name: src
+                label: Photo
+                type: image
+              - name: caption
+                type: string
+      - name: tips
+        label: Important tips
+        type: text
+        list: true
+      - name: makeAhead
+        label: Make-ahead notes
+        type: text
+        list: true
+      - name: closing
+        label: Closing line (e.g. Serve immediately!)
+        type: string
+      - name: notes
+        label: Kitchen notes
+        type: text
+      - name: slug
+        label: Web address (leave blank for new recipes; filled in from the name)
+        type: string
