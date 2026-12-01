@@ -272,7 +272,7 @@
   },
   {
     "slug": "cheesy-chicken-broccoli-and-rice-casserole",
-    "photo": "",
+    "photo": "/images/cheesy-chicken-broccoli-and-rice-casserole-hero.jpg",
     "name": "Cheesy Chicken, Broccoli, and Rice Casserole",
     "category": "Mains",
     "difficulty": "",
@@ -330,34 +330,70 @@
     "steps": [
       {
         "title": "Season the chicken",
-        "text": "Coat chicken thighs with garlic pepper seasoning, onion powder, paprika, cayenne, salt, and olive oil."
+        "text": "Coat chicken thighs with garlic pepper seasoning, onion powder, paprika, cayenne, salt, and olive oil.",
+        "photos": [
+          {
+            "src": "/images/cheesy-chicken-broccoli-and-rice-casserole-step-1.jpg",
+            "caption": "Season the chicken"
+          }
+        ]
       },
       {
         "title": "Sear the chicken",
-        "text": "Heat cast iron skillet until hot before adding oil, for a charred crust. Add butter to the pan, then cook chicken thighs 5 to 7 minutes per side until charred. Set aside."
+        "text": "Heat cast iron skillet until hot before adding oil, for a charred crust. Add butter to the pan, then cook chicken thighs 5 to 7 minutes per side until charred. Set aside.",
+        "photos": [
+          {
+            "src": "/images/cheesy-chicken-broccoli-and-rice-casserole-step-2.jpg",
+            "caption": "Sear the chicken"
+          }
+        ]
       },
       {
         "title": "Cook the rice",
-        "text": "In the Instant Pot, combine 2 cups rinsed rice with 2 cups water and 1 teaspoon salt. Pressure cook on high for 4 minutes, natural release about 10 minutes."
+        "text": "In the Instant Pot, combine 2 cups rinsed rice with 2 cups water and 1 teaspoon salt. Pressure cook on high for 4 minutes, natural release about 10 minutes.",
+        "photos": [
+          {
+            "src": "/images/cheesy-chicken-broccoli-and-rice-casserole-step-3.jpg",
+            "caption": "Cook the rice"
+          }
+        ]
       },
       {
         "title": "Steam the broccoli",
-        "text": "Steam florets in a separate pot until bright green and just tender."
+        "text": "Steam florets in a separate pot until bright green and just tender.",
+        "photos": [
+          {
+            "src": "/images/cheesy-chicken-broccoli-and-rice-casserole-step-4.jpg",
+            "caption": "Steam the broccoli"
+          }
+        ]
       },
       {
         "title": "Make the cheese sauce",
-        "text": "In a saucepan, melt cubed Velveeta into 2 cups heavy cream over low heat, stirring so it doesn't scorch."
+        "text": "In a saucepan, melt cubed Velveeta into 2 cups heavy cream over low heat, stirring so it doesn't scorch.",
+        "photos": [
+          {
+            "src": "/images/cheesy-chicken-broccoli-and-rice-casserole-step-5.jpg",
+            "caption": "Make the cheese sauce"
+          }
+        ]
       },
       {
         "title": "Combine and bake",
-        "text": "Mix chicken, rice, broccoli, and cheese sauce together, spread in a baking dish, and bake at 375 for 20 to 25 minutes until bubbly."
+        "text": "Mix chicken, rice, broccoli, and cheese sauce together, spread in a baking dish, and bake at 375 for 20 to 25 minutes until bubbly.",
+        "photos": [
+          {
+            "src": "/images/cheesy-chicken-broccoli-and-rice-casserole-step-6.jpg",
+            "caption": "Combine and bake"
+          }
+        ]
       }
     ],
     "guide": true
   },
   {
     "slug": "fried-fish-shrimp-and-fries",
-    "photo": "",
+    "photo": "/images/fried-fish-shrimp-and-fries-hero.jpg",
     "name": "Fried Fish, Shrimp & Fries",
     "category": "Mains",
     "difficulty": "Medium",
@@ -412,35 +448,83 @@
     "steps": [
       {
         "title": "Set up breading station",
-        "text": "Flour in one bowl, milk/flaxseed wash in a second, breadcrumbs in a third."
+        "text": "Flour in one bowl, milk/flaxseed wash in a second, breadcrumbs in a third.",
+        "photos": [
+          {
+            "src": "/images/fried-fish-shrimp-and-fries-step-1.jpg",
+            "caption": "Set up breading station"
+          }
+        ]
       },
       {
         "title": "Bread the fries first",
-        "text": "Dredge fries in flour, dip in milk wash, coat in breadcrumbs."
+        "text": "Dredge fries in flour, dip in milk wash, coat in breadcrumbs.",
+        "photos": [
+          {
+            "src": "/images/fried-fish-shrimp-and-fries-step-2.jpg",
+            "caption": "Bread the fries first"
+          }
+        ]
       },
       {
         "title": "Fry the fries",
-        "text": "Fry in hot oil until golden and cooked through, about 8–10 min. Remove and drain."
+        "text": "Fry in hot oil until golden and cooked through, about 8–10 min. Remove and drain.",
+        "photos": [
+          {
+            "src": "/images/fried-fish-shrimp-and-fries-step-3.jpg",
+            "caption": "Fry the fries"
+          }
+        ]
       },
       {
         "title": "Bread the fish",
-        "text": "Same process: flour, wash, breadcrumbs."
+        "text": "Same process: flour, wash, breadcrumbs.",
+        "photos": [
+          {
+            "src": "/images/fried-fish-shrimp-and-fries-step-4.jpg",
+            "caption": "Bread the fish"
+          }
+        ]
       },
       {
         "title": "Fry the fish",
-        "text": "3–4 min per side until golden and flaking easily."
+        "text": "3–4 min per side until golden and flaking easily.",
+        "photos": [
+          {
+            "src": "/images/fried-fish-shrimp-and-fries-step-5.jpg",
+            "caption": "Fry the fish"
+          }
+        ]
       },
       {
         "title": "Bread the shrimp",
-        "text": "Same process."
+        "text": "Same process.",
+        "photos": [
+          {
+            "src": "/images/fried-fish-shrimp-and-fries-step-6.jpg",
+            "caption": "Bread the shrimp"
+          }
+        ]
       },
       {
         "title": "Fry the shrimp last",
-        "text": "2–3 min total. Shrimp cooks fastest, so it goes in last and comes out hottest."
+        "text": "2–3 min total. Shrimp cooks fastest, so it goes in last and comes out hottest.",
+        "photos": [
+          {
+            "src": "/images/fried-fish-shrimp-and-fries-step-7.jpg",
+            "caption": "Fry the shrimp last"
+          }
+        ]
       },
       {
         "title": "Serve",
-        "text": "With Homemade Tartar Sauce and Homemade Cocktail Sauce."
+        "text": "With Homemade Tartar Sauce and Homemade Cocktail Sauce.",
+        "photos": [
+          {
+            "src": "/images/fried-fish-shrimp-and-fries-step-8.jpg",
+            "caption": "Serve"
+          }
+        ]
       }
     ],
     "tips": [
