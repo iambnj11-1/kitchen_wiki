@@ -2176,7 +2176,7 @@
   },
   {
     "slug": "hot-cocoa",
-    "photo": "",
+    "photo": "/images/hot-cocoa-photo-4.jpg",
     "difficulty": "Easy",
     "servings": 3,
     "tags": [
@@ -2218,15 +2218,33 @@
     "steps": [
       {
         "title": "Make the paste",
-        "text": "Whisk cocoa powder, sugar, salt, and cinnamon together dry. Stir in a small splash of almond milk and mix until smooth with no lumps."
+        "text": "Whisk cocoa powder, sugar, salt, and cinnamon together dry. Stir in a small splash of almond milk and mix until smooth with no lumps.",
+        "photos": [
+          {
+            "src": "/images/hot-cocoa-photo-1.jpg",
+            "caption": ""
+          }
+        ]
       },
       {
         "title": "Add the rest of the milk",
-        "text": "Whisk in the remaining almond milk and vanilla."
+        "text": "Whisk in the remaining almond milk and vanilla.",
+        "photos": [
+          {
+            "src": "/images/hot-cocoa-photo-2.jpg",
+            "caption": ""
+          }
+        ]
       },
       {
         "title": "Warm gently",
-        "text": "Heat on the stove over low to medium heat, stirring so it doesn't scorch on the bottom. Do not let it boil hard."
+        "text": "Heat on the stove over low to medium heat, stirring so it doesn't scorch on the bottom. Do not let it boil hard.",
+        "photos": [
+          {
+            "src": "/images/hot-cocoa-photo-3.jpg",
+            "caption": ""
+          }
+        ]
       }
     ],
     "times": [
@@ -2433,7 +2451,7 @@
   },
   {
     "slug": "cultured-sour-cream",
-    "photo": "",
+    "photo": "/images/cultured-sour-cream-photo-4.jpg",
     "difficulty": "Easy",
     "servings": null,
     "tags": [
@@ -2473,15 +2491,33 @@
     "steps": [
       {
         "title": "Combine",
-        "text": "Stir cream and buttermilk together in a clean glass jar."
+        "text": "Stir cream and buttermilk together in a clean glass jar.",
+        "photos": [
+          {
+            "src": "/images/cultured-sour-cream-photo-1.jpg",
+            "caption": ""
+          }
+        ]
       },
       {
         "title": "Culture at room temp",
-        "text": "Cover loosely, let sit at 68–72°F for ~24 hours until thickened."
+        "text": "Cover loosely, let sit at 68–72°F for ~24 hours until thickened.",
+        "photos": [
+          {
+            "src": "/images/cultured-sour-cream-photo-2.jpg",
+            "caption": ""
+          }
+        ]
       },
       {
         "title": "Chill",
-        "text": "Stir well, cover tightly, refrigerate at least 4 hours before using."
+        "text": "Stir well, cover tightly, refrigerate at least 4 hours before using.",
+        "photos": [
+          {
+            "src": "/images/cultured-sour-cream-photo-3.jpg",
+            "caption": ""
+          }
+        ]
       }
     ],
     "tips": [
