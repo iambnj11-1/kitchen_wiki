@@ -31,7 +31,7 @@
     ],
     "tagline": "Extra-crunchy buttermilk fried chicken thighs with spicy mayo on a toasted brioche bun.",
     "notes": "Written for boneless, skinless chicken thighs. If yours are bone-in, the frying times will need adjusting.",
-    "photo": "",
+    "photo": "/images/copycat-popeyes-crispy-chicken-sandwiches-photo-8.jpg",
     "ingredients": [
       {
         "group": "Chicken",
@@ -112,7 +112,13 @@
         "callout": {
           "label": "Why?",
           "text": "The buttermilk helps tenderize the chicken and gives the flour something to stick to."
-        }
+        },
+        "photos": [
+          {
+            "src": "/images/copycat-popeyes-crispy-chicken-sandwiches-photo-1.jpg",
+            "caption": "Soak the chicken in buttermilk"
+          }
+        ]
       },
       {
         "title": "Prepare the seasoned flour",
@@ -124,6 +130,12 @@
           "Add paprika, garlic powder, onion powder, and salt.",
           "Mix everything together with a whisk or fork.",
           "Set this bowl aside."
+        ],
+        "photos": [
+          {
+            "src": "/images/copycat-popeyes-crispy-chicken-sandwiches-photo-2.jpg",
+            "caption": "Prepare the seasoned flour"
+          }
         ]
       },
       {
@@ -138,7 +150,13 @@
         "callout": {
           "label": "Important",
           "text": "Do not smooth these clumps out! They create those crunchy, craggy pieces of coating, just like Popeyes."
-        }
+        },
+        "photos": [
+          {
+            "src": "/images/copycat-popeyes-crispy-chicken-sandwiches-photo-3.jpg",
+            "caption": "Make the crispy flakes (the secret!)"
+          }
+        ]
       },
       {
         "title": "Coat the chicken",
@@ -156,7 +174,13 @@
         "callout": {
           "label": "Remember",
           "text": "No egg wash and no additional flour dip needed!"
-        }
+        },
+        "photos": [
+          {
+            "src": "/images/copycat-popeyes-crispy-chicken-sandwiches-photo-4.jpg",
+            "caption": "Coat the chicken"
+          }
+        ]
       },
       {
         "title": "Let the coating rest",
@@ -169,7 +193,13 @@
         "callout": {
           "label": "Why?",
           "text": "This helps the coating stick instead of falling off during frying."
-        }
+        },
+        "photos": [
+          {
+            "src": "/images/copycat-popeyes-crispy-chicken-sandwiches-photo-5.jpg",
+            "caption": "Let the coating rest"
+          }
+        ]
       },
       {
         "title": "Fry the chicken",
@@ -186,7 +216,13 @@
         "callout": {
           "label": "Safety",
           "text": "Boneless thighs will generally take around 5–7 minutes per side, depending on thickness. The thermometer is your best guide. Never leave hot oil unattended, and keep water away from the frying pan."
-        }
+        },
+        "photos": [
+          {
+            "src": "/images/copycat-popeyes-crispy-chicken-sandwiches-photo-6.jpg",
+            "caption": "Fry the chicken"
+          }
+        ]
       },
       {
         "title": "Make the spicy mayonnaise",
@@ -196,6 +232,12 @@
           "Add hot sauce.",
           "Whisk until smooth and combined.",
           "Taste and add more hot sauce if you want it spicier."
+        ],
+        "photos": [
+          {
+            "src": "/images/copycat-popeyes-crispy-chicken-sandwiches-photo-7.jpg",
+            "caption": "Make the spicy mayonnaise"
+          }
         ]
       },
       {
@@ -213,7 +255,13 @@
         "callout": {
           "label": "Done",
           "text": "Enjoy your homemade Popeyes-style chicken sandwich!"
-        }
+        },
+        "photos": [
+          {
+            "src": "/images/copycat-popeyes-crispy-chicken-sandwiches-photo-8.jpg",
+            "caption": "Toast the buns and assemble"
+          }
+        ]
       }
     ],
     "card": [
@@ -1767,7 +1815,7 @@
   },
   {
     "slug": "tender-instant-pot-pork-chops-with-gravy",
-    "photo": "",
+    "photo": "/images/tender-instant-pot-pork-chops-with-gravy-photo-6.jpg",
     "name": "Tender Instant Pot Pork Chops with Gravy",
     "category": "Mains",
     "difficulty": "Easy",
@@ -1815,31 +1863,73 @@
     "steps": [
       {
         "title": "Season the chops",
-        "text": "Salt, pepper, and garlic powder on both sides."
+        "text": "Salt, pepper, and garlic powder on both sides.",
+        "photos": [
+          {
+            "src": "/images/tender-instant-pot-pork-chops-with-gravy-photo-1.jpg",
+            "caption": "Season the chops"
+          }
+        ]
       },
       {
         "title": "Sear",
-        "text": "Set to Sauté, add oil, sear chops 2 min per side until browned. Don't cook through. This is just for color and flavor."
+        "text": "Set to Sauté, add oil, sear chops 2 min per side until browned. Don't cook through. This is just for color and flavor.",
+        "photos": [
+          {
+            "src": "/images/tender-instant-pot-pork-chops-with-gravy-photo-2.jpg",
+            "caption": "Sear"
+          }
+        ]
       },
       {
         "title": "Deglaze",
-        "text": "Pour in the broth, scraping up the browned bits from the bottom. This prevents a \"burn\" error and builds the gravy base."
+        "text": "Pour in the broth, scraping up the browned bits from the bottom. This prevents a \"burn\" error and builds the gravy base.",
+        "photos": [
+          {
+            "src": "/images/tender-instant-pot-pork-chops-with-gravy-photo-3.jpg",
+            "caption": "Deglaze"
+          }
+        ]
       },
       {
         "title": "Nestle chops in liquid",
-        "text": "Return chops directly into the broth. No trivet needed here, they should sit in the liquid."
+        "text": "Return chops directly into the broth. No trivet needed here, they should sit in the liquid.",
+        "photos": [
+          {
+            "src": "/images/tender-instant-pot-pork-chops-with-gravy-photo-4.jpg",
+            "caption": "Nestle chops in liquid"
+          }
+        ]
       },
       {
         "title": "Pressure cook",
-        "text": "Seal lid, high pressure, 4–5 minutes."
+        "text": "Seal lid, high pressure, 4–5 minutes.",
+        "photos": [
+          {
+            "src": "/images/tender-instant-pot-pork-chops-with-gravy-photo-4.jpg",
+            "caption": "Pressure cook"
+          }
+        ]
       },
       {
         "title": "Natural release",
-        "text": "Let sit 10 minutes before opening the valve. This is what keeps the meat from turning tough or stringy."
+        "text": "Let sit 10 minutes before opening the valve. This is what keeps the meat from turning tough or stringy.",
+        "photos": [
+          {
+            "src": "/images/tender-instant-pot-pork-chops-with-gravy-photo-5.jpg",
+            "caption": "Natural release"
+          }
+        ]
       },
       {
         "title": "Rest",
-        "text": "Let chops rest 5 more minutes in the gravy before serving."
+        "text": "Let chops rest 5 more minutes in the gravy before serving.",
+        "photos": [
+          {
+            "src": "/images/tender-instant-pot-pork-chops-with-gravy-photo-7.jpg",
+            "caption": "Rest"
+          }
+        ]
       }
     ],
     "guide": true
@@ -2702,7 +2792,7 @@
   },
   {
     "slug": "banana-nut-bread",
-    "photo": "",
+    "photo": "/images/banana-nut-bread-photo-6.jpg",
     "difficulty": "Easy",
     "servings": null,
     "tags": [
@@ -2762,23 +2852,53 @@
     "steps": [
       {
         "title": "Mash the bananas",
-        "text": "Mash the ripe bananas."
+        "text": "Mash the ripe bananas.",
+        "photos": [
+          {
+            "src": "/images/banana-nut-bread-photo-1.jpg",
+            "caption": "Mash the bananas"
+          }
+        ]
       },
       {
         "title": "Add the wet ingredients",
-        "text": "Mix in melted butter, sugar, egg, and vanilla."
+        "text": "Mix in melted butter, sugar, egg, and vanilla.",
+        "photos": [
+          {
+            "src": "/images/banana-nut-bread-photo-2.jpg",
+            "caption": "Add the wet ingredients"
+          }
+        ]
       },
       {
         "title": "Fold in the dry",
-        "text": "Whisk in flour, baking soda, and salt until just combined."
+        "text": "Whisk in flour, baking soda, and salt until just combined.",
+        "photos": [
+          {
+            "src": "/images/banana-nut-bread-photo-3.jpg",
+            "caption": "Fold in the dry"
+          }
+        ]
       },
       {
         "title": "Add nuts",
-        "text": "Fold in nuts if using."
+        "text": "Fold in nuts if using.",
+        "photos": [
+          {
+            "src": "/images/banana-nut-bread-photo-4.jpg",
+            "caption": "Add nuts"
+          }
+        ]
       },
       {
         "title": "Bake",
-        "text": "Pour into a greased loaf pan and bake at 350°F until a toothpick comes out clean."
+        "text": "Pour into a greased loaf pan and bake at 350°F until a toothpick comes out clean.",
+        "photos": [
+          {
+            "src": "/images/banana-nut-bread-photo-5.jpg",
+            "caption": "Bake"
+          }
+        ]
       }
     ],
     "tips": [
@@ -2841,7 +2961,7 @@
   },
   {
     "slug": "homemade-potato-salad",
-    "photo": "",
+    "photo": "/images/homemade-potato-salad-photo-7.jpg",
     "difficulty": "Easy",
     "servings": null,
     "tags": [
@@ -2916,27 +3036,63 @@
     "steps": [
       {
         "title": "Cook the potatoes",
-        "text": "Boil salted water, add potatoes, boil 8–12 min until fork-tender but firm. Drain and cool slightly."
+        "text": "Boil salted water, add potatoes, boil 8–12 min until fork-tender but firm. Drain and cool slightly.",
+        "photos": [
+          {
+            "src": "/images/homemade-potato-salad-photo-1.jpg",
+            "caption": "Cook the potatoes"
+          }
+        ]
       },
       {
         "title": "Cook the eggs",
-        "text": "Boil 10–12 min, cool under cold water, peel and chop."
+        "text": "Boil 10–12 min, cool under cold water, peel and chop.",
+        "photos": [
+          {
+            "src": "/images/homemade-potato-salad-photo-2.jpg",
+            "caption": "Cook the eggs"
+          }
+        ]
       },
       {
         "title": "Cook celery and onion",
-        "text": "Sauté in oil/butter over medium heat ~5 min until softened. Cool slightly."
+        "text": "Sauté in oil/butter over medium heat ~5 min until softened. Cool slightly.",
+        "photos": [
+          {
+            "src": "/images/homemade-potato-salad-photo-3.jpg",
+            "caption": "Cook celery and onion"
+          }
+        ]
       },
       {
         "title": "Make the dressing",
-        "text": "Mix mayo, mustard, relish, cooked celery/onion, garlic, salt, pepper."
+        "text": "Mix mayo, mustard, relish, cooked celery/onion, garlic, salt, pepper.",
+        "photos": [
+          {
+            "src": "/images/homemade-potato-salad-photo-4.jpg",
+            "caption": "Make the dressing"
+          }
+        ]
       },
       {
         "title": "Combine",
-        "text": "Add potatoes and chopped eggs, mix gently so potatoes stay chunky."
+        "text": "Add potatoes and chopped eggs, mix gently so potatoes stay chunky.",
+        "photos": [
+          {
+            "src": "/images/homemade-potato-salad-photo-5.jpg",
+            "caption": "Combine"
+          }
+        ]
       },
       {
         "title": "Chill",
-        "text": "Chill at least 30 minutes before serving."
+        "text": "Chill at least 30 minutes before serving.",
+        "photos": [
+          {
+            "src": "/images/homemade-potato-salad-photo-6.jpg",
+            "caption": "Chill"
+          }
+        ]
       }
     ],
     "tips": [
