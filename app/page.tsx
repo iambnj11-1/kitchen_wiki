@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, BookOpen, Check, ChefHat, Clock3, Heart, Menu, Search, X, Utensils, Wheat, CakeSlice, CupSoda, Salad, CookingPot, Printer, Users, BookmarkCheck, Flame, Soup, Wrench, House, Copy } from 'lucide-react'
-import { recipes, categories, tags, withBase, type Recipe } from '@/lib/recipes'
+import { ArrowLeft, BookOpen, Check, ChefHat, Clock3, Heart, Menu, Search, X, Utensils, Wheat, CakeSlice, CupSoda, Salad, CookingPot, Printer, Users, BookmarkCheck, Flame, Soup, Wrench, House, Copy, Camera } from 'lucide-react'
+import { recipes, categories, tags, withBase, type Ingredient, type Recipe } from '@/lib/recipes'
 import './recipe-print.css'
 
 const quickTags = ['Instant Pot', 'Oven', 'Kid-Friendly', 'Quick', 'Make-Ahead']
@@ -53,6 +53,19 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const allIngredientsChecked = checked.length === recipe.ingredients.length
   const servingsLabel = recipe.category === 'Home & Non-Food' ? 'bottle' : recipe.category === 'Techniques & Skills' ? 'batch' : recipe.servings === 1 ? 'serving' : 'servings'
+  const yieldText = recipe.yield ?? (recipe.servings ? `${recipe.servings} ${servingsLabel}` : '—')
+  const hasGuide = recipe.steps.some(step => step.details?.length || step.photos?.length || step.callout)
+  const cardSteps = recipe.card ?? recipe.steps.map(step => ({ title: step.title, text: step.text }))
+  const stats = recipe.times?.length
+    ? [...recipe.times, { label: 'Yield', value: yieldText }]
+    : [{ label: 'Level', value: recipe.difficulty }, { label: 'Total', value: recipe.time }, { label: 'Yield', value: yieldText }]
+  const ingredientGroups = recipe.ingredients.reduce<{ group: string; items: { ingredient: Ingredient; index: number }[] }[]>((groups, ingredient, index) => {
+    const group = ingredient.group ?? ''
+    const last = groups[groups.length - 1]
+    if (last && last.group === group) last.items.push({ ingredient, index })
+    else groups.push({ group, items: [{ ingredient, index }] })
+    return groups
+  }, [])
   const navigate = (item: string) => {
     onNavigate(item)
     setMobileMenuOpen(false)
@@ -102,16 +115,14 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
           <button aria-label="Search recipes" onClick={onBack} className="rounded-full border border-border p-2.5 text-muted-foreground hover:text-primary"><Search className="size-4" /></button>
         </header>
         <div className="recipe-content-container mx-auto max-w-[1280px] px-5 pb-10 sm:px-8 md:px-10">
-          <div className="recipe-banner h-[160px] overflow-hidden rounded-xl bg-muted sm:h-[190px] lg:h-[220px]">
+          <div className="recipe-banner h-[200px] overflow-hidden rounded-xl bg-muted sm:h-[260px] lg:h-[320px]">
             <RecipePhoto recipe={recipe} className="size-full object-cover" />
           </div>
           <section className="recipe-summary mx-auto mt-7 max-w-3xl text-center">
             <p className="text-[10px] font-bold tracking-[0.2em] text-primary">{categoryLabel(recipe.category)}</p>
             <h1 className="mt-2 font-serif text-3xl font-semibold leading-tight tracking-tight text-balance sm:text-4xl lg:text-[2.75rem]">{recipe.name}</h1>
-            <div className="recipe-stats mt-6 grid grid-cols-3 divide-x divide-border border-y border-border">
-              <div className="px-2 py-3 sm:py-4"><p className="text-xs text-muted-foreground">Level</p><p className="mt-1 text-sm font-bold sm:text-base">{recipe.difficulty}</p></div>
-              <div className="px-2 py-3 sm:py-4"><p className="text-xs text-muted-foreground">Total</p><p className="mt-1 text-sm font-bold sm:text-base">{recipe.time}</p></div>
-              <div className="px-2 py-3 sm:py-4"><p className="text-xs text-muted-foreground">Yield</p><p className="mt-1 text-sm font-bold sm:text-base">{recipe.servings ? `${recipe.servings} ${servingsLabel}` : '—'}</p></div>
+            <div className="recipe-stats mt-6 grid divide-x divide-border border-y border-border" style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}>
+              {stats.map(stat => <div key={stat.label} className="min-w-0 px-1 py-3 sm:px-2 sm:py-4"><p className="text-xs text-muted-foreground">{stat.label}</p><p className="mt-1 break-words text-[13px] font-bold leading-tight sm:text-base">{stat.value}</p></div>)}
             </div>
             <p className="mx-auto mt-5 max-w-[520px] font-serif text-base italic leading-relaxed text-muted-foreground sm:text-lg">{recipe.tagline ?? recipe.notes}</p>
             <div className="no-print mt-5 flex items-center justify-center gap-3">
@@ -120,51 +131,74 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
               <button onClick={copyLink} aria-label={copied ? 'Link copied' : 'Copy recipe link'} title={copied ? 'Link copied' : 'Copy link'} className="flex size-11 items-center justify-center rounded-full border border-border text-foreground transition hover:border-primary hover:text-primary"><Copy className="size-4" /></button>
             </div>
           </section>
-          <div className="recipe-divider mt-8 border-t border-border" />
-          <div className="recipe-layout mt-8 grid gap-10 lg:grid-cols-2 lg:gap-16">
-            <section>
-              <div className="mb-4 flex items-end justify-between gap-4"><div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Gather & check off</p><h2 className="mt-2 font-serif text-3xl sm:text-4xl">Ingredients</h2></div><span className="shrink-0 text-xs text-muted-foreground">{checked.length}/{recipe.ingredients.length} ready</span></div>
-              <ul className="ingredient-checklist">
-                <li className="border-b border-border">
-                  <button type="button" onClick={toggleAllIngredients} aria-pressed={allIngredientsChecked} className="flex w-full items-center gap-3 py-3 text-left text-sm font-semibold text-foreground">
-                    <span className={`flex size-5 shrink-0 items-center justify-center rounded-full border border-primary ${allIngredientsChecked ? 'bg-primary text-primary-foreground' : 'text-transparent'}`}>{allIngredientsChecked && <Check className="size-3.5" />}</span>
-                    Select all
-                  </button>
-                </li>
-                {recipe.ingredients.map((ingredient, index) => {
-                  const isChecked = checked.includes(index)
-                  return <li key={ingredient.name} className="ingredient-row border-b border-border last:border-b-0">
-                    <button type="button" onClick={() => toggleIngredient(index)} aria-pressed={isChecked} aria-label={`${isChecked ? 'Uncheck' : 'Check'} ${ingredient.name}`} className="flex w-full items-center gap-3 py-3.5 text-left">
-                      <span className={`flex size-5 shrink-0 items-center justify-center rounded-full border border-primary ${isChecked ? 'bg-primary text-primary-foreground' : 'text-transparent'}`}>{isChecked && <Check className="size-3.5" />}</span>
-                      <span className={`text-sm leading-relaxed sm:text-base ${isChecked ? 'text-muted-foreground line-through' : 'text-foreground'}`}><span className="font-bold">{ingredient.amount}</span>{' '}{ingredient.name}</span>
-                    </button>
-                  </li>
-                })}
-              </ul>
-            </section>
-            <section>
-              <div className="mb-4"><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">From start to finish</p><h2 className="mt-2 font-serif text-3xl sm:text-4xl">Directions</h2></div>
-              <ol className="method-list">
-                {recipe.steps.map((step, index) => <li key={step.title} className="method-step flex gap-4 border-b border-border py-5 first:pt-1 last:border-b-0"><span className="shrink-0 font-serif text-3xl leading-none text-primary sm:text-4xl">{index + 1}</span><div><h3 className="text-base font-bold sm:text-lg">{step.title}</h3><p className="mt-2 text-sm leading-7 text-muted-foreground sm:text-base">{step.text}</p></div></li>)}
-              </ol>
-            </section>
-          </div>
-          {recipe.steps.some(step => step.photos?.length) && <section className="step-by-step mt-12">
-            <div className="mb-6"><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">See it in action</p><h2 className="mt-2 font-serif text-3xl sm:text-4xl">Step by step</h2></div>
+          <div className="recipe-divider no-print mt-8 border-t border-border" />
+          <section className="no-print mx-auto mt-8 max-w-3xl">
+            <div className="mb-4 flex items-end justify-between gap-4"><div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Gather & check off</p><h2 className="mt-2 font-serif text-3xl sm:text-4xl">Ingredients</h2></div><span className="shrink-0 text-xs text-muted-foreground">{checked.length}/{recipe.ingredients.length} ready</span></div>
+            <ul className="ingredient-checklist">
+              <li className="border-b border-border">
+                <button type="button" onClick={toggleAllIngredients} aria-pressed={allIngredientsChecked} className="flex w-full items-center gap-3 py-3 text-left text-sm font-semibold text-foreground">
+                  <span className={`flex size-5 shrink-0 items-center justify-center rounded-full border border-primary ${allIngredientsChecked ? 'bg-primary text-primary-foreground' : 'text-transparent'}`}>{allIngredientsChecked && <Check className="size-3.5" />}</span>
+                  Select all
+                </button>
+              </li>
+              {ingredientGroups.map(({ group, items }) => <li key={group || 'all'} className="border-b border-border last:border-b-0">
+                {group && <p className="pt-4 text-[11px] font-bold uppercase tracking-[0.16em] text-primary">{group}</p>}
+                <ul>
+                  {items.map(({ ingredient, index }) => {
+                    const isChecked = checked.includes(index)
+                    return <li key={index} className="ingredient-row">
+                      <button type="button" onClick={() => toggleIngredient(index)} aria-pressed={isChecked} aria-label={`${isChecked ? 'Uncheck' : 'Check'} ${ingredient.name}`} className="flex w-full items-center gap-3 py-3 text-left">
+                        <span className={`flex size-5 shrink-0 items-center justify-center rounded-full border border-primary ${isChecked ? 'bg-primary text-primary-foreground' : 'text-transparent'}`}>{isChecked && <Check className="size-3.5" />}</span>
+                        <span className={`text-sm leading-relaxed sm:text-base ${isChecked ? 'text-muted-foreground line-through' : 'text-foreground'}`}><span className="font-bold">{ingredient.amount}</span>{' '}{ingredient.name}</span>
+                      </button>
+                    </li>
+                  })}
+                </ul>
+              </li>)}
+            </ul>
+          </section>
+          <section className="step-by-step no-print mx-auto mt-12 max-w-3xl">
+            <div className="mb-6"><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">{hasGuide ? 'See it in action' : 'From start to finish'}</p><h2 className="mt-2 font-serif text-3xl sm:text-4xl">{hasGuide ? 'Step by step' : 'Directions'}</h2></div>
             <ol>
               {recipe.steps.map((step, index) => <li key={step.title} className="step-photo-item border-b border-border py-7 first:pt-0 last:border-b-0">
                 <div className="flex gap-4">
                   <span className="shrink-0 font-serif text-3xl leading-none text-primary sm:text-4xl">{index + 1}</span>
-                  <div><h3 className="text-base font-bold sm:text-lg">{step.title}</h3><p className="mt-2 text-sm leading-7 text-muted-foreground sm:text-base">{step.text}</p></div>
+                  <h3 className="text-base font-bold sm:text-lg">{step.title}</h3>
                 </div>
-                {!!step.photos?.length && <div className={`mt-5 grid gap-4 ${step.photos.length === 1 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'}`}>
-                  {step.photos.map(photo => <figure key={photo.src}>
-                    <img src={withBase(photo.src)} alt={`${step.title}: ${photo.caption}`} loading="lazy" className="step-photo aspect-[4/3] w-full rounded-xl object-cover" />
-                    <figcaption className="mt-2 text-sm text-muted-foreground">{photo.caption}</figcaption>
-                  </figure>)}
+                {hasGuide && <div className="mt-4">
+                  {step.photos?.length
+                    ? <div className={`grid gap-4 ${step.photos.length === 1 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'}`}>
+                        {step.photos.map(photo => <figure key={photo.src}>
+                          <img src={withBase(photo.src)} alt={`${step.title}: ${photo.caption}`} loading="lazy" className="step-photo aspect-[4/3] w-full rounded-xl object-cover" />
+                          <figcaption className="mt-2 text-sm text-muted-foreground">{photo.caption}</figcaption>
+                        </figure>)}
+                      </div>
+                    : <div className="flex h-40 w-full flex-col items-center justify-center gap-2 rounded-xl bg-muted text-muted-foreground sm:h-48"><Camera className="size-6" /><span className="text-sm">Step photo coming soon</span></div>}
                 </div>}
+                <div className={hasGuide ? 'mt-4' : 'mt-2 pl-10 sm:pl-12'}>
+                  {!!step.details?.length && <ol className="list-decimal space-y-1.5 pl-5 text-sm leading-7 text-foreground marker:font-bold sm:text-base">{step.details.map(line => <li key={line}>{line}</li>)}</ol>}
+                  {!!step.text && <p className="text-sm leading-7 text-muted-foreground sm:text-base">{step.text}</p>}
+                  {step.callout && <p className="mt-3 rounded-lg bg-accent px-4 py-3 text-sm leading-relaxed text-foreground sm:text-base"><span className="font-bold text-primary">{step.callout.label}{step.callout.label.endsWith('?') ? '' : ':'}</span> {step.callout.text}</p>}
+                </div>
               </li>)}
             </ol>
+          </section>
+          {hasGuide && <section className="recipe-card mx-auto mt-14 max-w-3xl rounded-xl border border-border p-5 sm:p-8">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Recipe card</p>
+            <h2 className="mt-2 font-serif text-2xl sm:text-3xl">{recipe.name}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base"><span className="font-bold text-foreground">Yield:</span> {yieldText}{recipe.times?.map(t => <span key={t.label}> · <span className="font-bold text-foreground">{t.label}:</span> {t.value}</span>)}</p>
+            <h3 className="mt-6 font-serif text-xl">Ingredients</h3>
+            {ingredientGroups.map(({ group, items }) => <div key={group || 'all'} className="mt-3">
+              {group && <p className="text-sm font-bold">{group}</p>}
+              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-relaxed sm:text-base">{items.map(({ ingredient, index }) => <li key={index}>{ingredient.amount} {ingredient.name}</li>)}</ul>
+            </div>)}
+            <h3 className="mt-6 font-serif text-xl">Instructions</h3>
+            <ol className="mt-3 space-y-4">
+              {cardSteps.map((step, index) => <li key={step.title}><p className="text-sm font-bold sm:text-base">{index + 1}. {step.title}</p><p className="mt-1 text-sm leading-relaxed text-muted-foreground sm:text-base">{step.text}</p></li>)}
+            </ol>
+            {recipe.closing && <p className="mt-4 text-sm font-bold sm:text-base">{recipe.closing}</p>}
+            {!!recipe.tips?.length && <><h3 className="mt-6 font-serif text-xl">Important tips</h3><ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed sm:text-base">{recipe.tips.map(tip => <li key={tip}>{tip}</li>)}</ul></>}
+            {!!recipe.makeAhead?.length && <><h3 className="mt-6 font-serif text-xl">Make-ahead</h3><div className="mt-2 space-y-2 text-sm leading-relaxed sm:text-base">{recipe.makeAhead.map(line => <p key={line}>{line}</p>)}</div></>}
           </section>}
           <aside className="notes-box mt-10 rounded-xl border border-border bg-accent p-5 sm:p-6"><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Kitchen notes</p><p className="mt-2 font-serif text-sm italic leading-relaxed text-foreground sm:text-base">{recipe.notes}</p></aside>
           <footer className="mt-10 border-t border-border px-5 py-6 text-center text-xs text-muted-foreground">Made for the love of a home-cooked meal</footer>

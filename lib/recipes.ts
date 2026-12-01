@@ -1,5 +1,11 @@
-export type Ingredient = { name: string; amount: string }
-export type RecipeStep = { title: string; text: string; photos?: { src: string; caption: string }[] }
+export type Ingredient = { name: string; amount: string; group?: string }
+export type RecipeStep = {
+  title: string
+  text: string
+  details?: string[]
+  callout?: { label: string; text: string }
+  photos?: { src: string; caption: string }[]
+}
 export type Recipe = {
   name: string
   slug: string
@@ -7,12 +13,18 @@ export type Recipe = {
   difficulty: 'Easy' | 'Medium' | 'Hard'
   time: string
   servings: number | null
+  yield?: string
+  times?: { label: string; value: string }[]
   tags: string[]
   tagline?: string
   notes: string
   photo: string
   ingredients: Ingredient[]
   steps: RecipeStep[]
+  card?: { title: string; text: string }[]
+  closing?: string
+  tips?: string[]
+  makeAhead?: string[]
 }
 
 import generated from '@/data/recipes.json'
@@ -25,7 +37,7 @@ const slugify = (name: string) => name.toLowerCase().replace(/&/g, 'and').replac
 const fromNotion = generated as unknown as Recipe[]
 export const recipes: Recipe[] = fromNotion.length
   ? fromNotion
-  : sampleRecipes.map(r => ({ ...r, slug: slugify(r.name), tagline: r.notes }) as Recipe)
+  : sampleRecipes.map(r => ({ ...r, slug: slugify(r.name), tagline: (r as { tagline?: string }).tagline ?? r.notes }) as Recipe)
 
 export const categories = ['Mains', 'Sides', 'Condiments & Sauces', 'Baked Goods & Breads', 'Desserts', 'Beverages', 'Snacks', 'Techniques & Skills', 'Home & Non-Food']
 export const tags = ['Instant Pot', 'Air Fryer', 'Oven', 'Stovetop', 'No-Cook', 'Freezer-Friendly', 'Meal Prep', 'High-Protein', 'Kid-Friendly', 'Quick', 'Make-Ahead']
