@@ -2047,7 +2047,7 @@
   },
   {
     "slug": "basic-rustic-loaf-rosemary-garlic-thyme",
-    "photo": "",
+    "photo": "/images/basic-rustic-loaf-rosemary-garlic-thyme-photo-5.jpg",
     "difficulty": "Easy",
     "servings": null,
     "tags": [],
@@ -2104,35 +2104,73 @@
     "steps": [
       {
         "title": "Bloom the yeast",
-        "text": "In the Ninja food processor bowl, combine the warm water (or almond milk), sugar, and yeast. Let sit 5 to 10 minutes until lightly foamy."
+        "text": "In the Ninja food processor bowl, combine the warm water (or almond milk), sugar, and yeast. Let sit 5 to 10 minutes until lightly foamy.",
+        "photos": []
       },
       {
         "title": "Add the rest",
-        "text": "Add the flour and salt, along with the oil or butter, rosemary, garlic, and thyme."
+        "text": "Add the flour and salt, along with the oil or butter, rosemary, garlic, and thyme.",
+        "photos": [
+          {
+            "src": "/images/basic-rustic-loaf-rosemary-garlic-thyme-photo-1.jpg",
+            "caption": ""
+          }
+        ]
       },
       {
         "title": "Run the dough cycle",
-        "text": "Run the food processor's dough cycle until the dough is smooth and slightly tacky."
+        "text": "Run the food processor's dough cycle until the dough is smooth and slightly tacky.",
+        "photos": [
+          {
+            "src": "/images/basic-rustic-loaf-rosemary-garlic-thyme-photo-2.jpg",
+            "caption": ""
+          }
+        ]
       },
       {
         "title": "First rise",
-        "text": "Transfer dough to a lightly oiled, covered bowl. Let rise until doubled, about 45 minutes."
+        "text": "Transfer dough to a lightly oiled, covered bowl. Let rise until doubled, about 45 minutes.",
+        "photos": [
+          {
+            "src": "/images/basic-rustic-loaf-rosemary-garlic-thyme-photo-2.jpg",
+            "caption": ""
+          }
+        ]
       },
       {
         "title": "Shape",
-        "text": "Gently deflate the dough, shape it, place it into a loaf pan, and cover."
+        "text": "Gently deflate the dough, shape it, place it into a loaf pan, and cover.",
+        "photos": [
+          {
+            "src": "/images/basic-rustic-loaf-rosemary-garlic-thyme-photo-3.jpg",
+            "caption": ""
+          }
+        ]
       },
       {
         "title": "Second rise",
-        "text": "Let rise again 30 to 45 minutes until puffy."
+        "text": "Let rise again 30 to 45 minutes until puffy.",
+        "photos": []
       },
       {
         "title": "Bake",
-        "text": "Bake at 375°F for 25 to 30 minutes, until golden brown and the loaf sounds hollow when tapped."
+        "text": "Bake at 375°F for 25 to 30 minutes, until golden brown and the loaf sounds hollow when tapped.",
+        "photos": [
+          {
+            "src": "/images/basic-rustic-loaf-rosemary-garlic-thyme-photo-4.jpg",
+            "caption": ""
+          }
+        ]
       },
       {
         "title": "Cool",
-        "text": "Cool completely before slicing."
+        "text": "Cool completely before slicing.",
+        "photos": [
+          {
+            "src": "/images/basic-rustic-loaf-rosemary-garlic-thyme-photo-5.jpg",
+            "caption": ""
+          }
+        ]
       }
     ]
   },
@@ -2526,7 +2564,7 @@
   },
   {
     "slug": "homemade-mayonnaise",
-    "photo": "",
+    "photo": "/images/homemade-mayonnaise-photo-4.jpg",
     "difficulty": "Easy",
     "servings": null,
     "tags": [
@@ -2570,15 +2608,33 @@
     "steps": [
       {
         "title": "Whisk base",
-        "text": "Whisk egg yolk, mustard, and lemon juice until pale and slightly thickened."
+        "text": "Whisk egg yolk, mustard, and lemon juice until pale and slightly thickened.",
+        "photos": [
+          {
+            "src": "/images/homemade-mayonnaise-photo-1.jpg",
+            "caption": ""
+          }
+        ]
       },
       {
         "title": "Emulsify",
-        "text": "Add oil one drop at a time at first, whisking constantly, then in a slow thin stream once thickened."
+        "text": "Add oil one drop at a time at first, whisking constantly, then in a slow thin stream once thickened.",
+        "photos": [
+          {
+            "src": "/images/homemade-mayonnaise-photo-2.jpg",
+            "caption": ""
+          }
+        ]
       },
       {
         "title": "Season",
-        "text": "Stir in salt, taste, adjust."
+        "text": "Stir in salt, taste, adjust.",
+        "photos": [
+          {
+            "src": "/images/homemade-mayonnaise-photo-3.jpg",
+            "caption": ""
+          }
+        ]
       }
     ],
     "tips": [
@@ -2588,7 +2644,7 @@
   },
   {
     "slug": "homemade-taco-seasoning",
-    "photo": "",
+    "photo": "/images/homemade-taco-seasoning-photo-4.jpg",
     "difficulty": "Easy",
     "servings": null,
     "tags": [
@@ -2649,11 +2705,27 @@
     "steps": [
       {
         "title": "Combine",
-        "text": "Combine all ingredients in a small bowl and stir until evenly mixed."
+        "text": "Combine all ingredients in a small bowl and stir until evenly mixed.",
+        "photos": [
+          {
+            "src": "/images/homemade-taco-seasoning-photo-1.jpg",
+            "caption": ""
+          },
+          {
+            "src": "/images/homemade-taco-seasoning-photo-2.jpg",
+            "caption": ""
+          }
+        ]
       },
       {
         "title": "Store",
-        "text": "Store in an airtight container or spice jar."
+        "text": "Store in an airtight container or spice jar.",
+        "photos": [
+          {
+            "src": "/images/homemade-taco-seasoning-photo-3.jpg",
+            "caption": ""
+          }
+        ]
       }
     ],
     "tips": [
@@ -2663,7 +2735,7 @@
   },
   {
     "slug": "homemade-tartar-sauce",
-    "photo": "",
+    "photo": "/images/homemade-tartar-sauce-photo-4.jpg",
     "difficulty": "Easy",
     "servings": null,
     "tags": [
@@ -2716,11 +2788,27 @@
     "steps": [
       {
         "title": "Mix",
-        "text": "Stir all ingredients together in a bowl until well combined."
+        "text": "Stir all ingredients together in a bowl until well combined.",
+        "photos": [
+          {
+            "src": "/images/homemade-tartar-sauce-photo-1.jpg",
+            "caption": ""
+          },
+          {
+            "src": "/images/homemade-tartar-sauce-photo-2.jpg",
+            "caption": ""
+          }
+        ]
       },
       {
         "title": "Chill",
-        "text": "Refrigerate at least 15–20 minutes before serving so the flavors meld."
+        "text": "Refrigerate at least 15–20 minutes before serving so the flavors meld.",
+        "photos": [
+          {
+            "src": "/images/homemade-tartar-sauce-photo-3.jpg",
+            "caption": ""
+          }
+        ]
       }
     ],
     "tips": [
@@ -2729,7 +2817,7 @@
   },
   {
     "slug": "pico-de-gallo-fresh-salsa",
-    "photo": "",
+    "photo": "/images/pico-de-gallo-fresh-salsa-photo-4.jpg",
     "difficulty": "Easy",
     "servings": null,
     "tags": [
@@ -2797,23 +2885,53 @@
     "steps": [
       {
         "title": "Dice",
-        "text": "Dice tomatoes, onion, and pepper evenly."
+        "text": "Dice tomatoes, onion, and pepper evenly.",
+        "photos": [
+          {
+            "src": "/images/pico-de-gallo-fresh-salsa-photo-1.jpg",
+            "caption": ""
+          }
+        ]
       },
       {
         "title": "Combine",
-        "text": "Combine everything in a bowl."
+        "text": "Combine everything in a bowl.",
+        "photos": [
+          {
+            "src": "/images/pico-de-gallo-fresh-salsa-photo-2.jpg",
+            "caption": ""
+          }
+        ]
       },
       {
         "title": "Add lime and salt",
-        "text": "Add lime juice and salt."
+        "text": "Add lime juice and salt.",
+        "photos": [
+          {
+            "src": "/images/pico-de-gallo-fresh-salsa-photo-2.jpg",
+            "caption": ""
+          }
+        ]
       },
       {
         "title": "Mix and taste",
-        "text": "Mix gently, taste, and adjust."
+        "text": "Mix gently, taste, and adjust.",
+        "photos": [
+          {
+            "src": "/images/pico-de-gallo-fresh-salsa-photo-3.jpg",
+            "caption": ""
+          }
+        ]
       },
       {
         "title": "Rest",
-        "text": "Let rest 5–10 minutes."
+        "text": "Let rest 5–10 minutes.",
+        "photos": [
+          {
+            "src": "/images/pico-de-gallo-fresh-salsa-photo-3.jpg",
+            "caption": ""
+          }
+        ]
       }
     ],
     "tips": [
