@@ -535,7 +535,7 @@
   },
   {
     "slug": "homemade-lo-mein",
-    "photo": "",
+    "photo": "/images/homemade-lo-mein-photo-8.jpg",
     "name": "Homemade Lo Mein",
     "category": "Mains",
     "difficulty": "Easy",
@@ -594,31 +594,73 @@
     "steps": [
       {
         "title": "Cook the noodles",
-        "text": "Boil ramen noodles 2–3 minutes, slightly underdone since they'll finish in the sauce. Drain and rinse with cold water."
+        "text": "Boil ramen noodles 2–3 minutes, slightly underdone since they'll finish in the sauce. Drain and rinse with cold water.",
+        "photos": [
+          {
+            "src": "/images/homemade-lo-mein-photo-1.jpg",
+            "caption": "Cook the noodles"
+          }
+        ]
       },
       {
         "title": "Mix the sauce",
-        "text": "Stir together soy sauce, sesame oil, brown sugar, and garlic in a small bowl. Set aside."
+        "text": "Stir together soy sauce, sesame oil, brown sugar, and garlic in a small bowl. Set aside.",
+        "photos": [
+          {
+            "src": "/images/homemade-lo-mein-photo-2.jpg",
+            "caption": "Mix the sauce"
+          }
+        ]
       },
       {
         "title": "Cook the protein",
-        "text": "Heat oil in a skillet over high heat. Stir-fry protein until cooked through, moving constantly. Remove and set aside."
+        "text": "Heat oil in a skillet over high heat. Stir-fry protein until cooked through, moving constantly. Remove and set aside.",
+        "photos": [
+          {
+            "src": "/images/homemade-lo-mein-photo-3.jpg",
+            "caption": "Cook the protein"
+          }
+        ]
       },
       {
         "title": "Stir-fry the vegetables",
-        "text": "Same pan, same oil. Add frozen or fresh veg, stir-fry a few minutes until heated through with a little bite left, not mushy."
+        "text": "Same pan, same oil. Add frozen or fresh veg, stir-fry a few minutes until heated through with a little bite left, not mushy.",
+        "photos": [
+          {
+            "src": "/images/homemade-lo-mein-photo-4.jpg",
+            "caption": "Stir-fry the vegetables"
+          }
+        ]
       },
       {
         "title": "Combine",
-        "text": "Return protein to the pan with the vegetables."
+        "text": "Return protein to the pan with the vegetables.",
+        "photos": [
+          {
+            "src": "/images/homemade-lo-mein-photo-5.jpg",
+            "caption": "Combine"
+          }
+        ]
       },
       {
         "title": "Add noodles and sauce",
-        "text": "Toss in the cooked noodles, pour sauce over everything."
+        "text": "Toss in the cooked noodles, pour sauce over everything.",
+        "photos": [
+          {
+            "src": "/images/homemade-lo-mein-photo-6.jpg",
+            "caption": "Add noodles and sauce"
+          }
+        ]
       },
       {
         "title": "Toss to coat",
-        "text": "Stir-fry 30–60 seconds until noodles are evenly coated and everything is hot."
+        "text": "Stir-fry 30–60 seconds until noodles are evenly coated and everything is hot.",
+        "photos": [
+          {
+            "src": "/images/homemade-lo-mein-photo-7.jpg",
+            "caption": "Toss to coat"
+          }
+        ]
       }
     ],
     "tips": [
@@ -629,7 +671,7 @@
   },
   {
     "slug": "instant-pot-chicken-and-dumplings",
-    "photo": "",
+    "photo": "/images/instant-pot-chicken-and-dumplings-photo-8.jpg",
     "name": "Instant Pot Chicken & Dumplings",
     "category": "Mains",
     "difficulty": "Easy",
@@ -696,39 +738,93 @@
     "steps": [
       {
         "title": "Add the broth",
-        "text": "Pour chicken broth into the Instant Pot."
+        "text": "Pour chicken broth into the Instant Pot.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chicken-and-dumplings-photo-1.jpg",
+            "caption": "Add the broth"
+          }
+        ]
       },
       {
         "title": "Add chicken and vegetables",
-        "text": "Add chicken breasts, frozen vegetables, onion, garlic salt, poultry seasoning, salt, and pepper."
+        "text": "Add chicken breasts, frozen vegetables, onion, garlic salt, poultry seasoning, salt, and pepper.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chicken-and-dumplings-photo-2.jpg",
+            "caption": "Add chicken and vegetables"
+          }
+        ]
       },
       {
         "title": "Top with soup",
-        "text": "Spoon cream of chicken soup over the top. Do not stir."
+        "text": "Spoon cream of chicken soup over the top. Do not stir.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chicken-and-dumplings-photo-3.jpg",
+            "caption": "Top with soup"
+          }
+        ]
       },
       {
         "title": "Pressure cook",
-        "text": "Lock lid, seal valve. Cook on High Pressure for 25 minutes."
+        "text": "Lock lid, seal valve. Cook on High Pressure for 25 minutes.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chicken-and-dumplings-photo-4.jpg",
+            "caption": "Pressure cook"
+          }
+        ]
       },
       {
         "title": "Quick release",
-        "text": "Quick release. Remove lid."
+        "text": "Quick release. Remove lid.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chicken-and-dumplings-photo-4.jpg",
+            "caption": "Quick release"
+          }
+        ]
       },
       {
         "title": "Shred the chicken",
-        "text": "Take out chicken, shred with two forks, return to pot and stir."
+        "text": "Take out chicken, shred with two forks, return to pot and stir.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chicken-and-dumplings-photo-5.jpg",
+            "caption": "Shred the chicken"
+          }
+        ]
       },
       {
         "title": "Add the biscuits",
-        "text": "Cut each biscuit into 4 pieces, place on top of mixture."
+        "text": "Cut each biscuit into 4 pieces, place on top of mixture.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chicken-and-dumplings-photo-6.jpg",
+            "caption": "Add the biscuits"
+          }
+        ]
       },
       {
         "title": "Cook the dumplings",
-        "text": "Close lid, cook on High Pressure for 4 minutes."
+        "text": "Close lid, cook on High Pressure for 4 minutes.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chicken-and-dumplings-photo-7.jpg",
+            "caption": "Cook the dumplings"
+          }
+        ]
       },
       {
         "title": "Release and serve",
-        "text": "Quick release, stir gently, serve warm."
+        "text": "Quick release, stir gently, serve warm.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chicken-and-dumplings-photo-8.jpg",
+            "caption": "Release and serve"
+          }
+        ]
       }
     ],
     "tips": [
@@ -740,7 +836,7 @@
   },
   {
     "slug": "instant-pot-chili",
-    "photo": "/images/chili-step-05.png",
+    "photo": "/images/instant-pot-chili-photo-8.jpg",
     "name": "Instant Pot Chili",
     "category": "Mains",
     "difficulty": "Easy",
@@ -835,44 +931,80 @@
         "text": "Set Instant Pot to Sauté, brown and crumble the ground meat until no pink remains. Drain excess fat.",
         "photos": [
           {
-            "src": "/images/chili-step-01.png",
-            "caption": "Beef and onion browning"
+            "src": "/images/instant-pot-chili-photo-1.jpg",
+            "caption": "Brown the meat"
           }
         ]
       },
       {
         "title": "Sauté the veggies",
-        "text": "Add diced onion, bell pepper, and celery to the pot. Cook 3–4 minutes until softened."
+        "text": "Add diced onion, bell pepper, and celery to the pot. Cook 3–4 minutes until softened.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chili-photo-2.jpg",
+            "caption": "Sauté the veggies"
+          }
+        ]
       },
       {
         "title": "Deglaze",
-        "text": "Pour in a splash of the broth, scraping up any browned bits from the bottom to prevent a \"burn\" error."
+        "text": "Pour in a splash of the broth, scraping up any browned bits from the bottom to prevent a \"burn\" error.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chili-photo-3.jpg",
+            "caption": "Deglaze"
+          }
+        ]
       },
       {
         "title": "Add everything else",
         "text": "Stir in tomato sauce, beans, corn, remaining broth, and all seasonings.",
         "photos": [
           {
-            "src": "/images/chili-step-03.png",
-            "caption": "Tomatoes, beans, and broth added"
+            "src": "/images/instant-pot-chili-photo-4.jpg",
+            "caption": "Add everything else"
           }
         ]
       },
       {
         "title": "Pressure cook",
-        "text": "Seal lid, set to high pressure, 15 minutes."
+        "text": "Seal lid, set to high pressure, 15 minutes.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chili-photo-5.jpg",
+            "caption": "Pressure cook"
+          }
+        ]
       },
       {
         "title": "Natural release",
-        "text": "Let sit 10 minutes before manually venting the rest."
+        "text": "Let sit 10 minutes before manually venting the rest.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chili-photo-6.jpg",
+            "caption": "Natural release"
+          }
+        ]
       },
       {
         "title": "Stir and taste",
-        "text": "Adjust seasoning, add more Slap Ya Mama or hot sauce if you want more heat."
+        "text": "Adjust seasoning, add more Slap Ya Mama or hot sauce if you want more heat.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chili-photo-7.jpg",
+            "caption": "Stir and taste"
+          }
+        ]
       },
       {
         "title": "Serve",
-        "text": "Top with shredded cheese, sour cream, or diced onion if desired."
+        "text": "Top with shredded cheese, sour cream, or diced onion if desired.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chili-photo-8.jpg",
+            "caption": "Serve"
+          }
+        ]
       }
     ],
     "tips": [
@@ -882,7 +1014,7 @@
   },
   {
     "slug": "instant-pot-lasagna-soup",
-    "photo": "",
+    "photo": "/images/instant-pot-lasagna-soup-photo-9.jpg",
     "name": "Instant Pot Lasagna Soup",
     "category": "Mains",
     "difficulty": "Easy",
@@ -973,35 +1105,83 @@
     "steps": [
       {
         "title": "Brown the beef",
-        "text": "Sauté beef until browned. Drain excess grease."
+        "text": "Sauté beef until browned. Drain excess grease.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-lasagna-soup-photo-1.jpg",
+            "caption": "Brown the beef"
+          }
+        ]
       },
       {
         "title": "Add onion and garlic",
-        "text": "Add onion and garlic. Cook 2 minutes."
+        "text": "Add onion and garlic. Cook 2 minutes.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-lasagna-soup-photo-2.jpg",
+            "caption": "Add onion and garlic"
+          }
+        ]
       },
       {
         "title": "Add tomato paste and seasonings",
-        "text": "Add tomato paste and seasonings. Stir."
+        "text": "Add tomato paste and seasonings. Stir.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-lasagna-soup-photo-3.jpg",
+            "caption": "Add tomato paste and seasonings"
+          }
+        ]
       },
       {
         "title": "Add tomatoes and broth",
-        "text": "Add tomatoes and broth. Scrape bottom."
+        "text": "Add tomatoes and broth. Scrape bottom.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-lasagna-soup-photo-4.jpg",
+            "caption": "Add tomatoes and broth"
+          }
+        ]
       },
       {
         "title": "Add the noodles",
-        "text": "Break noodles into pieces, place on top. Do not stir deeply."
+        "text": "Break noodles into pieces, place on top. Do not stir deeply.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-lasagna-soup-photo-5.jpg",
+            "caption": "Add the noodles"
+          }
+        ]
       },
       {
         "title": "Pressure cook",
-        "text": "Pressure cook 5 minutes."
+        "text": "Pressure cook 5 minutes.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-lasagna-soup-photo-6.jpg",
+            "caption": "Pressure cook"
+          }
+        ]
       },
       {
         "title": "Quick release",
-        "text": "Quick release carefully."
+        "text": "Quick release carefully.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-lasagna-soup-photo-7.jpg",
+            "caption": "Quick release"
+          }
+        ]
       },
       {
         "title": "Add the cheese",
-        "text": "Stir in cheeses or add a scoop of ricotta/mozzarella to each bowl."
+        "text": "Stir in cheeses or add a scoop of ricotta/mozzarella to each bowl.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-lasagna-soup-photo-8.jpg",
+            "caption": "Add the cheese"
+          }
+        ]
       }
     ],
     "tips": [
@@ -1011,7 +1191,7 @@
   },
   {
     "slug": "loaded-shrimp-and-broccoli-baked-potatoes",
-    "photo": "",
+    "photo": "/images/loaded-shrimp-and-broccoli-baked-potatoes-photo-8.jpg",
     "name": "Loaded Shrimp & Broccoli Baked Potatoes",
     "category": "Mains",
     "difficulty": "Medium",
@@ -1113,31 +1293,77 @@
     "steps": [
       {
         "title": "Air-fry the potatoes",
-        "text": "Rinse the russets, poke a few holes, pat dry, then rub with oil and coarse salt. Air fry at 400F for 40 to 50 min, no foil, flipping once halfway. Done when a fork slides in easily or the inside reads about 205F."
+        "text": "Rinse the russets, poke a few holes, pat dry, then rub with oil and coarse salt. Air fry at 400F for 40 to 50 min, no foil, flipping once halfway. Done when a fork slides in easily or the inside reads about 205F.",
+        "photos": [
+          {
+            "src": "/images/loaded-shrimp-and-broccoli-baked-potatoes-photo-1.jpg",
+            "caption": "Air-fry the potatoes"
+          }
+        ]
       },
       {
         "title": "Cook the shrimp",
-        "text": "Season the shrimp with smoked paprika, salt, and garlic powder. Heat olive oil in a skillet over medium and cook 3 to 4 min until opaque. Set 1 to 2 whole shrimp aside for topping; roughly chop the rest."
+        "text": "Season the shrimp with smoked paprika, salt, and garlic powder. Heat olive oil in a skillet over medium and cook 3 to 4 min until opaque. Set 1 to 2 whole shrimp aside for topping; roughly chop the rest.",
+        "photos": [
+          {
+            "src": "/images/loaded-shrimp-and-broccoli-baked-potatoes-photo-2.jpg",
+            "caption": "Cook the shrimp"
+          }
+        ]
       },
       {
         "title": "Cook the broccoli",
-        "text": "Steam or saute the chopped florets until bright green and just tender, about 3 to 4 min. Keep them small so they fold into the filling evenly."
+        "text": "Steam or saute the chopped florets until bright green and just tender, about 3 to 4 min. Keep them small so they fold into the filling evenly.",
+        "photos": [
+          {
+            "src": "/images/loaded-shrimp-and-broccoli-baked-potatoes-photo-3.jpg",
+            "caption": "Cook the broccoli"
+          }
+        ]
       },
       {
         "title": "Scoop",
-        "text": "Cut the potatoes in half and scoop the flesh into a bowl, leaving about 1/4 inch inside the skin so the shells stay sturdy. Mix the flesh with heavy whipping cream, butter, sour cream, garlic powder, salt, the chopped shrimp, and the broccoli."
+        "text": "Cut the potatoes in half and scoop the flesh into a bowl, leaving about 1/4 inch inside the skin so the shells stay sturdy. Mix the flesh with heavy whipping cream, butter, sour cream, garlic powder, salt, the chopped shrimp, and the broccoli.",
+        "photos": [
+          {
+            "src": "/images/loaded-shrimp-and-broccoli-baked-potatoes-photo-4.jpg",
+            "caption": "Scoop"
+          },
+          {
+            "src": "/images/loaded-shrimp-and-broccoli-baked-potatoes-photo-5.jpg",
+            "caption": "Scoop"
+          }
+        ]
       },
       {
         "title": "Crisp the shells (optional)",
-        "text": "Brush the empty shells inside and out with butter or oil, then air fry 4 to 5 min at 400F."
+        "text": "Brush the empty shells inside and out with butter or oil, then air fry 4 to 5 min at 400F.",
+        "photos": [
+          {
+            "src": "/images/loaded-shrimp-and-broccoli-baked-potatoes-photo-6.jpg",
+            "caption": "Crisp the shells (optional)"
+          }
+        ]
       },
       {
         "title": "Stuff and brown",
-        "text": "Fill the shells and air fry the stuffed halves 4 to 5 min at 400F to brown the tops."
+        "text": "Fill the shells and air fry the stuffed halves 4 to 5 min at 400F to brown the tops.",
+        "photos": [
+          {
+            "src": "/images/loaded-shrimp-and-broccoli-baked-potatoes-photo-7.jpg",
+            "caption": "Stuff and brown"
+          }
+        ]
       },
       {
         "title": "Top and serve",
-        "text": "Finish with the whole shrimp, crumbled bacon, chives, and a dollop of sour cream."
+        "text": "Finish with the whole shrimp, crumbled bacon, chives, and a dollop of sour cream.",
+        "photos": [
+          {
+            "src": "/images/loaded-shrimp-and-broccoli-baked-potatoes-photo-8.jpg",
+            "caption": "Top and serve"
+          }
+        ]
       }
     ],
     "tips": [
@@ -1149,7 +1375,7 @@
   },
   {
     "slug": "melt-in-your-mouth-instant-pot-beef-brisket-point",
-    "photo": "",
+    "photo": "/images/melt-in-your-mouth-instant-pot-beef-brisket-point-photo-8.jpg",
     "name": "Melt-in-Your-Mouth Instant Pot Beef Brisket Point",
     "category": "Mains",
     "difficulty": "Medium",
@@ -1205,35 +1431,87 @@
     "steps": [
       {
         "title": "Season the brisket",
-        "text": "Pat dry, season all sides generously."
+        "text": "Pat dry, season all sides generously.",
+        "photos": [
+          {
+            "src": "/images/melt-in-your-mouth-instant-pot-beef-brisket-point-photo-1.jpg",
+            "caption": "Season the brisket"
+          }
+        ]
       },
       {
         "title": "Sear the meat (Sauté mode)",
-        "text": "Brown 3–4 min per side until deep crust forms. Remove and set aside."
+        "text": "Brown 3–4 min per side until deep crust forms. Remove and set aside.",
+        "photos": [
+          {
+            "src": "/images/melt-in-your-mouth-instant-pot-beef-brisket-point-photo-2.jpg",
+            "caption": "Sear the meat (Sauté mode)"
+          }
+        ]
       },
       {
         "title": "Sauté the onions & scrape the pot",
-        "text": "Soften onions 2–3 min, pour in 1/2 cup bouillon broth, scrape up browned bits."
+        "text": "Soften onions 2–3 min, pour in 1/2 cup bouillon broth, scrape up browned bits.",
+        "photos": [
+          {
+            "src": "/images/melt-in-your-mouth-instant-pot-beef-brisket-point-photo-3.jpg",
+            "caption": "Sauté the onions & scrape the pot"
+          }
+        ]
       },
       {
         "title": "Assemble the pot",
-        "text": "Pour in remaining broth, place brisket on top of onions directly in liquid. No trivet needed."
+        "text": "Pour in remaining broth, place brisket on top of onions directly in liquid. No trivet needed.",
+        "photos": [
+          {
+            "src": "/images/melt-in-your-mouth-instant-pot-beef-brisket-point-photo-4.jpg",
+            "caption": "Assemble the pot"
+          }
+        ]
       },
       {
         "title": "Pressure cook",
-        "text": "High Pressure for 75 minutes."
+        "text": "High Pressure for 75 minutes.",
+        "photos": [
+          {
+            "src": "/images/melt-in-your-mouth-instant-pot-beef-brisket-point-photo-5.jpg",
+            "caption": "Pressure cook"
+          }
+        ]
       },
       {
         "title": "Natural pressure release",
-        "text": "Leave pot alone for 20 minutes. Do not quick release."
+        "text": "Leave pot alone for 20 minutes. Do not quick release.",
+        "photos": [
+          {
+            "src": "/images/melt-in-your-mouth-instant-pot-beef-brisket-point-photo-5.jpg",
+            "caption": "Natural pressure release"
+          }
+        ]
       },
       {
         "title": "Quick release & rest",
-        "text": "Vent remaining steam, rest brisket 10 minutes."
+        "text": "Vent remaining steam, rest brisket 10 minutes.",
+        "photos": [
+          {
+            "src": "/images/melt-in-your-mouth-instant-pot-beef-brisket-point-photo-6.jpg",
+            "caption": "Quick release & rest"
+          }
+        ]
       },
       {
         "title": "Shred & serve",
-        "text": "Shred with two forks, toss back into pot with onions and pan juices."
+        "text": "Shred with two forks, toss back into pot with onions and pan juices.",
+        "photos": [
+          {
+            "src": "/images/melt-in-your-mouth-instant-pot-beef-brisket-point-photo-7.jpg",
+            "caption": "Shred & serve"
+          },
+          {
+            "src": "/images/melt-in-your-mouth-instant-pot-beef-brisket-point-photo-8.jpg",
+            "caption": "Shred & serve"
+          }
+        ]
       }
     ],
     "guide": true
