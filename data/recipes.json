@@ -323,9 +323,9 @@
     "photo": "/images/cheesy-chicken-broccoli-and-rice-casserole-hero.jpg",
     "name": "Cheesy Chicken, Broccoli, and Rice Casserole",
     "category": "Mains",
-    "difficulty": "",
-    "time": "—",
-    "servings": null,
+    "difficulty": "Medium",
+    "time": "1 hr",
+    "servings": 6,
     "tags": [
       "Instant Pot",
       "Oven",
@@ -437,7 +437,17 @@
         ]
       }
     ],
-    "guide": true
+    "guide": true,
+    "times": [
+      {
+        "label": "Prep",
+        "value": "20 min"
+      },
+      {
+        "label": "Cook",
+        "value": "40 min"
+      }
+    ]
   },
   {
     "slug": "fried-fish-shrimp-and-fries",
@@ -2129,15 +2139,15 @@
   {
     "slug": "hot-cocoa",
     "photo": "",
-    "difficulty": "",
-    "servings": null,
+    "difficulty": "Easy",
+    "servings": 3,
     "tags": [
       "Stovetop"
     ],
     "notes": "Made with almond milk",
     "name": "Hot Cocoa",
     "category": "Beverages",
-    "time": "—",
+    "time": "10 min",
     "guide": true,
     "yield": "3 cups",
     "tagline": "Made with almond milk.",
@@ -2179,6 +2189,16 @@
       {
         "title": "Warm gently",
         "text": "Heat on the stove over low to medium heat, stirring so it doesn't scorch on the bottom. Do not let it boil hard."
+      }
+    ],
+    "times": [
+      {
+        "label": "Prep",
+        "value": "5 min"
+      },
+      {
+        "label": "Cook",
+        "value": "5 min"
       }
     ]
   },
