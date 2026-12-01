@@ -1518,7 +1518,7 @@
   },
   {
     "slug": "oven-roasted-chicken-thighs",
-    "photo": "",
+    "photo": "/images/oven-roasted-chicken-thighs-photo-6.jpg",
     "name": "Oven-Roasted Chicken Thighs",
     "category": "Mains",
     "difficulty": "Easy",
@@ -1573,23 +1573,52 @@
     "steps": [
       {
         "title": "Preheat the oven and pan",
-        "text": "Preheat oven to 450°F with the sheet pan inside."
+        "text": "Preheat oven to 450°F with the sheet pan inside.",
+        "photos": []
       },
       {
         "title": "Season the chicken",
-        "text": "Toss chicken thighs with oil and seasonings."
+        "text": "Toss chicken thighs with oil and seasonings.",
+        "photos": [
+          {
+            "src": "/images/oven-roasted-chicken-thighs-photo-1.jpg",
+            "caption": "Season the chicken"
+          },
+          {
+            "src": "/images/oven-roasted-chicken-thighs-photo-2.jpg",
+            "caption": "Season the chicken"
+          }
+        ]
       },
       {
         "title": "Arrange on the hot pan",
-        "text": "Carefully remove hot sheet pan, arrange chicken in a single layer."
+        "text": "Carefully remove hot sheet pan, arrange chicken in a single layer.",
+        "photos": [
+          {
+            "src": "/images/oven-roasted-chicken-thighs-photo-3.jpg",
+            "caption": "Arrange on the hot pan"
+          }
+        ]
       },
       {
         "title": "Bake",
-        "text": "Bake 20–25 minutes."
+        "text": "Bake 20–25 minutes.",
+        "photos": [
+          {
+            "src": "/images/oven-roasted-chicken-thighs-photo-4.jpg",
+            "caption": "Bake"
+          }
+        ]
       },
       {
         "title": "Broil to finish",
-        "text": "Broil last 2–4 minutes for extra color/char."
+        "text": "Broil last 2–4 minutes for extra color/char.",
+        "photos": [
+          {
+            "src": "/images/oven-roasted-chicken-thighs-photo-5.jpg",
+            "caption": "Broil to finish"
+          }
+        ]
       }
     ],
     "tips": [
@@ -1604,7 +1633,7 @@
   },
   {
     "slug": "sloppy-joe-style",
-    "photo": "",
+    "photo": "/images/sloppy-joe-style-photo-6.jpg",
     "name": "Sloppy Joe Style",
     "category": "Mains",
     "difficulty": "Easy",
@@ -1671,27 +1700,67 @@
     "steps": [
       {
         "title": "Brown the meat",
-        "text": "Cook and crumble ground meat in a skillet until no pink remains. Drain fat."
+        "text": "Cook and crumble ground meat in a skillet until no pink remains. Drain fat.",
+        "photos": [
+          {
+            "src": "/images/sloppy-joe-style-photo-2.jpg",
+            "caption": "Brown the meat"
+          }
+        ]
       },
       {
         "title": "Build the sauce",
-        "text": "Add tomato sauce, brown sugar, mustard, and Worcestershire."
+        "text": "Add tomato sauce, brown sugar, mustard, and Worcestershire.",
+        "photos": [
+          {
+            "src": "/images/sloppy-joe-style-photo-3.jpg",
+            "caption": "Build the sauce"
+          }
+        ]
       },
       {
         "title": "Season",
-        "text": "Stir in onion powder, garlic powder, smoked paprika, and a pinch of Slap Ya Mama. Add black pepper to taste."
+        "text": "Stir in onion powder, garlic powder, smoked paprika, and a pinch of Slap Ya Mama. Add black pepper to taste.",
+        "photos": [
+          {
+            "src": "/images/sloppy-joe-style-photo-1.jpg",
+            "caption": "Season"
+          }
+        ]
       },
       {
         "title": "Simmer",
-        "text": "Cook 8–10 min until thickened."
+        "text": "Cook 8–10 min until thickened.",
+        "photos": [
+          {
+            "src": "/images/sloppy-joe-style-photo-4.jpg",
+            "caption": "Simmer"
+          }
+        ]
       },
       {
         "title": "Taste and adjust",
-        "text": "Add a touch more Slap Ya Mama if you want more kick."
+        "text": "Add a touch more Slap Ya Mama if you want more kick.",
+        "photos": [
+          {
+            "src": "/images/sloppy-joe-style-photo-5.jpg",
+            "caption": "Taste and adjust"
+          }
+        ]
       },
       {
         "title": "Serve",
-        "text": "Spoon onto bread."
+        "text": "Spoon onto bread.",
+        "photos": [
+          {
+            "src": "/images/sloppy-joe-style-photo-6.jpg",
+            "caption": "Serve"
+          },
+          {
+            "src": "/images/sloppy-joe-style-photo-8.jpg",
+            "caption": "Serve"
+          }
+        ]
       }
     ],
     "guide": true
