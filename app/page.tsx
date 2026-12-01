@@ -3,11 +3,12 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, BookOpen, Check, ChefHat, Clock3, Heart, Menu, Search, X, Utensils, Wheat, CakeSlice, CupSoda, Salad, CookingPot, Printer, Users, BookmarkCheck, Flame, Soup, Wrench, House, Copy, Camera } from 'lucide-react'
 import { recipes, categories, tags, withBase, type Ingredient, type Recipe } from '@/lib/recipes'
+import { useFavorites } from '@/lib/favorites'
 import './recipe-print.css'
 
 const quickTags = ['Instant Pot', 'Oven', 'Kid-Friendly', 'Quick', 'Make-Ahead']
 const categoryIcon: Record<string, typeof ChefHat> = {
-  'All recipes': BookOpen, Mains: CookingPot, Sides: Salad, 'Condiments & Sauces': Soup,
+  'All recipes': BookOpen, Favorites: Heart, Mains: CookingPot, Sides: Salad, 'Condiments & Sauces': Soup,
   'Baked Goods & Breads': Wheat, Desserts: CakeSlice, Beverages: CupSoda, Snacks: Utensils,
   'Techniques & Skills': Wrench, 'Home & Non-Food': House,
 }
@@ -25,7 +26,8 @@ function RecipePhoto({ recipe, className = '' }: { recipe: Recipe; className?: s
 }
 
 function RecipeCard({ recipe, onSelect }: { recipe: Recipe; onSelect: () => void }) {
-  const [saved, setSaved] = useState(false)
+  const { has, toggle } = useFavorites()
+  const saved = has(recipe.slug)
   return (
     <article className="overflow-hidden rounded-xl border border-border bg-card">
       <div className="relative">
@@ -33,7 +35,7 @@ function RecipeCard({ recipe, onSelect }: { recipe: Recipe; onSelect: () => void
           <RecipePhoto recipe={recipe} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
           <span className="absolute bottom-3 left-3 rounded bg-background px-2.5 py-1.5 text-[10px] font-bold tracking-[0.14em] text-foreground">{categoryLabel(recipe.category)}</span>
         </button>
-        <button onClick={() => setSaved(!saved)} aria-label={saved ? `Remove ${recipe.name} from saved recipes` : `Save ${recipe.name}`} aria-pressed={saved} className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full bg-background text-foreground">
+        <button onClick={() => toggle(recipe.slug)} aria-label={saved ? `Remove ${recipe.name} from saved recipes` : `Save ${recipe.name}`} aria-pressed={saved} className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full bg-background text-foreground">
           <Heart className={`size-4 ${saved ? 'fill-primary text-primary' : ''}`} />
         </button>
       </div>
@@ -48,7 +50,8 @@ function RecipeCard({ recipe, onSelect }: { recipe: Recipe; onSelect: () => void
 
 function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: () => void; onNavigate: (category: string) => void }) {
   const [checked, setChecked] = useState<number[]>([])
-  const [saved, setSaved] = useState(false)
+  const { has, toggle, count: favCount } = useFavorites()
+  const saved = has(recipe.slug)
   const [copied, setCopied] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const allIngredientsChecked = checked.length === recipe.ingredients.length
@@ -94,15 +97,15 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
         <button onClick={onBack} className="mb-10 pl-2 text-left font-serif text-[25px] font-semibold tracking-tight text-primary">Kitchen Wiki</button>
         <p className="mb-3 pl-3 text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">The recipe box</p>
         <nav className="flex flex-col gap-1" aria-label="Recipe categories">
-          {['All recipes', ...categories.slice(0, 7)].map(item => {
+          {['All recipes', 'Favorites', ...categories.slice(0, 7)].map(item => {
             const Icon = categoryIcon[item] || Utensils
-            return <button key={item} onClick={() => navigate(item)} className={`flex items-center gap-3 rounded-full px-3 py-2.5 text-left text-sm transition ${item === recipe.category ? 'bg-[#FAECE7] font-semibold text-primary' : 'text-muted-foreground hover:bg-card hover:text-foreground'}`}><Icon className="size-4" strokeWidth={1.7} />{categoryMenuLabel(item)}</button>
+            return <button key={item} onClick={() => navigate(item)} className={`flex items-center gap-3 rounded-full px-3 py-2.5 text-left text-sm transition ${item === recipe.category ? 'bg-[#FAECE7] font-semibold text-primary' : 'text-muted-foreground hover:bg-card hover:text-foreground'}`}><Icon className="size-4" strokeWidth={1.7} />{categoryMenuLabel(item)}{item === 'Favorites' && favCount > 0 && <span className="ml-auto text-xs">{favCount}</span>}</button>
           })}
           <div className="mx-3 mt-3 border-t border-border pt-4">
             <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">More</p>
             {categories.slice(7).map(item => {
               const Icon = categoryIcon[item] || Utensils
-              return <button key={item} onClick={() => navigate(item)} className={`flex w-full items-center gap-3 rounded-full px-3 py-2.5 text-left text-sm transition ${item === recipe.category ? 'bg-[#FAECE7] font-semibold text-primary' : 'text-muted-foreground hover:bg-card hover:text-foreground'}`}><Icon className="size-4" strokeWidth={1.7} />{categoryMenuLabel(item)}</button>
+              return <button key={item} onClick={() => navigate(item)} className={`flex w-full items-center gap-3 rounded-full px-3 py-2.5 text-left text-sm transition ${item === recipe.category ? 'bg-[#FAECE7] font-semibold text-primary' : 'text-muted-foreground hover:bg-card hover:text-foreground'}`}><Icon className="size-4" strokeWidth={1.7} />{categoryMenuLabel(item)}{item === 'Favorites' && favCount > 0 && <span className="ml-auto text-xs">{favCount}</span>}</button>
             })}
           </div>
         </nav>
@@ -126,7 +129,7 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
             </div>
             <p className="mx-auto mt-5 max-w-[520px] font-serif text-base italic leading-relaxed text-muted-foreground sm:text-lg">{recipe.tagline ?? recipe.notes}</p>
             <div className="no-print mt-5 flex items-center justify-center gap-3">
-              <button onClick={() => setSaved(!saved)} className="flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground"><BookmarkCheck className="size-4" />{saved ? 'Recipe saved' : 'Save recipe'}</button>
+              <button onClick={() => toggle(recipe.slug)} className="flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground"><BookmarkCheck className="size-4" />{saved ? 'Recipe saved' : 'Save recipe'}</button>
               <button onClick={() => window.print()} aria-label="Print recipe" title="Print recipe" className="flex size-11 items-center justify-center rounded-full border border-border text-foreground transition hover:border-primary hover:text-primary"><Printer className="size-4" /></button>
               <button onClick={copyLink} aria-label={copied ? 'Link copied' : 'Copy recipe link'} title={copied ? 'Link copied' : 'Copy link'} className="flex size-11 items-center justify-center rounded-full border border-border text-foreground transition hover:border-primary hover:text-primary"><Copy className="size-4" /></button>
             </div>
@@ -229,7 +232,8 @@ export default function Page() {
   const [tag, setTag] = useState('')
   const [showAllTags, setShowAllTags] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const filtered = useMemo(() => recipes.filter(recipe => `${recipe.name} ${recipe.category} ${recipe.tags.join(' ')}`.toLowerCase().includes(search.toLowerCase()) && (category === 'All recipes' || recipe.category === category) && (!tag || recipe.tags.includes(tag))), [search, category, tag])
+  const { slugs: favSlugs, count: favCount } = useFavorites()
+  const filtered = useMemo(() => recipes.filter(recipe => `${recipe.name} ${recipe.category} ${recipe.tags.join(' ')}`.toLowerCase().includes(search.toLowerCase()) && (category === 'All recipes' || (category === 'Favorites' ? favSlugs.includes(recipe.slug) : recipe.category === category)) && (!tag || recipe.tags.includes(tag))), [search, category, tag, favSlugs])
   const changeCategory = (item: string) => { setCategory(item); setTag(''); setMobileMenuOpen(false) }
   if (selectedRecipe) return <RecipeDetail recipe={selectedRecipe} onBack={() => setSelectedRecipe(null)} onNavigate={item => { setCategory(item); setTag(''); setSelectedRecipe(null) }} />
 
@@ -241,17 +245,17 @@ export default function Page() {
         <button onClick={() => changeCategory('All recipes')} className="mb-10 pl-2 text-left font-serif text-[25px] font-semibold tracking-tight text-primary">Kitchen Wiki</button>
         <p className="mb-3 pl-3 text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">The recipe box</p>
         <nav className="flex flex-col gap-1" aria-label="Recipe categories">
-          {['All recipes', ...categories.slice(0, 7)].map(item => {
+          {['All recipes', 'Favorites', ...categories.slice(0, 7)].map(item => {
             const Icon = categoryIcon[item] || Utensils
             const active = category === item
-            return <button key={item} onClick={() => changeCategory(item)} className={`flex items-center gap-3 rounded-full px-3 py-2.5 text-left text-sm transition ${active ? 'bg-[#FAECE7] font-semibold text-primary' : 'text-muted-foreground hover:bg-card hover:text-foreground'}`}><Icon className="size-4" strokeWidth={1.7} />{categoryMenuLabel(item)}</button>
+            return <button key={item} onClick={() => changeCategory(item)} className={`flex items-center gap-3 rounded-full px-3 py-2.5 text-left text-sm transition ${active ? 'bg-[#FAECE7] font-semibold text-primary' : 'text-muted-foreground hover:bg-card hover:text-foreground'}`}><Icon className="size-4" strokeWidth={1.7} />{categoryMenuLabel(item)}{item === 'Favorites' && favCount > 0 && <span className="ml-auto text-xs">{favCount}</span>}</button>
           })}
           <div className="mx-3 mt-3 border-t border-border pt-4">
             <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">More</p>
             {categories.slice(7).map(item => {
               const Icon = categoryIcon[item] || Utensils
               const active = category === item
-              return <button key={item} onClick={() => changeCategory(item)} className={`flex w-full items-center gap-3 rounded-full px-3 py-2.5 text-left text-sm transition ${active ? 'bg-[#FAECE7] font-semibold text-primary' : 'text-muted-foreground hover:bg-card hover:text-foreground'}`}><Icon className="size-4" strokeWidth={1.7} />{categoryMenuLabel(item)}</button>
+              return <button key={item} onClick={() => changeCategory(item)} className={`flex w-full items-center gap-3 rounded-full px-3 py-2.5 text-left text-sm transition ${active ? 'bg-[#FAECE7] font-semibold text-primary' : 'text-muted-foreground hover:bg-card hover:text-foreground'}`}><Icon className="size-4" strokeWidth={1.7} />{categoryMenuLabel(item)}{item === 'Favorites' && favCount > 0 && <span className="ml-auto text-xs">{favCount}</span>}</button>
             })}
           </div>
         </nav>
@@ -260,7 +264,7 @@ export default function Page() {
       <div className="min-w-0 flex-1 bg-card px-4 pb-12 pt-[76px] sm:px-7 md:px-10 md:pt-9 lg:px-14">
         <header className="mx-auto max-w-[1280px]">
           <label className="flex h-12 max-w-xl items-center gap-3 rounded-full border border-border bg-card px-4 text-muted-foreground focus-within:border-primary"><Search className="size-4 shrink-0" /><input value={search} onChange={event => setSearch(event.target.value)} placeholder="Find your next favorite..." aria-label="Search recipes" className="w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground" />{search && <button aria-label="Clear search" onClick={() => setSearch('')}><X className="size-4" /></button>}</label>
-          <div className="mt-8 flex items-end justify-between"><div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Your kitchen, your classics</p><h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">All the good things.</h1></div><span className="pb-1 text-xs text-muted-foreground">{filtered.length} recipes</span></div>
+          <div className="mt-8 flex items-end justify-between"><div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Your kitchen, your classics</p><h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">{category === 'Favorites' ? 'Your favorites.' : 'All the good things.'}</h1></div><span className="pb-1 text-xs text-muted-foreground">{filtered.length} recipes</span></div>
           <div className="mt-6 flex flex-wrap gap-2" aria-label="Filter by tag">
             <button onClick={() => setTag('')} className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${!tag ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground hover:border-primary/50'}`}>All</button>
             {(showAllTags ? tags : quickTags).map(item => <button key={item} onClick={() => setTag(tag === item ? '' : item)} className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${tag === item ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground hover:border-primary/50'}`}>{item}</button>)}
@@ -270,7 +274,7 @@ export default function Page() {
         <section className="mx-auto mt-7 grid max-w-[1280px] grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3" aria-label="Recipes">
           {filtered.map(recipe => <RecipeCard key={recipe.name} recipe={recipe} onSelect={() => { setSelectedRecipe(recipe); window.scrollTo({ top: 0 }) }} />)}
         </section>
-        {!filtered.length && <div className="mx-auto mt-10 max-w-[1280px] rounded-xl border border-border px-6 py-14 text-center"><Search className="mx-auto size-6 text-muted-foreground" /><p className="mt-3 text-sm text-muted-foreground">No recipes found. Try another search or filter.</p></div>}
+        {!filtered.length && <div className="mx-auto mt-10 max-w-[1280px] rounded-xl border border-border px-6 py-14 text-center"><Search className="mx-auto size-6 text-muted-foreground" /><p className="mt-3 text-sm text-muted-foreground">{category === 'Favorites' && !search && !tag ? 'No favorites yet. Tap the heart on a recipe to save it here.' : 'No recipes found. Try another search or filter.'}</p></div>}
         <footer className="mx-auto mt-12 max-w-[1280px] border-t border-border pt-5 text-center text-xs text-muted-foreground">Good food, no fuss. A little recipe box for your kitchen.</footer>
       </div>
     </div>
