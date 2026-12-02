@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Calendar, Clock3, Users, Utensils, X, ShoppingCart } from 'lucide-react'
+import { Calendar, Clock3, Users, Utensils, X, ShoppingCart, ChefHat } from 'lucide-react'
 import { withBase, type Recipe } from '@/lib/recipes'
 import { useFavorites } from '@/lib/favorites'
 import { TopNav } from '@/components/top-nav'
@@ -59,7 +59,7 @@ export function useToast() {
 const goHome = () => { window.location.href = withBase('/') }
 
 /** Page frame for the members screens: top menu, phone tabs, and the loading / signed-out / offline states. */
-export function HubShell({ current, status, error, hasData, children, demo = false, pending = 0 }: { current: 'list' | 'plan'; status: HubStatus; error: string; hasData: boolean; children: ReactNode; demo?: boolean; pending?: number }) {
+export function HubShell({ current, status, error, hasData, children, demo = false, pending = 0 }: { current: 'list' | 'plan' | 'cook'; status: HubStatus; error: string; hasData: boolean; children: ReactNode; demo?: boolean; pending?: number }) {
   const { count } = useFavorites()
   const tab = (active: boolean) => `flex h-16 flex-col items-center justify-center gap-1 text-xs ${active ? 'font-bold text-primary' : 'font-semibold text-muted-foreground'}`
   const message = (title: string, text: string) => <div className="mx-auto mt-16 max-w-sm rounded-2xl border border-border bg-card px-6 py-10 text-center"><p className="font-serif text-lg font-semibold">{title}</p><p className="mt-2 text-sm text-muted-foreground">{text}</p></div>
@@ -76,11 +76,12 @@ export function HubShell({ current, status, error, hasData, children, demo = fal
     {status === 'offline' && !hasData && message("Can't reach the server", 'Check your connection. This page will keep trying.')}
     {hasData && children}
     {!demo && <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/95 backdrop-blur md:hidden">
-      <div className="mx-auto grid max-w-xl grid-cols-4">
+      <div className="mx-auto grid max-w-xl grid-cols-5">
         <a href={withBase('/list/')} aria-current={current === 'list' ? 'page' : undefined} className={tab(current === 'list')}><ShoppingCart className="size-5" />Lists</a>
         <a href={withBase('/')} className={tab(false)}><Utensils className="size-5" />Recipes</a>
         <a href={withBase('/plan/')} aria-current={current === 'plan' ? 'page' : undefined} className={tab(current === 'plan')}><Calendar className="size-5" />Meal Plan</a>
-        <span aria-disabled="true" className="flex h-16 flex-col items-center justify-center gap-1 text-xs font-semibold text-muted-foreground/60"><Clock3 className="size-5" /><span>Pantry <span className="rounded-full bg-accent px-1.5 py-0.5 text-[9px] font-bold uppercase text-primary">Soon</span></span></span>
+        <a href={withBase('/cook/')} aria-current={current === 'cook' ? 'page' : undefined} className={tab(current === 'cook')}><ChefHat className="size-5" />Cook</a>
+        <span aria-disabled="true" className="flex h-16 flex-col items-center justify-center gap-1 text-xs font-semibold text-muted-foreground/60"><Clock3 className="size-5" /><span>Pantry</span></span>
       </div>
     </nav>}
   </main>

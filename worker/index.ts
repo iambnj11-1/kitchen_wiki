@@ -1,6 +1,7 @@
 // Members-area API for Kitchen Wiki. Static pages are served by the assets binding;
 // only /api/* reaches this Worker (see run_worker_first in wrangler.jsonc).
 import { AISLES, SLOTS, norm } from '../lib/hub-shared'
+import recipeData from '../data/recipes.json'
 
 interface Env {
   DB: D1Database
@@ -8,6 +9,60 @@ interface Env {
   TEAM_DOMAIN: string // e.g. yourteam.cloudflareaccess.com
   POLICY_AUD: string // Application Audience (AUD) tag from the Access application
   DEV_USER?: string // local testing only: acts as this signed-in email
+  ANTHROPIC_API_KEY?: string // secret, set in the Cloudflare dashboard
+  AI_MODEL?: string
+  AI_URL?: string // local testing only
+}
+
+// ---------- Cook with a persona ----------
+const DAILY_AI_CAP = 150
+type R = { slug: string; name: string; tags?: string[]; time?: string; difficulty?: string; calories?: number; ingredients?: { name: string }[] }
+/** One short line per recipe so the whole library fits in the prompt for a fraction of a cent. */
+const LIBRARY = ((Array.isArray(recipeData) ? recipeData : (recipeData as { recipes: R[] }).recipes) as R[])
+  .map(r => `${r.slug} | ${r.name} | ${(r.tags ?? []).join(', ')} | ${r.time ?? ''}${r.calories ? ` | ${r.calories} cal` : ''} | ${(r.ingredients ?? []).map(i => i.name).slice(0, 14).join('; ')}`)
+  .join('\n')
+
+const APP_RULES = `You are running inside the Kitchen Wiki family app, chatting on a phone. Keep replies short and easy to scan: short paragraphs, simple lists, no tables, no headings larger than bold text.
+
+The family's recipe library is listed below, one recipe per line as: slug | name | tags | time | ingredients. Prefer recipes from the library. When you suggest or point to one, write its slug in double square brackets right after the name, like Arroz con Pollo [[arroz-con-pollo]], so the app can link it. Only use slugs from the list. If you suggest something that is not in the library, label it "new idea" and do not give it a slug.
+
+When your reply includes groceries the family would still need to buy, finish with one final line in exactly this form (the app turns it into an Add to List button and hides the line): <shopping>item one, item two, item three</shopping>. Leave it out when nothing needs buying.
+
+Follow your own workflow and wait for the family's choice before writing a full recipe.`
+
+async function cook(req: Request, env: Env, db: D1Database): Promise<Response> {
+  if (!env.ANTHROPIC_API_KEY) return bad('The cooking assistant is not set up yet.', 503)
+  const b = await body(req)
+  const slug = b ? str(b.persona, 40) : ''
+  const raw = b && Array.isArray(b.messages) ? b.messages : []
+  const messages = raw.slice(-20).map(m => m as { role?: unknown; content?: unknown })
+    .filter(m => (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
+    .map(m => ({ role: m.role as 'user' | 'assistant', content: (m.content as string).slice(0, 4000) }))
+  if (!slug || !messages.length || messages[messages.length - 1].role !== 'user') return bad('Bad request')
+  const persona = await db.prepare('SELECT name, prompt FROM personas WHERE slug = ?').bind(slug).first<{ name: string; prompt: string }>()
+  if (!persona) return bad('Unknown cook', 404)
+
+  const day = new Date().toISOString().slice(0, 10)
+  const used = await db.prepare('INSERT INTO ai_usage (day, n) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET n = n + 1 RETURNING n').bind(day).first<{ n: number }>()
+  if ((used?.n ?? 0) > DAILY_AI_CAP) return bad('Daily limit reached for the cooking assistant. Try again tomorrow.', 429)
+
+  let res: Response
+  try {
+    res = await fetch(env.AI_URL || 'https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({
+        model: env.AI_MODEL || 'claude-haiku-5-5',
+        max_tokens: 1800,
+        system: [{ type: 'text', text: `${persona.prompt}\n\n${APP_RULES}\n\nLIBRARY:\n${LIBRARY}`, cache_control: { type: 'ephemeral' } }],
+        messages,
+      }),
+    })
+  } catch { return bad('Could not reach the cooking assistant. Try again.', 502) }
+  if (!res.ok) return bad(res.status === 401 ? 'The cooking assistant key was not accepted.' : res.status === 429 ? 'The cooking assistant is busy. Try again in a minute.' : 'The cooking assistant had a problem. Try again.', 502)
+  const out = (await res.json()) as { content?: { type: string; text?: string }[] }
+  const reply = (out.content ?? []).filter(c => c.type === 'text').map(c => c.text ?? '').join('').trim()
+  return reply ? json({ reply }) : bad('The cooking assistant sent an empty answer. Try again.', 502)
 }
 
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } })
@@ -189,6 +244,13 @@ export default {
       } catch { return bad('A list with that name already exists', 409) }
       return json({ ok: true })
     }
+
+    if (path === 'personas' && method === 'GET') {
+      const rows = await db.prepare('SELECT slug, name, emoji, blurb FROM personas ORDER BY sort, id').all()
+      return json({ personas: rows.results })
+    }
+
+    if (path === 'cook' && method === 'POST') return cook(req, env, db)
 
     return bad('Not found', 404)
   },

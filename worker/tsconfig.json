@@ -9,5 +9,5 @@
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["./*.ts", "../lib/hub-shared.ts"]
+  "include": ["./*.ts", "../lib/hub-shared.ts", "../data/recipes.json"]
 }
