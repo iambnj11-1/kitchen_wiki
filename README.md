@@ -29,3 +29,18 @@ pnpm install
 NOTION_TOKEN=... pnpm sync   # optional, overwrites data/recipes.json from Notion; leave unset
 pnpm dev
 ```
+
+## Members area (List + Meal Plan)
+
+The public recipe site is still a static export. `/list` and `/plan` are static pages too, but they read and write
+through a small Cloudflare Worker (`worker/index.ts`) that stores everything in a D1 database. Only `/api/*` runs the
+Worker; everything else is served straight from `out/` (see `wrangler.jsonc`).
+
+- Database: `migrations/0001_init.sql` (stores, items, aisle memory, plan, autocomplete history).
+- Sign-in: Cloudflare Access sits in front of the site. The Worker also checks the Access token itself, so `/api` refuses
+  anyone without it. It needs `TEAM_DOMAIN` and `POLICY_AUD` set in `wrangler.jsonc` (or as Worker variables).
+- Sync: each open screen asks `/api/version` (one row read) every 8 seconds while visible and reloads only when it changed.
+- On GitHub Pages (no Worker) the two pages show "Not available on this site".
+
+Local test: `pnpm build`, `pnpm exec wrangler d1 migrations apply kitchen-wiki --local`, then
+`pnpm exec wrangler dev --local --var DEV_USER:you@example.com` and open http://localhost:8787/list/.

@@ -17,3 +17,4 @@ node_modules
 # Notion images are downloaded fresh at every build
 public/notion/
 out/
+.wrangler/

@@ -110,3 +110,9 @@
   .hero-rise > * { animation: none; }
 }
 @media print { .reveal { opacity: 1 !important; transform: none !important; } }
+
+@keyframes item-in { from { opacity: 0; transform: translateY(-4px) } to { opacity: 1; transform: none } }
+@keyframes sheet-up { from { transform: translateY(40px); opacity: 0 } to { transform: none; opacity: 1 } }
+.item-in { animation: item-in .22s ease-out }
+.sheet-up { animation: sheet-up .26s ease-out }
+@media (prefers-reduced-motion: reduce) { .item-in, .sheet-up { animation: none } }

@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kitchen-wiki",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-16",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kitchen-wiki",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Set these two once Cloudflare Access is on (see README). Without them the API refuses every request.
+  "vars": {
+    "TEAM_DOMAIN": "",
+    "POLICY_AUD": ""
+  }
+}
