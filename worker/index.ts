@@ -57,7 +57,7 @@ async function cook(req: Request, env: Env, db: D1Database): Promise<Response> {
       headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
       body: JSON.stringify({
         model: env.AI_MODEL || 'claude-haiku-5-5',
-        max_tokens: 1800,
+        max_tokens: 8000,
         system: [
           { type: 'text', text: `${persona.prompt}\n\n${APP_RULES}\n\nLIBRARY:\n${LIBRARY}`, cache_control: { type: 'ephemeral' } },
           { type: 'text', text: pantry },
@@ -67,9 +67,10 @@ async function cook(req: Request, env: Env, db: D1Database): Promise<Response> {
     })
   } catch { return bad('Could not reach the cooking assistant. Try again.', 502) }
   if (!res.ok) return bad(res.status === 401 ? 'The cooking assistant key was not accepted.' : res.status === 429 ? 'The cooking assistant is busy. Try again in a minute.' : 'The cooking assistant had a problem. Try again.', 502)
-  const out = (await res.json()) as { content?: { type: string; text?: string }[] }
+  const out = (await res.json()) as { content?: { type: string; text?: string }[]; stop_reason?: string }
   const reply = (out.content ?? []).filter(c => c.type === 'text').map(c => c.text ?? '').join('').trim()
-  return reply ? json({ reply }) : bad('The cooking assistant sent an empty answer. Try again.', 502)
+  // Haiku 5.5 thinks before it answers and the thinking counts toward max_tokens, so say why if nothing came back.
+  return reply ? json({ reply }) : bad(`The cooking assistant sent an empty answer (${out.stop_reason ?? 'unknown'}). Try again.`, 502)
 }
 
 
@@ -134,7 +135,7 @@ async function parsePantry(req: Request, env: Env, db: D1Database): Promise<Resp
     res = await fetch(env.AI_URL || 'https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: env.AI_MODEL || 'claude-haiku-5-5', max_tokens: 1500, system: PARSE_SYSTEM, messages: [{ role: 'user', content }] }),
+      body: JSON.stringify({ model: env.AI_MODEL || 'claude-haiku-5-5', max_tokens: 6000, system: PARSE_SYSTEM, messages: [{ role: 'user', content }] }),
     })
   } catch { return bad('Could not reach the assistant. Try again.', 502) }
   if (!res.ok) return bad(res.status === 429 ? 'The assistant is busy. Try again in a minute.' : 'The assistant had a problem. Try again.', 502)
