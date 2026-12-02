@@ -47,6 +47,8 @@ export function ListScreen({ demo = false }: { demo?: boolean }) {
     recipes.forEach(r => r.ingredients.forEach(i => push(i.name)))
     return out
   }, [state])
+  // "Your usuals": things added most often that are not already on this list.
+  const usuals = useMemo(() => (state ? state.history.filter(h => !open.some(i => norm(i.name) === norm(h))).slice(0, 8) : []), [state, open])
   const didYouMeanList = useMemo(() => (text.trim().length >= 4 && !suggestions.length ? didYouMean(text, vocab) : []), [text, suggestions, vocab])
 
   const add = (name: string) => {
@@ -85,6 +87,11 @@ export function ListScreen({ demo = false }: { demo?: boolean }) {
           {(suggestions.length ? suggestions : didYouMeanList).map(s => <li key={s}><button type="button" role="option" aria-selected={false} onMouseDown={e => e.preventDefault()} onClick={() => add(s)} className="flex h-12 w-full items-center justify-between px-4 text-left text-sm hover:bg-accent"><span className="font-semibold">{s}</span>{!flat && <span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary">{actions.aisleOf(store.id, s)}</span>}</button></li>)}
         </ul>}
       </div>
+
+      {usuals.length > 0 && !text.trim() && <div className="mt-3">
+        <p className="px-1 text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Your usuals</p>
+        <div className="mt-1.5 flex gap-2 overflow-x-auto pb-1">{usuals.map(n => <button key={n} onClick={() => add(n)} className="flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-4 text-sm font-semibold text-foreground hover:border-primary/50"><Plus className="size-3.5 text-primary" />{cap(n)}</button>)}</div>
+      </div>}
 
       <div className="mt-6 space-y-4">
         {(flat ? [store.name] : [...AISLES]).map(aisle => {
