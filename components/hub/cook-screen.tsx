@@ -23,7 +23,7 @@ function inline(text: string): ReactNode[] {
     const m = /^\[\[([a-z0-9-]+)\]\]$/.exec(part)
     if (m) {
       const r = recipes.find(x => x.slug === m[1])
-      return r ? <a key={i} href={withBase(`/#${r.slug}`)} className="whitespace-nowrap rounded-full bg-accent px-2.5 py-0.5 text-[13px] font-bold text-primary no-underline">View recipe</a> : null
+      return r ? <a key={i} href={withBase(`/#${r.slug}`)} className="inline-block max-w-full truncate rounded-full bg-accent px-2.5 py-0.5 align-bottom text-[13px] font-bold text-primary no-underline">{r.name} ›</a> : null
     }
     return part
   })

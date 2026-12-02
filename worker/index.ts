@@ -16,15 +16,15 @@ interface Env {
 
 // ---------- Cook with a persona ----------
 const DAILY_AI_CAP = 150
-type R = { slug: string; name: string; tags?: string[]; time?: string; difficulty?: string; calories?: number; ingredients?: { name: string }[] }
+type R = { slug: string; name: string; category?: string; tags?: string[]; time?: string; difficulty?: string; calories?: number; ingredients?: { name: string }[] }
 /** One short line per recipe so the whole library fits in the prompt for a fraction of a cent. */
 const LIBRARY = ((Array.isArray(recipeData) ? recipeData : (recipeData as { recipes: R[] }).recipes) as R[])
-  .map(r => `${r.slug} | ${r.name} | ${(r.tags ?? []).join(', ')} | ${r.time ?? ''}${r.calories ? ` | ${r.calories} cal` : ''} | ${(r.ingredients ?? []).map(i => i.name).slice(0, 14).join('; ')}`)
+  .map(r => `${r.slug} | ${r.name} | ${r.category ?? ''} | ${(r.tags ?? []).join(', ')} | ${r.time ?? ''}${r.calories ? ` | ${r.calories} cal` : ''} | ${(r.ingredients ?? []).map(i => i.name).slice(0, 14).join('; ')}`)
   .join('\n')
 
 const APP_RULES = `You are running inside the Kitchen Wiki family app, chatting on a phone. Keep replies short and easy to scan: short paragraphs, simple lists, no tables, no headings larger than bold text.
 
-The family's recipe library is listed below, one recipe per line as: slug | name | tags | time | ingredients. Prefer recipes from the library. When you suggest or point to one, write its slug in double square brackets right after the name, like Arroz con Pollo [[arroz-con-pollo]], so the app can link it. Only use slugs from the list. If you suggest something that is not in the library, label it "new idea" and do not give it a slug.
+The family's recipe library is listed below, one recipe per line as: slug | name | category | tags | time | ingredients. Prefer recipes from the library. When you suggest or point to one, write its slug in double square brackets right after the name, like Arroz con Pollo [[arroz-con-pollo]], so the app can link it. Only use slugs from the list. If you suggest something that is not in the library, label it "new idea" and do not give it a slug.\n\nSome library recipes are only parts of a meal (categories Condiments & Sauces, Sides, Snacks, Beverages). Never present one of those as the whole dinner. When a meal is built from parts, name the meal as a plan (for example taco night) and list each library recipe it uses by name with its own link, plus anything else it needs. Ignore recipes in the category Home & Non-Food; they are not cooking.
 
 When your reply includes groceries the family would still need to buy, finish with one final line in exactly this form (the app turns it into an Add to List button and hides the line): <shopping>item one, item two, item three</shopping>. Leave it out when nothing needs buying.
 
