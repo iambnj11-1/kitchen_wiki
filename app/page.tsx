@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, BookOpen, Check, ChefHat, Clock3, Heart, Menu, Search, X, Utensils, Wheat, CakeSlice, CupSoda, Salad, CookingPot, Printer, Users, BookmarkCheck, Flame, Soup, Wrench, House, Copy, Camera, Sparkles } from 'lucide-react'
+import { ArrowLeft, BookOpen, Check, ChefHat, Clock3, Heart, Menu, Search, X, Utensils, Wheat, CakeSlice, CupSoda, Salad, CookingPot, Printer, Users, BookmarkCheck, Flame, Soup, Wrench, House, Copy, Camera, Sparkles, ArrowUpRight } from 'lucide-react'
 import { recipes, categories, tags, withBase, type Ingredient, type Recipe } from '@/lib/recipes'
 import { useFavorites } from '@/lib/favorites'
 import { CookMode } from './cook-mode'
@@ -34,22 +34,26 @@ function RecipeCard({ recipe, onSelect, note }: { recipe: Recipe; onSelect: () =
   const { has, toggle } = useFavorites()
   const saved = has(recipe.slug)
   return (
-    <article className="relative mt-14 rounded-3xl border border-border bg-background px-3 pb-4 pt-16 text-center transition hover:shadow-md sm:px-4 sm:pt-20">
-      <button onClick={onSelect} aria-label={`Open ${recipe.name}`} className="absolute -top-10 left-1/2 size-24 -translate-x-1/2 overflow-hidden rounded-full bg-muted shadow-md ring-4 ring-card sm:-top-14 sm:size-32">
-        <RecipePhoto recipe={recipe} className="size-full object-cover" />
-      </button>
-      <button onClick={() => toggle(recipe.slug)} aria-label={saved ? `Remove ${recipe.name} from saved recipes` : `Save ${recipe.name}`} aria-pressed={saved} className="absolute right-2 top-2 flex size-8 items-center justify-center rounded-full bg-card text-foreground sm:right-3 sm:top-3 sm:size-9">
-        <Heart className={`size-4 ${saved ? 'fill-primary text-primary' : ''}`} />
-      </button>
-      <button onClick={onSelect} className="block w-full text-left">
-        <p className="text-center text-[10px] font-bold tracking-[0.16em] text-primary">{categoryLabel(recipe.category)}</p>
-        <h2 className="mt-1 min-h-[2.75rem] text-center font-serif text-base font-semibold leading-snug text-foreground sm:text-lg">{recipe.name}</h2>
-        {note && <p className="mt-1 text-center text-xs font-semibold text-primary">{note}</p>}
-        <div className="mt-3 flex items-center justify-center gap-x-3 gap-y-1 text-xs text-muted-foreground flex-wrap">
-          <span className="flex items-center gap-1"><Clock3 className="size-3.5" />{recipe.time}</span>
-          {!!recipe.servings && <span className="flex items-center gap-1"><Users className="size-3.5" />{recipe.servings}</span>}
-          {isFood(recipe.category) && <span className="flex items-center gap-1"><Flame className="size-3.5" />~{sampleCalories(recipe.slug)} cal</span>}
+    <article className="relative flex min-h-[10.5rem] items-stretch rounded-2xl bg-gradient-to-br from-card to-[#FBEFE6] p-4 pr-28 shadow-[0_6px_18px_rgba(80,40,20,0.10)] transition hover:shadow-[0_10px_24px_rgba(80,40,20,0.16)] sm:pr-32">
+      <div className="flex min-w-0 flex-1 flex-col text-left">
+        <button onClick={onSelect} className="text-left">
+          <h2 className="font-serif text-base font-semibold leading-snug text-foreground sm:text-[17px]">{recipe.name}</h2>
+          {note && <p className="mt-1 text-xs font-semibold text-primary">{note}</p>}
+          <ul className="mt-2.5 space-y-1.5 text-xs font-semibold text-foreground">
+            <li className="flex items-center gap-2"><Clock3 className="size-3.5 text-primary" />{recipe.time}</li>
+            {!!recipe.servings && <li className="flex items-center gap-2"><Users className="size-3.5 text-primary" />{recipe.servings} {recipe.servings === 1 ? 'serving' : 'servings'}</li>}
+            {isFood(recipe.category) && <li className="flex items-center gap-2"><Flame className="size-3.5 text-primary" />~{sampleCalories(recipe.slug)} calories</li>}
+          </ul>
+        </button>
+        <div className="mt-auto flex items-center gap-2 pt-3">
+          <button onClick={onSelect} aria-label={`Open ${recipe.name}`} className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground"><ArrowUpRight className="size-4" /></button>
+          <button onClick={() => toggle(recipe.slug)} aria-label={saved ? `Remove ${recipe.name} from saved recipes` : `Save ${recipe.name}`} aria-pressed={saved} className="flex size-8 items-center justify-center rounded-full border border-border bg-card text-foreground">
+            <Heart className={`size-4 ${saved ? 'fill-primary text-primary' : ''}`} />
+          </button>
         </div>
+      </div>
+      <button onClick={onSelect} tabIndex={-1} aria-hidden="true" className="absolute -right-3 top-1/2 size-28 -translate-y-1/2 overflow-hidden rounded-full bg-muted shadow-md ring-4 ring-card sm:size-32">
+        <RecipePhoto recipe={recipe} className="size-full object-cover" />
       </button>
     </article>
   )
@@ -257,6 +261,9 @@ export default function Page() {
     return { matches: full, partials: part }
   }, [words, category, tag, favSlugs])
   const filtered = matches
+  const featured = useMemo(() => recipes.filter(r => r.photo && isFood(r.category)).slice(0, 6), [])
+  const heroPhotos = useMemo(() => recipes.filter(r => r.photo && isFood(r.category)).slice(6, 8), [])
+  const showFeatured = !words.length && !tag && category === 'All recipes'
   const changeCategory = (item: string) => { setCategory(item); setTag(''); setMobileMenuOpen(false) }
   if (selectedRecipe) return <RecipeDetail recipe={selectedRecipe} onBack={() => setSelectedRecipe(null)} onNavigate={item => { setCategory(item); setTag(''); setSelectedRecipe(null) }} />
 
@@ -287,27 +294,34 @@ export default function Page() {
       <div className="min-w-0 flex-1 bg-card px-4 pb-12 pt-[76px] sm:px-7 md:px-10 md:pt-9 lg:px-14">
         <div className="mx-auto mb-4 max-w-[1280px] rounded-lg bg-accent px-4 py-2 text-center text-xs text-foreground">PREVIEW ONLY: calories shown are sample numbers to judge the layout.</div>
         <header className="mx-auto max-w-[1280px]">
-          <section className="rounded-3xl bg-[#FAECE7] px-5 py-10 text-center sm:px-10 sm:py-14">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Your family recipe box</p>
-            <h1 className="mx-auto mt-3 max-w-2xl font-serif text-4xl font-semibold leading-tight tracking-tight text-balance sm:text-5xl">{category === 'Favorites' ? 'Your favorites.' : 'Find something good to cook.'}</h1>
-            <p className="mx-auto mt-3 max-w-md text-sm text-muted-foreground sm:text-base">{recipes.length} recipes from your kitchen. Search by dish, or by what you have on hand.</p>
-            <label className="mx-auto mt-7 flex h-14 max-w-xl items-center gap-3 rounded-full border border-border bg-card px-5 text-muted-foreground shadow-sm focus-within:border-primary"><Search className="size-5 shrink-0" /><input value={search} onChange={event => setSearch(event.target.value)} placeholder="Try: chicken broth Instant Pot" aria-label="Search recipes by name, ingredient or tag" className="w-full bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground" />{search && <button aria-label="Clear search" onClick={() => setSearch('')}><X className="size-4" /></button>}</label>
-            <p className="mt-3 text-xs text-muted-foreground">Add more words to narrow it down. Ingredients, tags and dish names all count.</p>
+          <section className="relative overflow-hidden rounded-3xl bg-[radial-gradient(ellipse_at_20%_10%,#ffffff_0%,transparent_55%),radial-gradient(ellipse_at_85%_30%,#F6DCCD_0%,transparent_50%),radial-gradient(ellipse_at_50%_100%,#FAECE7_0%,#FBF8F3_70%)] px-5 pb-10 pt-12 sm:px-10 sm:pt-16">
+            {heroPhotos.map((r, i) => <img key={r.slug} src={withBase(r.photo)} alt="" aria-hidden="true" className={`pointer-events-none absolute hidden rounded-full object-cover shadow-lg ring-4 ring-white lg:block ${['-left-10 top-8 size-36', '-right-12 top-6 size-44'][i]}`} />)}
+            <div className="relative text-center">
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Your family recipe box</p>
+              <h1 className="mx-auto mt-3 max-w-3xl font-serif text-4xl font-semibold leading-[1.1] tracking-tight text-balance sm:text-5xl lg:text-6xl">{category === 'Favorites' ? 'Your favorites.' : 'Home cooking, kept close to home.'}</h1>
+              <p className="mx-auto mt-4 max-w-md text-sm font-medium text-foreground sm:text-base">Browse through {recipes.length} tried-and-true recipes.</p>
+              <label className="mx-auto mt-6 flex h-14 max-w-xl items-center gap-3 rounded-full border border-border bg-card px-5 text-muted-foreground shadow-sm focus-within:border-primary"><Search className="size-5 shrink-0" /><input value={search} onChange={event => setSearch(event.target.value)} placeholder="Try: chicken broth Instant Pot" aria-label="Search recipes by name, ingredient or tag" className="w-full bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground" />{search && <button aria-label="Clear search" onClick={() => setSearch('')}><X className="size-4" /></button>}</label>
+              <p className="mt-2 text-xs text-muted-foreground">Ingredients, tags and dish names all count.</p>
+              <button onClick={() => document.getElementById('all-recipes')?.scrollIntoView({ behavior: 'smooth' })} className="mt-5 rounded-xl rounded-br-3xl bg-primary px-7 py-3 text-xs font-bold uppercase tracking-wide text-primary-foreground">More recipes</button>
+            </div>
+            {showFeatured && <div className="relative mt-10 grid grid-cols-1 gap-x-10 gap-y-5 md:grid-cols-2 xl:grid-cols-3">
+              {featured.map(recipe => <RecipeCard key={recipe.slug} recipe={recipe} onSelect={() => { setSelectedRecipe(recipe); window.scrollTo({ top: 0 }) }} />)}
+            </div>}
           </section>
-          <div className="mt-7 flex items-end justify-between"><h2 className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">{words.length ? 'Matches' : category === 'All recipes' ? 'All recipes' : categoryMenuLabel(category)}</h2><span className="pb-1 text-xs text-muted-foreground">{filtered.length} recipes</span></div>
+          <div id="all-recipes" className="mt-9 flex scroll-mt-6 items-end justify-between"><h2 className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">{words.length ? 'Matches' : category === 'All recipes' ? 'All recipes' : categoryMenuLabel(category)}</h2><span className="pb-1 text-xs text-muted-foreground">{filtered.length} recipes</span></div>
           <div className="mt-4 flex flex-wrap gap-2" aria-label="Filter by tag">
             <button onClick={() => setTag('')} className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${!tag ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground hover:border-primary/50'}`}>All</button>
             {(showAllTags ? tags : quickTags).map(item => <button key={item} onClick={() => setTag(tag === item ? '' : item)} className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${tag === item ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground hover:border-primary/50'}`}>{item}</button>)}
             <button onClick={() => setShowAllTags(!showAllTags)} className="rounded-full px-3 py-2 text-xs font-semibold text-primary underline decoration-primary/40 underline-offset-4">{showAllTags ? 'Fewer filters' : 'All tags +'}</button>
           </div>
         </header>
-        <section className="mx-auto mt-5 grid max-w-[1280px] grid-cols-2 gap-x-3 gap-y-2 sm:gap-x-5 lg:grid-cols-3 xl:grid-cols-4" aria-label="Recipes">
+        <section className="mx-auto mt-6 grid grid-cols-1 gap-x-8 gap-y-5 md:grid-cols-2 2xl:grid-cols-3 max-w-[1280px] px-1 py-2" aria-label="Recipes">
           {filtered.map(({ recipe }) => <RecipeCard key={recipe.name} recipe={recipe} onSelect={() => { setSelectedRecipe(recipe); window.scrollTo({ top: 0 }) }} />)}
         </section>
         {!!partials.length && <section className="mx-auto mt-10 max-w-[1280px]" aria-label="Close matches">
           <div className="flex items-center gap-2"><Sparkles className="size-4 text-primary" /><h2 className="font-serif text-xl font-semibold">Close matches</h2></div>
           <p className="mt-1 text-sm text-muted-foreground">Missing just a word or two from your search.</p>
-          <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-2 sm:gap-x-5 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="mt-4 grid grid-cols-1 gap-x-8 gap-y-5 md:grid-cols-2 2xl:grid-cols-3">
             {partials.map(({ recipe, missing }) => <RecipeCard key={recipe.name} recipe={recipe} note={`Missing: ${missing.join(', ')}`} onSelect={() => { setSelectedRecipe(recipe); window.scrollTo({ top: 0 }) }} />)}
           </div>
         </section>}
