@@ -132,7 +132,7 @@ function NewList({ onClose, onCreate }: { onClose: () => void; onCreate: (name: 
     <form onSubmit={e => { e.preventDefault(); if (name.trim()) onCreate(name.trim(), flat) }} className="space-y-4 px-5 pb-6">
       <input autoFocus value={name} onChange={e => setName(e.target.value)} placeholder="Store name, e.g. Costco" aria-label="Store name" maxLength={40} className="h-12 w-full rounded-full border border-border bg-background px-5 text-base outline-none focus:border-primary" />
       <label className="flex min-h-11 items-center gap-3 text-sm font-semibold"><input type="checkbox" checked={flat} onChange={e => setFlat(e.target.checked)} className="size-5 accent-[#993C1D]" />One flat list (no aisles)</label>
-      <button disabled={!name.trim()} className="h-12 w-full rounded-full bg-primary text-sm font-bold text-primary-foreground disabled:opacity-50">Create list</button>
+      <button disabled={!name.trim()} className="h-12 w-full rounded-xl rounded-br-3xl bg-primary text-xs font-bold uppercase tracking-wider text-primary-foreground disabled:opacity-50">Create list</button>
     </form>
   </Sheet>
 }
@@ -192,6 +192,6 @@ function Pick({ recipe, storeName, items, onBack, onAdd }: { recipe: Recipe; sto
         })}
       </ul>
     </div>
-    <div className="border-t border-border p-4"><button disabled={!chosen.length} onClick={() => onAdd(chosen.map(r => ({ name: r.ing.name.replace(/\s*\(.*?\)\s*/g, ' ').trim(), qty: scaleAmount(r.ing.amount, factor), recipe: recipe.name })), recipe.name)} className="h-12 w-full rounded-full bg-primary text-sm font-bold text-primary-foreground disabled:opacity-50">{chosen.length ? `Add ${chosen.length} items to ${storeName}` : 'Nothing new to add'}</button></div>
+    <div className="border-t border-border p-4"><button disabled={!chosen.length} onClick={() => onAdd(chosen.map(r => ({ name: r.ing.name.replace(/\s*\(.*?\)\s*/g, ' ').trim(), qty: scaleAmount(r.ing.amount, factor), recipe: recipe.name })), recipe.name)} className="h-12 w-full rounded-xl rounded-br-3xl bg-primary text-xs font-bold uppercase tracking-wider text-primary-foreground disabled:opacity-50">{chosen.length ? `Add ${chosen.length} items to ${storeName}` : 'Nothing new to add'}</button></div>
   </>
 }

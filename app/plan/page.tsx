@@ -21,7 +21,7 @@ export default function PlanPage() {
 type Actions = ReturnType<typeof useHub>['actions']
 
 function SlotCard({ slot, entry, large, onPick, onClear }: { slot: Slot; entry?: Entry; large?: boolean; onPick: () => void; onClear: () => void }) {
-  if (!entry) return <button onClick={onPick} className={`flex w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-border text-sm font-semibold text-primary ${large ? 'h-24' : 'h-14'}`}><Plus className="size-4" />Add {slot.toLowerCase()}</button>
+  if (!entry) return <button onClick={onPick} className={`flex w-full items-center justify-center gap-2 rounded-2xl bg-[#FBEFE6] text-sm font-semibold text-primary shadow-[0_4px_14px_rgba(80,40,20,0.08)] ${large ? 'h-24' : 'h-14'}`}><Plus className="size-4" />Add {slot.toLowerCase()}</button>
   const r = 'recipe' in entry ? recipes.find(x => x.slug === entry.recipe) : undefined
   return <div className="flex items-center gap-1 rounded-2xl bg-gradient-to-br from-card to-[#FBEFE6] p-2 pl-4 shadow-[0_4px_14px_rgba(80,40,20,0.08)]">
     <button onClick={onPick} aria-label={`Change ${slot.toLowerCase()}`} className="flex min-h-14 min-w-0 flex-1 items-center gap-3 text-left">
@@ -67,7 +67,7 @@ function PlanScreen({ today, me, plan, stores, items, actions }: { today: Date; 
         {days.map(d => {
           const day = plan[dkey(d)] ?? {}
           const others = SLOTS.filter(sl => sl !== 'Dinner' && day[sl])
-          return <section key={dkey(d)} aria-label={fmtDay(d)} className={`overflow-hidden rounded-2xl border bg-card ${sameDay(d, today) ? 'border-primary' : 'border-border'}`}>
+          return <section key={dkey(d)} aria-label={fmtDay(d)} className={`overflow-hidden rounded-2xl bg-gradient-to-br from-card to-[#FBEFE6] shadow-[0_6px_18px_rgba(80,40,20,0.10)] ${sameDay(d, today) ? 'ring-2 ring-primary' : ''}`}>
             <button onClick={() => { setAnchor(d); setMode('tonight') }} aria-label={`Open ${fmtDay(d)}`} className="flex h-11 w-full items-center justify-between px-4 text-left">
               <span className="font-serif text-base font-semibold">{fmtDay(d)}{sameDay(d, today) && <span className="ml-2 rounded-full bg-accent px-2 py-0.5 font-sans text-[10px] font-bold uppercase text-primary">Today</span>}</span>
               <ChevronRight className="size-4 text-muted-foreground" />
@@ -80,7 +80,7 @@ function PlanScreen({ today, me, plan, stores, items, actions }: { today: Date; 
             </div>
           </section>
         })}
-        <button disabled={!weekRecipes.length} onClick={() => setShop(true)} className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary text-sm font-bold text-primary-foreground disabled:opacity-50"><ShoppingCart className="size-4" />Add this week's ingredients to a list</button>
+        <button disabled={!weekRecipes.length} onClick={() => setShop(true)} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl rounded-br-3xl bg-primary text-xs font-bold uppercase tracking-wider text-primary-foreground disabled:opacity-50"><ShoppingCart className="size-4" />Add this week's ingredients to a list</button>
         <p className="pb-2 text-center text-xs text-muted-foreground">{dinners} of 7 dinners planned</p>
       </div>}
     {node}
@@ -143,6 +143,6 @@ function WeekShop({ recipesPlanned, stores, items, onClose, onAdd }: { recipesPl
         {r.dupe && <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary">Already on list</span>}
       </button></li> })}
     </ul>
-    <div className="border-t border-border p-4"><button disabled={!chosen.length} onClick={() => onAdd(storeId, chosen.map(r => ({ name: r.name, qty: r.amounts.join(' + '), recipe: r.from.length > 1 ? `${r.from.length} meals` : r.from[0] })))} className="h-12 w-full rounded-full bg-primary text-sm font-bold text-primary-foreground disabled:opacity-50">{chosen.length ? `Add ${chosen.length} items to ${storeName}` : 'Nothing new to add'}</button></div>
+    <div className="border-t border-border p-4"><button disabled={!chosen.length} onClick={() => onAdd(storeId, chosen.map(r => ({ name: r.name, qty: r.amounts.join(' + '), recipe: r.from.length > 1 ? `${r.from.length} meals` : r.from[0] })))} className="h-12 w-full rounded-xl rounded-br-3xl bg-primary text-xs font-bold uppercase tracking-wider text-primary-foreground disabled:opacity-50">{chosen.length ? `Add ${chosen.length} items to ${storeName}` : 'Nothing new to add'}</button></div>
   </Sheet>
 }

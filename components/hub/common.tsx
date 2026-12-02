@@ -63,7 +63,7 @@ export function HubShell({ current, status, error, hasData, children }: { curren
   const { count } = useFavorites()
   const tab = (active: boolean) => `flex h-16 flex-col items-center justify-center gap-1 text-xs ${active ? 'font-bold text-primary' : 'font-semibold text-muted-foreground'}`
   const message = (title: string, text: string) => <div className="mx-auto mt-16 max-w-sm rounded-2xl border border-border bg-card px-6 py-10 text-center"><p className="font-serif text-lg font-semibold">{title}</p><p className="mt-2 text-sm text-muted-foreground">{text}</p></div>
-  return <main className="min-h-screen bg-background pb-36 text-foreground md:pb-16">
+  return <main className="min-h-screen bg-card pb-36 text-foreground md:pb-16">
     <TopNav category="" favCount={count} onNavigate={goHome} current={current} />
     {(status === 'offline' && hasData) && <p role="status" className="bg-accent px-4 py-2 text-center text-xs font-semibold text-primary">Offline. Trying again…</p>}
     {error && <p role="alert" className="bg-accent px-4 py-2 text-center text-xs font-semibold text-primary">{error}</p>}

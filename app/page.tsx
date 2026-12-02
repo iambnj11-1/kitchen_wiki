@@ -8,7 +8,8 @@ import { CookMode } from './cook-mode'
 import { TopNav, categoryIcon, categoryMenuLabel } from '@/components/top-nav'
 import './recipe-print.css'
 
-const quickTags = ['Instant Pot', 'Oven', 'Kid-Friendly', 'Quick', 'Make-Ahead']
+const quickTags = ['Faves', 'Quick', 'One-Pot', 'Breakfast', 'Instant Pot', 'Kid-Friendly', 'Oven']
+const tagLabel = (t: string) => (t === 'Quick' ? 'Under 30' : t)
 const categoryLabel = (category: string) => category === 'Baked Goods & Breads' ? 'BREADS' : category === 'Condiments & Sauces' ? 'SAUCES' : category === 'Techniques & Skills' ? 'TECHNIQUES' : category === 'Home & Non-Food' ? 'HOME' : category.toUpperCase()
 
 
@@ -239,7 +240,7 @@ export default function Page() {
   const { slugs: favSlugs, count: favCount } = useFavorites()
   const words = useMemo(() => search.toLowerCase().split(/[\s,]+/).filter(w => w.length > 1).map(w => w.replace(/s$/, '')), [search])
   const { matches, partials } = useMemo(() => {
-    const inScope = recipes.filter(recipe => (category === 'All recipes' || (category === 'Favorites' ? favSlugs.includes(recipe.slug) : recipe.category === category)) && (!tag || recipe.tags.includes(tag)))
+    const inScope = recipes.filter(recipe => (category === 'All recipes' || (category === 'Favorites' ? favSlugs.includes(recipe.slug) : recipe.category === category)) && (!tag || (tag === 'Faves' ? favSlugs.includes(recipe.slug) : recipe.tags.includes(tag))))
     if (!words.length) return { matches: inScope.map(recipe => ({ recipe, missing: [] as string[] })), partials: [] as { recipe: Recipe; missing: string[] }[] }
     const scored = inScope.map(recipe => {
       const hay = `${recipe.name} ${recipe.category} ${recipe.tags.join(' ')} ${recipe.ingredients.map(i => i.name).join(' ')}`.toLowerCase()
@@ -281,7 +282,7 @@ export default function Page() {
           <div id="all-recipes" className="mt-9 flex scroll-mt-6 items-end justify-between"><h2 className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">{words.length ? 'Matches' : category === 'All recipes' ? 'All recipes' : categoryMenuLabel(category)}</h2><span className="pb-1 text-xs text-muted-foreground">{filtered.length} recipes</span></div>
           <div className="mt-4 flex flex-wrap gap-2" aria-label="Filter by tag">
             <button onClick={() => { setTag(''); setShowAll(true) }} className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${!tag ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground hover:border-primary/50'}`}>All</button>
-            {(showAllTags ? tags : quickTags).map(item => <button key={item} onClick={() => setTag(tag === item ? '' : item)} className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${tag === item ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground hover:border-primary/50'}`}>{item}</button>)}
+            {(showAllTags ? tags.filter(t => t !== 'Make-Ahead') : quickTags.filter(t => t === 'Faves' || tags.includes(t))).map(item => <button key={item} onClick={() => setTag(tag === item ? '' : item)} className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${tag === item ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground hover:border-primary/50'}`}>{tagLabel(item)}</button>)}
             <button onClick={() => setShowAllTags(!showAllTags)} className="rounded-full px-3 py-2 text-xs font-semibold text-primary underline decoration-primary/40 underline-offset-4">{showAllTags ? 'Fewer filters' : 'All tags +'}</button>
           </div>
           </>}
