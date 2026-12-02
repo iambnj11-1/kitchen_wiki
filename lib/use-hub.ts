@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { addDays, aisleFor, dkey, norm, type Entry, type Item, type Plan, type Slot, type Store } from './hub-shared'
+import { makeDemoState } from './demo-data'
 
 type Row = { date: string; slot: string; kind: string; value: string }
 type Server = { me: string; version: number; stores: Store[]; items: Item[]; aisles: Record<string, string>; plan: Row[]; history: string[] }
@@ -29,9 +30,13 @@ async function call(path: string, init?: RequestInit) {
 }
 
 let tempId = -1
+let demoKept: HubState | null = null // keeps demo edits when switching between the List and Meal Plan tabs
+const DEMO_KEY = 'kw-demo-v1'
+const readDemo = (): HubState | null => { try { const raw = sessionStorage.getItem(DEMO_KEY); return raw ? (JSON.parse(raw) as HubState) : null } catch { return null } }
+const saveDemo = (s: HubState) => { demoKept = s; try { sessionStorage.setItem(DEMO_KEY, JSON.stringify(s)) } catch { /* private mode: keep in memory only */ } return s }
 
 /** Shared data for the List and Meal Plan screens. Loads once, refreshes when someone else changes something. */
-export function useHub() {
+export function useHub(demo = false) {
   const [state, setState] = useState<HubState | null>(null)
   const [status, setStatus] = useState<HubStatus>('loading')
   const [error, setError] = useState('')
@@ -51,6 +56,7 @@ export function useHub() {
   }, [])
 
   useEffect(() => {
+    if (demo) { setState(demoKept ??= readDemo() ?? makeDemoState()); setStatus('ready'); return }
     load()
     const tick = async () => {
       if (document.visibilityState !== 'visible' || inflight.current > 0) return
@@ -66,15 +72,16 @@ export function useHub() {
     const onShow = () => { if (document.visibilityState === 'visible') tick() }
     document.addEventListener('visibilitychange', onShow)
     return () => { window.clearInterval(t); document.removeEventListener('visibilitychange', onShow) }
-  }, [load])
+  }, [load, demo])
 
   const run = useCallback(async (optimistic: (s: HubState) => HubState, request: () => Promise<unknown>) => {
+    if (demo) { setState(s => (s ? saveDemo(optimistic(s)) : s)); return }
     inflight.current++
     setState(s => (s ? optimistic(s) : s))
     try { await request(); setError('') } catch (e) { setError(e instanceof Error && e.message !== 'offline' ? e.message : "Couldn't save. Check your connection.") }
     inflight.current--
     await load()
-  }, [load])
+  }, [load, demo])
 
   const aisleOf = useCallback((storeId: number, name: string) => {
     const st = state?.stores.find(s => s.id === storeId)
@@ -98,7 +105,7 @@ export function useHub() {
       s => { const day = { ...s.plan[date] }; if (entry) day[slot] = entry; else delete day[slot]; return { ...s, plan: { ...s.plan, [date]: day } } },
       () => call('plan', { method: 'PUT', body: JSON.stringify({ date, slot, entry }) }),
     ),
-    addStore: (name: string, flat: boolean) => run(s => s, () => call('stores', { method: 'POST', body: JSON.stringify({ name, flat }) })),
+    addStore: (name: string, flat: boolean) => run(s => (demo ? { ...s, stores: [...s.stores, { id: tempId--, name, flat }] } : s), () => call('stores', { method: 'POST', body: JSON.stringify({ name, flat }) })),
   }
 
   return { state, status, error, clearError: () => setError(''), actions }

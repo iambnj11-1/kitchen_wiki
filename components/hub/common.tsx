@@ -59,12 +59,14 @@ export function useToast() {
 const goHome = () => { window.location.href = withBase('/') }
 
 /** Page frame for the members screens: top menu, phone tabs, and the loading / signed-out / offline states. */
-export function HubShell({ current, status, error, hasData, children }: { current: 'list' | 'plan'; status: HubStatus; error: string; hasData: boolean; children: ReactNode }) {
+export function HubShell({ current, status, error, hasData, children, demo = false }: { current: 'list' | 'plan'; status: HubStatus; error: string; hasData: boolean; children: ReactNode; demo?: boolean }) {
   const { count } = useFavorites()
   const tab = (active: boolean) => `flex h-16 flex-col items-center justify-center gap-1 text-xs ${active ? 'font-bold text-primary' : 'font-semibold text-muted-foreground'}`
   const message = (title: string, text: string) => <div className="mx-auto mt-16 max-w-sm rounded-2xl border border-border bg-card px-6 py-10 text-center"><p className="font-serif text-lg font-semibold">{title}</p><p className="mt-2 text-sm text-muted-foreground">{text}</p></div>
   return <main className="min-h-screen bg-card pb-36 text-foreground md:pb-16">
-    <TopNav category="" favCount={count} onNavigate={goHome} current={current} />
+    {demo
+      ? <header className="border-b border-border bg-card"><div className="mx-auto flex max-w-xl items-center justify-between gap-3 px-4 py-3"><a href={withBase('/')} className="font-serif text-xl font-semibold text-primary">Kitchen Wiki</a><div className="flex items-center gap-1 rounded-full border border-border p-1 text-sm font-bold">{(['list', 'plan'] as const).map(t => <a key={t} href={withBase(`/demo/?tab=${t}`)} aria-current={current === t ? 'page' : undefined} className={`rounded-full px-4 py-1.5 ${current === t ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'}`}>{t === 'list' ? 'Lists' : 'Meal Plan'}</a>)}</div></div><p className="bg-accent px-4 py-2 text-center text-xs font-semibold text-primary">Demo with sample data. Tap around, nothing is saved. <a href={withBase('/')} className="underline underline-offset-2">See the recipes</a></p></header>
+      : <TopNav category="" favCount={count} onNavigate={goHome} current={current} />}
     {(status === 'offline' && hasData) && <p role="status" className="bg-accent px-4 py-2 text-center text-xs font-semibold text-primary">Offline. Trying again…</p>}
     {error && <p role="alert" className="bg-accent px-4 py-2 text-center text-xs font-semibold text-primary">{error}</p>}
     {status === 'loading' && !hasData && message('Loading…', 'Getting your lists.')}
@@ -72,13 +74,13 @@ export function HubShell({ current, status, error, hasData, children }: { curren
     {status === 'unavailable' && message('Not available on this site', 'Lists and the meal plan run on the members version of Kitchen Wiki. This copy of the site only has the recipes.')}
     {status === 'offline' && !hasData && message("Can't reach the server", 'Check your connection. This page will keep trying.')}
     {hasData && children}
-    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/95 backdrop-blur md:hidden">
+    {!demo && <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/95 backdrop-blur md:hidden">
       <div className="mx-auto grid max-w-xl grid-cols-4">
         <a href={withBase('/list/')} aria-current={current === 'list' ? 'page' : undefined} className={tab(current === 'list')}><ShoppingCart className="size-5" />Lists</a>
         <a href={withBase('/')} className={tab(false)}><Utensils className="size-5" />Recipes</a>
         <a href={withBase('/plan/')} aria-current={current === 'plan' ? 'page' : undefined} className={tab(current === 'plan')}><Calendar className="size-5" />Meal Plan</a>
         <span aria-disabled="true" className="flex h-16 flex-col items-center justify-center gap-1 text-xs font-semibold text-muted-foreground/60"><Clock3 className="size-5" /><span>Pantry <span className="rounded-full bg-accent px-1.5 py-0.5 text-[9px] font-bold uppercase text-primary">Soon</span></span></span>
       </div>
-    </nav>
+    </nav>}
   </main>
 }
