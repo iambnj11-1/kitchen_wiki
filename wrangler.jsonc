@@ -19,7 +19,7 @@
   ],
   // Set these two once Cloudflare Access is on (see README). Without them the API refuses every request.
   "vars": {
-    "TEAM_DOMAIN": "",
-    "POLICY_AUD": ""
+    "TEAM_DOMAIN": "kitchen-wiki.cloudflareaccess.com",
+    "POLICY_AUD": "9940241ca0f4dbbc329929f10c2e557f976453a93d994d9a89016dc283a2a4dd"
   }
 }
