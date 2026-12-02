@@ -372,6 +372,14 @@ export default {
       return json({ ok: true })
     }
 
+    if (path === 'backup' && method === 'GET') {
+      const tables = ['stores', 'items', 'aisle_memory', 'plan', 'history', 'pantry']
+      const rs = await db.batch(tables.map(t => db.prepare(`SELECT * FROM ${t}`)))
+      const data: Record<string, unknown> = { exportedAt: new Date().toISOString(), exportedBy: email }
+      tables.forEach((t, i) => { data[t] = rs[i].results })
+      return new Response(JSON.stringify(data, null, 1), { headers: { 'content-type': 'application/json', 'content-disposition': `attachment; filename="kitchen-wiki-backup-${new Date().toISOString().slice(0, 10)}.json"`, 'cache-control': 'no-store' } })
+    }
+
     if (path === 'personas' && method === 'GET') {
       const rows = await db.prepare('SELECT slug, name, emoji, blurb FROM personas ORDER BY sort, id').all()
       return json({ personas: rows.results })

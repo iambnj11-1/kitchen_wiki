@@ -104,6 +104,7 @@ export function PantryPage() {
         <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">{place} · {list.length}</h2>
         <ul className="divide-y divide-border rounded-2xl border border-border bg-card">{list.map(i => <li key={i.id}><button onClick={() => setEdit(i)} className="flex min-h-12 w-full items-center justify-between gap-3 px-4 py-2.5 text-left"><span className="min-w-0"><span className="block truncate text-[15px] font-semibold">{i.name}</span>{i.note && <span className="block truncate text-xs italic text-muted-foreground">{i.note}</span>}</span>{i.qty && <span className="shrink-0 text-sm text-muted-foreground">{i.qty}</span>}</button></li>)}</ul>
       </section>)}
+      <p className="mt-10 text-center text-xs text-muted-foreground"><a href="/api/backup" download className="font-semibold underline underline-offset-2">Download a backup</a> of the lists, meal plan and pantry.</p>
     </div>
 
     {scan && <BarcodeScanner onResult={onScanned} onClose={() => setScan(false)} />}
