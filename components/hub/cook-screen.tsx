@@ -29,29 +29,38 @@ function inline(text: string): ReactNode[] {
   })
 }
 
-type Block = { kind: 'p'; text: string } | { kind: 'ul' | 'ol'; start: number; items: { text: string; subs: string[] }[] }
+type Item = { text: string; desc: string[]; subs: string[] }
+type Block = { kind: 'p'; text: string } | { kind: 'ul' | 'ol'; start: number; items: Item[] }
 const NUM = /^(\s*)(\d+)[.)]\s+(.*)$/
 const BUL = /^(\s*)[-*•]\s+(.*)$/
 
+/** Turns the reply into paragraphs and lists. A numbered idea keeps its own description and bullets together. */
 function parse(text: string): Block[] {
   const blocks: Block[] = []
   let para: string[] = []
+  let item: Item | null = null // the numbered idea we are inside
+  let gap = false
   const flush = () => { if (para.length) blocks.push({ kind: 'p', text: para.join('\n') }); para = [] }
   for (const line of clean(text).split('\n')) {
+    if (!line.trim()) { gap = true; flush(); continue }
     const n = NUM.exec(line), u = BUL.exec(line)
     const last = blocks[blocks.length - 1]
-    if (!line.trim()) { flush(); continue }
     if (n) {
       flush()
-      if (last?.kind === 'ol') last.items.push({ text: n[3], subs: [] })
-      else blocks.push({ kind: 'ol', start: Number(n[2]), items: [{ text: n[3], subs: [] }] })
+      item = { text: n[3], desc: [], subs: [] }
+      if (last?.kind === 'ol') last.items.push(item)
+      else blocks.push({ kind: 'ol', start: Number(n[2]), items: [item] })
     } else if (u) {
       flush()
-      const nested = u[1].length > 0 || (last?.kind === 'ol' && last.items.length > 0 && para.length === 0)
-      if (nested && last?.kind === 'ol') last.items[last.items.length - 1].subs.push(u[2])
-      else if (last?.kind === 'ul') last.items.push({ text: u[2], subs: [] })
-      else blocks.push({ kind: 'ul', start: 1, items: [{ text: u[2], subs: [] }] })
-    } else para.push(line)
+      if (item && (u[1].length > 0 || !gap || last?.kind === 'ol')) item.subs.push(u[2])
+      else {
+        item = null
+        if (last?.kind === 'ul') last.items.push({ text: u[2], desc: [], subs: [] })
+        else blocks.push({ kind: 'ul', start: 1, items: [{ text: u[2], desc: [], subs: [] }] })
+      }
+    } else if (item && (!gap || /^\s/.test(line))) item.desc.push(line.trim())
+    else { item = null; para.push(line) }
+    gap = false
   }
   flush()
   return blocks
@@ -61,7 +70,7 @@ function Body({ text }: { text: string }) {
   return <>{parse(text).map((b, i) => {
     if (b.kind === 'p') return <p key={i} className="my-2 first:mt-0 last:mb-0">{b.text.split('\n').map((l, j) => <span key={j}>{j > 0 && <br />}{inline(l)}</span>)}</p>
     const Tag = b.kind
-    return <Tag key={i} start={b.kind === 'ol' ? b.start : undefined} className={`my-2 space-y-1.5 pl-5 ${b.kind === 'ol' ? 'list-decimal' : 'list-disc'}`}>{b.items.map((it, j) => <li key={j}>{inline(it.text)}{it.subs.length > 0 && <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[14px] text-muted-foreground">{it.subs.map((x, k) => <li key={k}>{inline(x)}</li>)}</ul>}</li>)}</Tag>
+    return <Tag key={i} start={b.kind === 'ol' ? b.start : undefined} className={`my-2 space-y-2.5 pl-5 ${b.kind === 'ol' ? 'list-decimal' : 'list-disc'}`}>{b.items.map((it, j) => <li key={j}>{inline(it.text)}{it.desc.map((d, k) => <span key={k} className="mt-0.5 block text-[14px] text-muted-foreground">{inline(d)}</span>)}{it.subs.length > 0 && <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[14px] text-muted-foreground">{it.subs.map((x, k) => <li key={k}>{inline(x)}</li>)}</ul>}</li>)}</Tag>
   })}</>
 }
 
