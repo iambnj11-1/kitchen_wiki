@@ -108,7 +108,8 @@ export function ListScreen({ demo = false }: { demo?: boolean }) {
                 <div className="flex min-h-14 items-center gap-3 px-4 py-2">
                   <button onClick={() => actions.toggle(i.id, true)} aria-label={`Check off ${i.name}`} className="flex size-11 shrink-0 items-center justify-center"><span className="size-6 rounded-full border-2 border-primary" /></button>
                   <div className="min-w-0 flex-1">
-                    <button onClick={() => !flat && setMoving(i)} aria-label={flat ? undefined : `Move ${i.name} to another aisle`} className="block min-h-6 text-left text-[15px] font-semibold leading-snug">{cap(i.name)}{i.qty && <span className="ml-2 text-sm font-medium text-muted-foreground">{i.qty}</span>}</button>
+                    <button onClick={() => setMoving(i)} aria-label={`Edit ${i.name}`} className="block min-h-6 text-left text-[15px] font-semibold leading-snug">{cap(i.name)}{i.qty && <span className="ml-2 text-sm font-medium text-muted-foreground">{i.qty}</span>}</button>
+                    {i.note && <p className="text-[13px] italic leading-snug text-muted-foreground">{i.note}</p>}
                     {i.recipe && <span className="mt-1 inline-flex max-w-full items-center gap-1 truncate rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-semibold text-primary"><ChefHat className="size-3 shrink-0" /><span className="truncate">for {i.recipe}</span></span>}
                   </div>
                   <Avatar who={i.by} />
@@ -136,15 +137,27 @@ export function ListScreen({ demo = false }: { demo?: boolean }) {
       <button onClick={() => setRecipeSheet(true)} className="fixed bottom-24 left-1/2 z-30 flex h-12 -translate-x-1/2 items-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground shadow-lg md:bottom-8"><UtensilsCrossed className="size-4" />Add from a recipe</button>
       {node}
 
-      {moving && <Sheet title={`Move ${cap(moving.name)} to…`} label={`Move ${moving.name}`} onClose={() => setMoving(null)}>
-        <ul className="px-3 pb-6">{AISLES.map(a => <li key={a}><button onClick={() => { if (a !== moving.aisle) { actions.moveItem(moving, a); say(`${cap(moving.name)} will go under ${a} at ${store.name}`) } setMoving(null) }} className="flex h-12 w-full items-center justify-between rounded-xl px-3 text-left text-[15px] font-semibold hover:bg-accent">{a}{a === moving.aisle && <Check className="size-4 text-primary" />}</button></li>)}</ul>
-      </Sheet>}
+      {moving && <ItemSheet key={moving.id} item={moving} flat={flat} onClose={() => setMoving(null)} onNote={n => { actions.setNote(moving.id, n); say(n ? 'Note saved' : 'Note removed') }} onMove={a => { actions.moveItem(moving, a); say(`${cap(moving.name)} will go under ${a} at ${store.name}`) }} />}
 
       {newList && <NewList onClose={() => setNewList(false)} onCreate={async (name, f) => { setNewList(false); await actions.addStore(name, f); say(`Added the ${name} list`) }} />}
 
       {recipeSheet && <RecipeSheet storeName={store.name} items={items} onClose={() => setRecipeSheet(false)} onAdd={(list, name) => { actions.addItems(store.id, list); setRecipeSheet(false); say(`Added ${list.length} items from ${name}`) }} />}
     </div>}
   </HubShell>
+}
+
+function ItemSheet({ item, flat, onClose, onNote, onMove }: { item: Item; flat: boolean; onClose: () => void; onNote: (note: string) => void; onMove: (aisle: string) => void }) {
+  const [note, setNote] = useState(item.note)
+  return <Sheet title={cap(item.name)} label={`Edit ${item.name}`} onClose={onClose}>
+    <form onSubmit={e => { e.preventDefault(); if (note.trim() !== item.note) onNote(note.trim()); onClose() }} className="flex gap-2 px-5 pb-3">
+      <input value={note} maxLength={200} onChange={e => setNote(e.target.value)} placeholder="Add a note, e.g. the blue one" aria-label="Note" className="h-12 min-w-0 flex-1 rounded-full border border-border bg-background px-5 text-base outline-none focus:border-primary" />
+      <button className="h-12 rounded-xl rounded-br-3xl bg-primary px-5 text-xs font-bold uppercase tracking-wider text-primary-foreground">Save</button>
+    </form>
+    {!flat && <>
+      <p className="px-5 pb-1 pt-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">Move to</p>
+      <ul className="px-3 pb-6">{AISLES.map(a => <li key={a}><button onClick={() => { if (a !== item.aisle) onMove(a); onClose() }} className="flex h-12 w-full items-center justify-between rounded-xl px-3 text-left text-[15px] font-semibold hover:bg-accent">{a}{a === item.aisle && <Check className="size-4 text-primary" />}</button></li>)}</ul>
+    </>}
+  </Sheet>
 }
 
 function NewList({ onClose, onCreate }: { onClose: () => void; onCreate: (name: string, flat: boolean) => void }) {

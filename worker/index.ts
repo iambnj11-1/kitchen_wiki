@@ -90,7 +90,7 @@ export default {
       const from = /^\d{4}-\d{2}-\d{2}$/.test(url.searchParams.get('from') ?? '') ? url.searchParams.get('from')! : '0000-00-00'
       const [stores, items, aisles, plan, history, meta] = await db.batch([
         db.prepare('SELECT id, name, flat FROM stores ORDER BY sort, id'),
-        db.prepare('SELECT id, store_id, name, qty, aisle, recipe, added_by, checked FROM items ORDER BY id DESC'),
+        db.prepare('SELECT id, store_id, name, qty, aisle, recipe, note, added_by, checked FROM items ORDER BY id DESC'),
         db.prepare('SELECT store_id, key, aisle FROM aisle_memory'),
         db.prepare('SELECT date, slot, kind, value FROM plan WHERE date >= ?').bind(from),
         db.prepare('SELECT name FROM history ORDER BY uses DESC, last_used DESC LIMIT 300'),
@@ -100,7 +100,7 @@ export default {
         me: email,
         version: (meta.results[0] as { version: number }).version,
         stores: (stores.results as { id: number; name: string; flat: number }[]).map(s => ({ id: s.id, name: s.name, flat: !!s.flat })),
-        items: (items.results as { id: number; store_id: number; name: string; qty: string; aisle: string; recipe: string | null; added_by: string; checked: number }[]).map(i => ({ id: i.id, storeId: i.store_id, name: i.name, qty: i.qty, aisle: i.aisle, recipe: i.recipe, by: i.added_by, checked: !!i.checked })),
+        items: (items.results as { id: number; store_id: number; name: string; qty: string; aisle: string; recipe: string | null; note: string; added_by: string; checked: number }[]).map(i => ({ id: i.id, note: i.note, storeId: i.store_id, name: i.name, qty: i.qty, aisle: i.aisle, recipe: i.recipe, by: i.added_by, checked: !!i.checked })),
         aisles: Object.fromEntries((aisles.results as { store_id: number; key: string; aisle: string }[]).map(a => [`${a.store_id}|${a.key}`, a.aisle])),
         plan: (plan.results as { date: string; slot: string; kind: string; value: string }[]).map(p => ({ date: p.date, slot: p.slot, kind: p.kind, value: p.value })),
         history: (history.results as { name: string }[]).map(h => h.name),
@@ -138,6 +138,7 @@ export default {
       if (!item) return bad('Not found', 404)
       const stmts: D1PreparedStatement[] = []
       if (typeof b.checked === 'boolean') stmts.push(db.prepare('UPDATE items SET checked = ? WHERE id = ?').bind(b.checked ? 1 : 0, id))
+      if (typeof b.note === 'string') stmts.push(db.prepare('UPDATE items SET note = ? WHERE id = ?').bind(str(b.note, 200), id))
       if (typeof b.aisle === 'string') {
         const aisle = str(b.aisle, 40)
         if (item.flat || !aisleOk(aisle, false)) return bad('Unknown aisle')

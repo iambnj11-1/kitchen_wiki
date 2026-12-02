@@ -96,11 +96,12 @@ export function useHub(demo = false) {
     addItems: (storeId: number, list: { name: string; qty: string; recipe?: string }[]) => {
       const items = list.map(i => ({ ...i, aisle: aisleOf(storeId, i.name) }))
       return run(
-        s => ({ ...s, items: [...items.map(i => ({ id: tempId--, storeId, name: i.name, qty: i.qty, aisle: i.aisle, recipe: i.recipe ?? null, by: s.me, checked: false })), ...s.items] }),
+        s => ({ ...s, items: [...items.map(i => ({ id: tempId--, storeId, name: i.name, qty: i.qty, aisle: i.aisle, recipe: i.recipe ?? null, note: '', by: s.me, checked: false })), ...s.items] }),
         () => call('items', { method: 'POST', body: JSON.stringify({ storeId, items }) }),
       )
     },
     toggle: (id: number, checked: boolean) => run(s => ({ ...s, items: s.items.map(i => (i.id === id ? { ...i, checked } : i)) }), () => call(`items/${id}`, { method: 'PATCH', body: JSON.stringify({ checked }) })),
+    setNote: (id: number, note: string) => run(s => ({ ...s, items: s.items.map(i => (i.id === id ? { ...i, note } : i)) }), () => call(`items/${id}`, { method: 'PATCH', body: JSON.stringify({ note }) })),
     moveItem: (item: Item, aisle: string) => run(s => ({ ...s, items: s.items.map(i => (i.id === item.id ? { ...i, aisle } : i)), aisles: { ...s.aisles, [`${item.storeId}|${norm(item.name)}`]: aisle } }), () => call(`items/${item.id}`, { method: 'PATCH', body: JSON.stringify({ aisle }) })),
     clearChecked: (storeId: number) => run(s => ({ ...s, items: s.items.filter(i => !(i.storeId === storeId && i.checked)) }), () => call(`items?storeId=${storeId}&checked=1`, { method: 'DELETE' })),
     setPlan: (date: string, slot: Slot, entry: Entry | null) => run(

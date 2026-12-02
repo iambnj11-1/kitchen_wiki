@@ -6,7 +6,7 @@ export const SLOTS = ['Breakfast', 'Lunch', 'Dinner', 'Snack'] as const
 export type Slot = (typeof SLOTS)[number]
 
 export type Store = { id: number; name: string; flat: boolean }
-export type Item = { id: number; storeId: number; name: string; qty: string; aisle: string; recipe: string | null; by: string; checked: boolean }
+export type Item = { id: number; storeId: number; name: string; qty: string; aisle: string; recipe: string | null; note: string; by: string; checked: boolean }
 export type Entry = { recipe: string } | { note: string }
 export type Plan = Record<string, Partial<Record<Slot, Entry>>>
 

@@ -11,13 +11,13 @@ export function makeDemoState(): HubState {
     { id: 4, name: 'Corner store', flat: true },
   ]
   let id = 1
-  const mk = (storeId: number, name: string, qty = '', checked = false, by = 'You', recipe: string | null = null): Item =>
-    ({ id: id++, storeId, name, qty, aisle: stores.find(s => s.id === storeId)?.flat ? '' : aisleFor(name), recipe, by, checked })
+  const mk = (storeId: number, name: string, qty = '', checked = false, by = 'You', recipe: string | null = null, note = ''): Item =>
+    ({ id: id++, storeId, name, qty, aisle: stores.find(s => s.id === storeId)?.flat ? '' : aisleFor(name), recipe, note, by, checked })
   const items: Item[] = [
     mk(1, 'Boneless chicken thighs', '2 lb', false, 'You', 'Instant Pot Chili'),
     mk(1, 'Yellow onions', '3'),
     mk(1, 'Shredded cheddar', '1 bag', false, 'Sam'),
-    mk(1, 'Greek yogurt', '', false, 'Sam'),
+    mk(1, 'Greek yogurt', '', false, 'Sam', null, 'the plain one, not vanilla'),
     mk(1, 'Bananas', '6'),
     mk(1, 'Flour tortillas', '1 pack'),
     mk(1, 'Black beans', '2 cans'),
