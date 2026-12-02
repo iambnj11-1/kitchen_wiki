@@ -73,8 +73,6 @@ function RecipePhoto({ recipe, className = '' }: { recipe: Recipe; className?: s
 }
 
 const isFood = (category: string) => category !== 'Home & Non-Food' && category !== 'Techniques & Skills'
-// MOCKUP ONLY: sample calories so the layout can be judged. Real estimates replace this before launch.
-const sampleCalories = (slug: string) => { let h = 0; for (const ch of slug) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return 180 + (h % 46) * 10 }
 
 function RecipeCard({ recipe, onSelect, note }: { recipe: Recipe; onSelect: () => void; note?: string }) {
   const { has, toggle } = useFavorites()
@@ -88,7 +86,7 @@ function RecipeCard({ recipe, onSelect, note }: { recipe: Recipe; onSelect: () =
           <ul className="mt-2.5 space-y-1.5 text-xs font-semibold text-foreground">
             <li className="flex items-center gap-2"><Clock3 className="size-3.5 text-primary" />{recipe.time}</li>
             {!!recipe.servings && <li className="flex items-center gap-2"><Users className="size-3.5 text-primary" />{recipe.servings} {recipe.servings === 1 ? 'serving' : 'servings'}</li>}
-            {isFood(recipe.category) && <li className="flex items-center gap-2"><Flame className="size-3.5 text-primary" />~{sampleCalories(recipe.slug)} calories</li>}
+            {!!recipe.calories && <li className="flex items-center gap-2"><Flame className="size-3.5 text-primary" />~{recipe.calories} cal / serving</li>}
           </ul>
         </button>
         <div className="mt-auto flex items-center gap-2 pt-3">
@@ -117,9 +115,10 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
   const yieldText = recipe.yield ?? (recipe.servings ? `${recipe.servings} ${servingsLabel}` : '—')
   const hasGuide = recipe.guide || recipe.steps.some(step => step.details?.length || step.photos?.length || step.callout)
   const cardSteps = recipe.card ?? recipe.steps.map(step => ({ title: step.title, text: step.text }))
-  const stats = recipe.times?.length
+  const stats: { label: string; value: string }[] = recipe.times?.length
     ? [...recipe.times, { label: 'Yield', value: yieldText }]
     : [{ label: 'Level', value: recipe.difficulty }, { label: 'Total', value: recipe.time }, { label: 'Yield', value: yieldText }]
+  if (recipe.calories) stats.push({ label: 'Calories (est.)', value: `~${recipe.calories} / serving` })
   const ingredientGroups = recipe.ingredients.reduce<{ group: string; items: { ingredient: Ingredient; index: number }[] }[]>((groups, ingredient, index) => {
     const group = ingredient.group ?? ''
     const last = groups[groups.length - 1]
@@ -288,7 +287,6 @@ export default function Page() {
     <div className="min-h-screen">
       <TopNav category={category} favCount={favCount} onNavigate={changeCategory} />
       <div className="min-w-0 flex-1 bg-card px-4 pb-12 pt-6 sm:px-7 md:px-10 lg:px-14">
-        <div className="mx-auto mb-4 max-w-[1280px] rounded-lg bg-accent px-4 py-2 text-center text-xs text-foreground">PREVIEW ONLY: calories shown are sample numbers to judge the layout.</div>
         <header className="mx-auto max-w-[1280px]">
           <section className="relative overflow-hidden rounded-3xl bg-white px-5 pb-10 pt-12 sm:px-10 sm:pt-16">
             {heroPhotos.map((r, i) => <img key={r.slug} src={withBase(r.photo)} alt="" aria-hidden="true" className={`pointer-events-none absolute hidden rounded-full object-cover shadow-lg ring-4 ring-white lg:block ${['left-2 top-10 size-32', 'right-2 top-8 size-40'][i]}`} />)}

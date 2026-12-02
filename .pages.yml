@@ -60,6 +60,9 @@ content:
       - name: servings
         label: Servings (number)
         type: number
+      - name: calories
+        label: Calories per serving (estimate, number)
+        type: number
       - name: tags
         label: Tags
         type: select

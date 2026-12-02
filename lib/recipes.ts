@@ -13,6 +13,7 @@ export type Recipe = {
   difficulty: 'Easy' | 'Medium' | 'Hard' | ''
   time: string
   servings: number | null
+  calories?: number
   yield?: string
   times?: { label: string; value: string }[]
   tags: string[]

@@ -316,7 +316,8 @@
       "The spicy mayo can be refrigerated in an airtight container for up to 1 week.",
       "Cooked chicken can be refrigerated in an airtight container for up to 3 days. Reheat on a wire rack in a 375°F oven until heated through and crispy."
     ],
-    "slug": "copycat-popeyes-crispy-chicken-sandwiches"
+    "slug": "copycat-popeyes-crispy-chicken-sandwiches",
+    "calories": 790
   },
   {
     "slug": "cheesy-chicken-broccoli-and-rice-casserole",
@@ -447,7 +448,8 @@
         "label": "Cook",
         "value": "40 min"
       }
-    ]
+    ],
+    "calories": 900
   },
   {
     "slug": "fried-fish-shrimp-and-fries",
@@ -890,7 +892,8 @@
       "Rotisserie chicken can be used to save time. Reduce first cook time to 10 minutes.",
       "Add extra broth for a thinner, soup-like consistency."
     ],
-    "guide": true
+    "guide": true,
+    "calories": 400
   },
   {
     "slug": "instant-pot-chili",
@@ -1245,7 +1248,8 @@
     "tips": [
       "Add spinach at the end for a lasagna-with-greens vibe."
     ],
-    "guide": true
+    "guide": true,
+    "calories": 650
   },
   {
     "slug": "loaded-shrimp-and-broccoli-baked-potatoes",
@@ -2256,7 +2260,8 @@
         "label": "Cook",
         "value": "5 min"
       }
-    ]
+    ],
+    "calories": 150
   },
   {
     "slug": "chicken-thigh-seasoning-pastes",
