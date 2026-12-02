@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, BookOpen, Check, ChefHat, Clock3, Heart, Menu, Search, X, Utensils, Wheat, CakeSlice, CupSoda, Salad, CookingPot, Printer, Users, BookmarkCheck, Flame, Soup, Wrench, House, Copy, Camera, Sparkles, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, BookOpen, Check, ChefHat, Clock3, Heart, Menu, Search, X, Utensils, Wheat, CakeSlice, CupSoda, Salad, CookingPot, Printer, Users, BookmarkCheck, Flame, Soup, Wrench, House, Copy, Camera, Sparkles, ArrowUpRight, ChevronDown } from 'lucide-react'
 import { recipes, categories, tags, withBase, type Ingredient, type Recipe } from '@/lib/recipes'
 import { useFavorites } from '@/lib/favorites'
 import { CookMode } from './cook-mode'
@@ -15,6 +15,54 @@ const categoryIcon: Record<string, typeof ChefHat> = {
 }
 const categoryLabel = (category: string) => category === 'Baked Goods & Breads' ? 'BREADS' : category === 'Condiments & Sauces' ? 'SAUCES' : category === 'Techniques & Skills' ? 'TECHNIQUES' : category === 'Home & Non-Food' ? 'HOME' : category.toUpperCase()
 const categoryMenuLabel = (item: string) => item === 'Condiments & Sauces' ? 'Sauces' : item === 'Baked Goods & Breads' ? 'Breads' : item === 'Techniques & Skills' ? 'Techniques' : item === 'Home & Non-Food' ? 'Home' : item
+
+const recipeMenu = ['Mains', 'Sides', 'Condiments & Sauces', 'Baked Goods & Breads', 'Desserts', 'Beverages', 'Snacks']
+
+function TopNav({ category, favCount, onNavigate }: { category: string; favCount: number; onNavigate: (category: string) => void }) {
+  const [open, setOpen] = useState(false)
+  const [mobile, setMobile] = useState(false)
+  const inRecipes = recipeMenu.includes(category) || category === 'Techniques & Skills'
+  const link = (active: boolean) => `rounded-full px-3 py-2 text-sm font-semibold transition ${active ? 'text-primary' : 'text-foreground hover:text-primary'}`
+  const soon = 'inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-muted-foreground'
+  const go = (item: string) => { onNavigate(item); setOpen(false); setMobile(false) }
+  const menuItem = (item: string, extra = '') => {
+    const Icon = categoryIcon[item] || Utensils
+    return <button key={item} role="menuitem" onClick={() => go(item)} className={`flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm transition hover:bg-accent ${category === item ? 'font-semibold text-primary' : 'text-foreground'} ${extra}`}><Icon className="size-4" strokeWidth={1.7} />{categoryMenuLabel(item)}</button>
+  }
+  return <nav aria-label="Main" className="no-print relative z-30 border-b border-border/60 bg-card">
+    <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-5 py-4 sm:px-8 md:px-10">
+      <button onClick={() => go('All recipes')} className="font-serif text-2xl font-semibold tracking-tight text-primary">Kitchen Wiki</button>
+      <div className="hidden items-center gap-1 md:flex">
+        <button onClick={() => go('All recipes')} className={link(category === 'All recipes')}>Home</button>
+        <div className="relative">
+          <button onClick={() => setOpen(!open)} aria-expanded={open} aria-haspopup="menu" className={`${link(inRecipes)} inline-flex items-center gap-1`}>Recipes<ChevronDown className={`size-4 transition ${open ? 'rotate-180' : ''}`} /></button>
+          {open && <>
+            <button aria-label="Close menu" onClick={() => setOpen(false)} className="fixed inset-0 z-10 cursor-default" />
+            <div role="menu" className="absolute left-0 top-full z-20 mt-2 w-56 rounded-2xl border border-border bg-card p-2 shadow-lg">
+              {recipeMenu.map(item => menuItem(item))}
+              <div className="mt-1 border-t border-border pt-1">{menuItem('Techniques & Skills')}</div>
+            </div>
+          </>}
+        </div>
+        <button onClick={() => go('Home & Non-Food')} className={link(category === 'Home & Non-Food')}>Home recipes</button>
+        <span className={soon} title="Coming soon">List<span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary">Soon</span></span>
+        <span className={soon} title="Coming soon">Pantry<span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary">Soon</span></span>
+      </div>
+      <div className="flex items-center gap-2">
+        <button onClick={() => go('Favorites')} aria-label={`Favorites${favCount ? `, ${favCount} saved` : ''}`} className={`flex h-10 items-center gap-1.5 rounded-full border px-3 text-sm font-semibold transition ${category === 'Favorites' ? 'border-primary bg-accent text-primary' : 'border-border text-foreground hover:border-primary hover:text-primary'}`}><Heart className={`size-4 ${category === 'Favorites' ? 'fill-primary' : ''}`} />{favCount > 0 && <span>{favCount}</span>}</button>
+        <button onClick={() => setMobile(!mobile)} aria-label={mobile ? 'Close menu' : 'Open menu'} aria-expanded={mobile} className="flex size-10 items-center justify-center rounded-full border border-border text-foreground md:hidden">{mobile ? <X className="size-5" /> : <Menu className="size-5" />}</button>
+      </div>
+    </div>
+    {mobile && <div className="border-t border-border bg-card px-5 pb-5 pt-3 md:hidden">
+      <button onClick={() => go('All recipes')} className={`block w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold ${category === 'All recipes' ? 'text-primary' : 'text-foreground'}`}>Home</button>
+      <p className="px-3 pt-3 text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">Recipes</p>
+      <div role="menu">{recipeMenu.map(item => menuItem(item))}{menuItem('Techniques & Skills')}</div>
+      <button onClick={() => go('Home & Non-Food')} className={`mt-2 block w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold ${category === 'Home & Non-Food' ? 'text-primary' : 'text-foreground'}`}>Home recipes</button>
+      <p className="px-3 py-2.5 text-sm font-semibold text-muted-foreground">List <span className="ml-1 rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold uppercase text-primary">Soon</span></p>
+      <p className="px-3 py-2.5 text-sm font-semibold text-muted-foreground">Pantry <span className="ml-1 rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold uppercase text-primary">Soon</span></p>
+    </div>}
+  </nav>
+}
 
 function RecipePhoto({ recipe, className = '' }: { recipe: Recipe; className?: string }) {
   const [failed, setFailed] = useState(!recipe.photo)
@@ -66,7 +114,6 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
   const saved = has(recipe.slug)
   const [copied, setCopied] = useState(false)
   const [cooking, setCooking] = useState(false)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const allIngredientsChecked = checked.length === recipe.ingredients.length
   const servingsLabel = recipe.category === 'Home & Non-Food' ? 'bottle' : recipe.category === 'Techniques & Skills' ? 'batch' : recipe.servings === 1 ? 'serving' : 'servings'
   const yieldText = recipe.yield ?? (recipe.servings ? `${recipe.servings} ${servingsLabel}` : '—')
@@ -82,10 +129,6 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
     else groups.push({ group, items: [{ ingredient, index }] })
     return groups
   }, [])
-  const navigate = (item: string) => {
-    onNavigate(item)
-    setMobileMenuOpen(false)
-  }
   const toggleIngredient = (index: number) => {
     setChecked(current => current.includes(index) ? current.filter(item => item !== index) : [...current, index])
   }
@@ -103,33 +146,10 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
   }
 
   return <main className="recipe-page min-h-screen bg-card text-foreground">
-    <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="no-print fixed left-4 top-4 z-40 flex size-11 items-center justify-center rounded-full border border-border bg-card text-foreground md:hidden" aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileMenuOpen}>{mobileMenuOpen ? <X className="size-5" /> : <Menu className="size-5" />}</button>
-    {mobileMenuOpen && <button aria-label="Close menu" onClick={() => setMobileMenuOpen(false)} className="no-print fixed inset-0 z-20 bg-foreground/20 md:hidden" />}
-    <div className="min-h-screen md:flex">
-      <aside className={`detail-sidebar browse-sidebar no-print fixed inset-y-0 left-0 z-30 flex w-[220px] shrink-0 flex-col border-r border-border bg-background px-5 py-8 transition-transform md:sticky md:top-0 md:h-screen md:translate-x-0 ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}>
-        <button onClick={onBack} className="mb-10 pl-2 text-left font-serif text-[25px] font-semibold tracking-tight text-primary">Kitchen Wiki</button>
-        <p className="mb-3 pl-3 text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">The recipe box</p>
-        <nav className="flex flex-col gap-1" aria-label="Recipe categories">
-          {['All recipes', 'Favorites', ...categories.slice(0, 7)].map(item => {
-            const Icon = categoryIcon[item] || Utensils
-            return <button key={item} onClick={() => navigate(item)} className={`flex items-center gap-3 rounded-full px-3 py-2.5 text-left text-sm transition ${item === recipe.category ? 'bg-[#FAECE7] font-semibold text-primary' : 'text-muted-foreground hover:bg-card hover:text-foreground'}`}><Icon className="size-4" strokeWidth={1.7} />{categoryMenuLabel(item)}{item === 'Favorites' && favCount > 0 && <span className="ml-auto text-xs">{favCount}</span>}</button>
-          })}
-          <div className="mx-3 mt-3 border-t border-border pt-4">
-            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">More</p>
-            {categories.slice(7).map(item => {
-              const Icon = categoryIcon[item] || Utensils
-              return <button key={item} onClick={() => navigate(item)} className={`flex w-full items-center gap-3 rounded-full px-3 py-2.5 text-left text-sm transition ${item === recipe.category ? 'bg-[#FAECE7] font-semibold text-primary' : 'text-muted-foreground hover:bg-card hover:text-foreground'}`}><Icon className="size-4" strokeWidth={1.7} />{categoryMenuLabel(item)}{item === 'Favorites' && favCount > 0 && <span className="ml-auto text-xs">{favCount}</span>}</button>
-            })}
-          </div>
-        </nav>
-        <div className="mt-auto border-t border-border pt-5 text-xs leading-relaxed text-muted-foreground">Good food, kept close.<br /><span className="text-primary">Made for home cooks.</span></div>
-      </aside>
+    <div className="min-h-screen">
+      <TopNav category={recipe.category} favCount={favCount} onNavigate={onNavigate} />
       <div className="min-w-0 flex-1 bg-card">
-        <header className="detail-topbar no-print mx-auto flex max-w-[1280px] items-center justify-between px-5 py-4 pl-16 sm:px-8 sm:pl-16 md:px-10">
-          <button onClick={onBack} className="hidden font-serif text-lg font-semibold tracking-tight text-primary sm:block">Kitchen Wiki</button>
-          <button onClick={onBack} className="flex items-center gap-2 text-sm text-muted-foreground transition hover:text-foreground"><ArrowLeft className="size-4" />Back to all recipes</button>
-          <button aria-label="Search recipes" onClick={onBack} className="rounded-full border border-border p-2.5 text-muted-foreground hover:text-primary"><Search className="size-4" /></button>
-        </header>
+        <div className="no-print mx-auto max-w-[1280px] px-5 pb-1 pt-5 sm:px-8 md:px-10"><button onClick={onBack} className="flex items-center gap-2 text-sm text-muted-foreground transition hover:text-foreground"><ArrowLeft className="size-4" />Back to all recipes</button></div>
         <div className="recipe-content-container mx-auto max-w-[1280px] px-5 pb-10 sm:px-8 md:px-10">
           <div className="recipe-banner h-[200px] overflow-hidden rounded-xl bg-muted sm:h-[260px] lg:h-[320px]">
             <RecipePhoto recipe={recipe} className="size-full object-cover" />
@@ -245,7 +265,6 @@ export default function Page() {
   const [category, setCategory] = useState('All recipes')
   const [tag, setTag] = useState('')
   const [showAllTags, setShowAllTags] = useState(false)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const { slugs: favSlugs, count: favCount } = useFavorites()
   const words = useMemo(() => search.toLowerCase().split(/[\s,]+/).filter(w => w.length > 1).map(w => w.replace(/s$/, '')), [search])
   const { matches, partials } = useMemo(() => {
@@ -264,38 +283,17 @@ export default function Page() {
   const featured = useMemo(() => recipes.filter(r => r.photo && isFood(r.category)).slice(0, 6), [])
   const heroPhotos = useMemo(() => recipes.filter(r => r.photo && isFood(r.category)).slice(6, 8), [])
   const showFeatured = !words.length && !tag && category === 'All recipes'
-  const changeCategory = (item: string) => { setCategory(item); setTag(''); setMobileMenuOpen(false) }
+  const changeCategory = (item: string) => { setCategory(item); setTag(''); window.scrollTo({ top: 0 }) }
   if (selectedRecipe) return <RecipeDetail recipe={selectedRecipe} onBack={() => setSelectedRecipe(null)} onNavigate={item => { setCategory(item); setTag(''); setSelectedRecipe(null) }} />
 
   return <main className="min-h-screen bg-card text-foreground">
-    <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="no-print fixed left-4 top-4 z-30 flex size-11 items-center justify-center rounded-full border border-border bg-card text-foreground md:hidden" aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileMenuOpen}>{mobileMenuOpen ? <X className="size-5" /> : <Menu className="size-5" />}</button>
-    {mobileMenuOpen && <button aria-label="Close menu" onClick={() => setMobileMenuOpen(false)} className="fixed inset-0 z-20 bg-foreground/20 md:hidden" />}
-    <div className="min-h-screen md:flex">
-      <aside className={`browse-sidebar fixed inset-y-0 left-0 z-30 flex w-[220px] shrink-0 flex-col border-r border-border bg-background px-5 py-8 transition-transform md:sticky md:top-0 md:h-screen md:translate-x-0 ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}>
-        <button onClick={() => changeCategory('All recipes')} className="mb-10 pl-2 text-left font-serif text-[25px] font-semibold tracking-tight text-primary">Kitchen Wiki</button>
-        <p className="mb-3 pl-3 text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">The recipe box</p>
-        <nav className="flex flex-col gap-1" aria-label="Recipe categories">
-          {['All recipes', 'Favorites', ...categories.slice(0, 7)].map(item => {
-            const Icon = categoryIcon[item] || Utensils
-            const active = category === item
-            return <button key={item} onClick={() => changeCategory(item)} className={`flex items-center gap-3 rounded-full px-3 py-2.5 text-left text-sm transition ${active ? 'bg-[#FAECE7] font-semibold text-primary' : 'text-muted-foreground hover:bg-card hover:text-foreground'}`}><Icon className="size-4" strokeWidth={1.7} />{categoryMenuLabel(item)}{item === 'Favorites' && favCount > 0 && <span className="ml-auto text-xs">{favCount}</span>}</button>
-          })}
-          <div className="mx-3 mt-3 border-t border-border pt-4">
-            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">More</p>
-            {categories.slice(7).map(item => {
-              const Icon = categoryIcon[item] || Utensils
-              const active = category === item
-              return <button key={item} onClick={() => changeCategory(item)} className={`flex w-full items-center gap-3 rounded-full px-3 py-2.5 text-left text-sm transition ${active ? 'bg-[#FAECE7] font-semibold text-primary' : 'text-muted-foreground hover:bg-card hover:text-foreground'}`}><Icon className="size-4" strokeWidth={1.7} />{categoryMenuLabel(item)}{item === 'Favorites' && favCount > 0 && <span className="ml-auto text-xs">{favCount}</span>}</button>
-            })}
-          </div>
-        </nav>
-        <div className="mt-auto border-t border-border pt-5 text-xs leading-relaxed text-muted-foreground">Good food, kept close.<br /><span className="text-primary">Made for home cooks.</span></div>
-      </aside>
-      <div className="min-w-0 flex-1 bg-card px-4 pb-12 pt-[76px] sm:px-7 md:px-10 md:pt-9 lg:px-14">
+    <div className="min-h-screen">
+      <TopNav category={category} favCount={favCount} onNavigate={changeCategory} />
+      <div className="min-w-0 flex-1 bg-card px-4 pb-12 pt-6 sm:px-7 md:px-10 lg:px-14">
         <div className="mx-auto mb-4 max-w-[1280px] rounded-lg bg-accent px-4 py-2 text-center text-xs text-foreground">PREVIEW ONLY: calories shown are sample numbers to judge the layout.</div>
         <header className="mx-auto max-w-[1280px]">
-          <section className="relative overflow-hidden rounded-3xl bg-[radial-gradient(ellipse_at_20%_10%,#ffffff_0%,transparent_55%),radial-gradient(ellipse_at_85%_30%,#F6DCCD_0%,transparent_50%),radial-gradient(ellipse_at_50%_100%,#FAECE7_0%,#FBF8F3_70%)] px-5 pb-10 pt-12 sm:px-10 sm:pt-16">
-            {heroPhotos.map((r, i) => <img key={r.slug} src={withBase(r.photo)} alt="" aria-hidden="true" className={`pointer-events-none absolute hidden rounded-full object-cover shadow-lg ring-4 ring-white lg:block ${['-left-10 top-8 size-36', '-right-12 top-6 size-44'][i]}`} />)}
+          <section className="relative overflow-hidden rounded-3xl bg-white px-5 pb-10 pt-12 sm:px-10 sm:pt-16">
+            {heroPhotos.map((r, i) => <img key={r.slug} src={withBase(r.photo)} alt="" aria-hidden="true" className={`pointer-events-none absolute hidden rounded-full object-cover shadow-lg ring-4 ring-white lg:block ${['left-2 top-10 size-32', 'right-2 top-8 size-40'][i]}`} />)}
             <div className="relative text-center">
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Your family recipe box</p>
               <h1 className="mx-auto mt-3 max-w-3xl font-serif text-4xl font-semibold leading-[1.1] tracking-tight text-balance sm:text-5xl lg:text-6xl">{category === 'Favorites' ? 'Your favorites.' : 'Home cooking, kept close to home.'}</h1>
