@@ -28,7 +28,7 @@ The family's recipe library is listed below, one recipe per line as: slug | name
 
 When your reply includes groceries the family would still need to buy, finish with one final line in exactly this form (the app turns it into an Add to List button and hides the line): <shopping>item one, item two, item three</shopping>. Leave it out when nothing needs buying.
 
-Follow your own workflow and wait for the family's choice before writing a full recipe.`
+Follow your own workflow exactly as written. Where it says to wait for the family's choice before going further, wait.`
 
 async function cook(req: Request, env: Env, db: D1Database): Promise<Response> {
   if (!env.ANTHROPIC_API_KEY) return bad('The cooking assistant is not set up yet.', 503)
