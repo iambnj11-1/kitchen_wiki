@@ -1,4 +1,5 @@
 // Pure helpers shared by the members screens and the Worker. No React or browser APIs in here.
+import { nearestWord } from './fuzzy'
 
 export const AISLES = ['Produce', 'Meat & Seafood', 'Dairy & Eggs', 'Canned & Pantry', 'Frozen', 'Bakery'] as const
 export const SLOTS = ['Breakfast', 'Lunch', 'Dinner', 'Snack'] as const
@@ -11,16 +12,30 @@ export type Plan = Record<string, Partial<Record<Slot, Entry>>>
 
 const has = (s: string, words: string[]) => words.some(w => s.includes(w))
 
-/** Guess the aisle from the item name. Used until someone moves an item (then the store remembers). */
+const PANTRY = ['broth', 'stock', 'soup', 'crushed', 'diced tomato', 'canned', 'tomato sauce', 'tomato paste', 'beans', 'noodle', 'pasta', 'rice', 'flour', 'sugar', 'oil', 'salt', 'seasoning', 'powder', 'cumin', 'paprika', 'cinnamon', 'cocoa', 'mayo', 'mustard', 'ketchup', 'vinegar', 'honey', 'peanut butter', 'granola', 'sauce', 'relish', 'horseradish', 'yeast', 'baking soda', 'vanilla', 'cornstarch', 'popcorn', 'pickle', 'black pepper', 'pepper flake', 'cayenne', 'ground pepper', 'garlic powder', 'onion powder', 'chili powder', 'garlic salt']
+const BAKERY = ['bun', 'bread', 'biscuit', 'tortilla', 'brioche']
+const DAIRY = ['milk', 'cream', 'cheese', 'ricotta', 'mozzarella', 'parmesan', 'butter', 'yogurt', 'egg', 'velveeta', 'buttermilk']
+const MEAT = ['chicken', 'beef', 'pork', 'shrimp', 'fish', 'bacon', 'brisket', 'sausage', 'thigh', 'tilapia', 'ground meat', 'protein']
+const PRODUCE = ['onion', 'garlic', 'banana', 'broccoli', 'pepper', 'jalape', 'cilantro', 'lime', 'lemon', 'carrot', 'potato', 'celery', 'chive', 'rosemary', 'thyme', 'apple', 'lettuce', 'tomato', 'fruit', 'veg']
+const KEYWORD_WORDS = [...new Set(['frozen', ...PANTRY, ...BAKERY, ...DAIRY, ...MEAT, ...PRODUCE].flatMap(k => k.split(' ')).filter(w => w.length >= 5))]
+
+function matchAisle(s: string): string | null {
+  if (s.includes('frozen')) return 'Frozen'
+  if (has(s, PANTRY)) return 'Canned & Pantry'
+  if (has(s, BAKERY)) return 'Bakery'
+  if (has(s, DAIRY)) return 'Dairy & Eggs'
+  if (has(s, MEAT)) return 'Meat & Seafood'
+  if (has(s, PRODUCE)) return 'Produce'
+  return null
+}
+
+/** Guess the aisle from the item name. Used until someone moves an item (then the store remembers). Forgives small typos like "fronze peas". */
 export function aisleFor(raw: string): string {
   const s = raw.toLowerCase()
-  if (s.includes('frozen')) return 'Frozen'
-  if (has(s, ['broth', 'stock', 'soup', 'crushed', 'diced tomato', 'canned', 'tomato sauce', 'tomato paste', 'beans', 'noodle', 'pasta', 'rice', 'flour', 'sugar', 'oil', 'salt', 'seasoning', 'powder', 'cumin', 'paprika', 'cinnamon', 'cocoa', 'mayo', 'mustard', 'ketchup', 'vinegar', 'honey', 'peanut butter', 'granola', 'sauce', 'relish', 'horseradish', 'yeast', 'baking soda', 'vanilla', 'cornstarch', 'popcorn', 'pickle', 'black pepper', 'pepper flake', 'cayenne', 'ground pepper', 'garlic powder', 'onion powder', 'chili powder', 'garlic salt'])) return 'Canned & Pantry'
-  if (has(s, ['bun', 'bread', 'biscuit', 'tortilla', 'brioche'])) return 'Bakery'
-  if (has(s, ['milk', 'cream', 'cheese', 'ricotta', 'mozzarella', 'parmesan', 'butter', 'yogurt', 'egg', 'velveeta', 'buttermilk'])) return 'Dairy & Eggs'
-  if (has(s, ['chicken', 'beef', 'pork', 'shrimp', 'fish', 'bacon', 'brisket', 'sausage', 'thigh', 'tilapia', 'ground meat', 'protein'])) return 'Meat & Seafood'
-  if (has(s, ['onion', 'garlic', 'banana', 'broccoli', 'pepper', 'jalape', 'cilantro', 'lime', 'lemon', 'carrot', 'potato', 'celery', 'chive', 'rosemary', 'thyme', 'apple', 'lettuce', 'tomato', 'fruit', 'veg'])) return 'Produce'
-  return 'Canned & Pantry'
+  const hit = matchAisle(s)
+  if (hit) return hit
+  const fixed = s.split(/\s+/).map(w => (w.length >= 5 ? nearestWord(w, KEYWORD_WORDS) ?? w : w)).join(' ')
+  return (fixed !== s && matchAisle(fixed)) || 'Canned & Pantry'
 }
 
 const STOP = new Set(['boneless', 'skinless', 'fresh', 'large', 'small', 'medium', 'chopped', 'diced', 'minced', 'shredded', 'frozen', 'whole', 'cooked', 'uncooked', 'of', 'and', 'or', 'the', 'a', 'cut', 'into', 'pieces', 'optional'])

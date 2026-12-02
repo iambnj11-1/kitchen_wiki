@@ -1,0 +1,11 @@
+/** Common grocery items. Used only for "Did you mean" suggestions when someone mistypes an item. */
+export const GROCERY = [
+  'Frozen cherries', 'Frozen strawberries', 'Frozen blueberries', 'Frozen peas', 'Frozen corn', 'Frozen broccoli', 'Frozen waffles', 'Frozen pizza', 'Frozen shrimp', 'Frozen fries', 'Ice cream',
+  'Cheerios', 'Cereal', 'Oatmeal', 'Granola', 'Pancake mix', 'Syrup', 'Peanut butter', 'Jelly', 'Honey', 'Bread', 'Bagels', 'Tortillas', 'Hamburger buns', 'Hot dog buns', 'English muffins',
+  'Milk', 'Half and half', 'Heavy cream', 'Butter', 'Eggs', 'Cheddar cheese', 'Shredded cheese', 'Mozzarella', 'Parmesan', 'Cream cheese', 'Sour cream', 'Cottage cheese', 'Greek yogurt', 'Yogurt',
+  'Chicken breasts', 'Chicken thighs', 'Whole chicken', 'Ground beef', 'Ground turkey', 'Turkey meat', 'Pork chops', 'Bacon', 'Sausage', 'Hot dogs', 'Steak', 'Salmon', 'Tilapia', 'Shrimp', 'Deli turkey', 'Ham',
+  'Apples', 'Bananas', 'Oranges', 'Grapes', 'Strawberries', 'Blueberries', 'Cherries', 'Watermelon', 'Pineapple', 'Lemons', 'Limes', 'Avocados', 'Tomatoes', 'Cucumbers', 'Lettuce', 'Spinach', 'Broccoli', 'Cauliflower', 'Carrots', 'Celery', 'Onions', 'Green onions', 'Garlic', 'Potatoes', 'Sweet potatoes', 'Bell peppers', 'Jalapenos', 'Mushrooms', 'Zucchini', 'Corn', 'Cilantro',
+  'Rice', 'Pasta', 'Spaghetti', 'Macaroni', 'Noodles', 'Black beans', 'Pinto beans', 'Chickpeas', 'Chicken broth', 'Beef broth', 'Tomato sauce', 'Tomato paste', 'Diced tomatoes', 'Crushed tomatoes', 'Salsa', 'Ketchup', 'Mustard', 'Mayonnaise', 'Ranch dressing', 'BBQ sauce', 'Hot sauce', 'Soy sauce', 'Olive oil', 'Vegetable oil', 'Vinegar', 'Flour', 'Sugar', 'Brown sugar', 'Baking soda', 'Baking powder', 'Vanilla extract', 'Salt', 'Black pepper', 'Garlic powder', 'Onion powder', 'Chili powder', 'Cumin', 'Paprika', 'Cinnamon', 'Taco seasoning', 'Cornstarch', 'Chicken stock',
+  'Chips', 'Tortilla chips', 'Crackers', 'Popcorn', 'Cookies', 'Pretzels', 'Nuts', 'Almonds', 'Orange juice', 'Apple juice', 'Coffee', 'Tea', 'Sparkling water', 'Soda', 'Lemonade',
+  'Paper towels', 'Toilet paper', 'Dish soap', 'Laundry detergent', 'Trash bags', 'Sponges', 'Aluminum foil', 'Plastic wrap', 'Sandwich bags', 'Napkins', 'Toothpaste', 'Shampoo', 'Deodorant',
+]

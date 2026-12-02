@@ -5,6 +5,8 @@ import { Check, ChefHat, ChevronDown, Minus, Plus, Search, ShoppingCart, Trash2,
 import { recipes, type Recipe } from '@/lib/recipes'
 import { AISLES, cap, isDupe, norm, scaleAmount, type Item, type Store } from '@/lib/hub-shared'
 import { useHub } from '@/lib/use-hub'
+import { didYouMean } from '@/lib/fuzzy'
+import { GROCERY } from '@/lib/grocery-words'
 import { Avatar, HubShell, RecipeRow, Sheet, useToast } from '@/components/hub/common'
 
 const quickTags = ['Instant Pot', 'Oven', 'Quick', 'Kid-Friendly', 'Make-Ahead']
@@ -34,6 +36,18 @@ export function ListScreen({ demo = false }: { demo?: boolean }) {
     const names = [...new Set([...state.history, ...state.items.map(i => cap(i.name))])]
     return names.filter(h => h.toLowerCase().includes(q) && !open.some(i => norm(i.name) === norm(h))).slice(0, 5)
   }, [text, state, open])
+
+  // Names we can offer when someone mistypes: things added before, recipe ingredients, and common groceries.
+  const vocab = useMemo(() => {
+    const seen = new Set<string>()
+    const out: string[] = []
+    const push = (n: string) => { const t = n.trim(); const k = norm(t); if (t && k && !seen.has(k) && t.length <= 40 && !t.includes('(')) { seen.add(k); out.push(cap(t)) } }
+    if (state) { state.history.forEach(push); state.items.forEach(i => push(i.name)) }
+    GROCERY.forEach(push)
+    recipes.forEach(r => r.ingredients.forEach(i => push(i.name)))
+    return out
+  }, [state])
+  const didYouMeanList = useMemo(() => (text.trim().length >= 4 && !suggestions.length ? didYouMean(text, vocab) : []), [text, suggestions, vocab])
 
   const add = (name: string) => {
     const n = name.trim()
@@ -66,8 +80,9 @@ export function ListScreen({ demo = false }: { demo?: boolean }) {
           </div>
           <button type="submit" className="h-11 rounded-full bg-primary px-5 text-sm font-bold text-primary-foreground">Add</button>
         </form>
-        {focus && suggestions.length > 0 && <ul className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-2xl border border-border bg-card shadow-lg" role="listbox">
-          {suggestions.map(s => <li key={s}><button type="button" role="option" aria-selected={false} onMouseDown={e => e.preventDefault()} onClick={() => add(s)} className="flex h-12 w-full items-center justify-between px-4 text-left text-sm hover:bg-accent"><span className="font-semibold">{s}</span>{!flat && <span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary">{actions.aisleOf(store.id, s)}</span>}</button></li>)}
+        {focus && (suggestions.length > 0 || didYouMeanList.length > 0) && <ul className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-2xl border border-border bg-card shadow-lg" role="listbox">
+          {suggestions.length === 0 && <li aria-hidden="true" className="px-4 pb-1 pt-3 text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Did you mean…</li>}
+          {(suggestions.length ? suggestions : didYouMeanList).map(s => <li key={s}><button type="button" role="option" aria-selected={false} onMouseDown={e => e.preventDefault()} onClick={() => add(s)} className="flex h-12 w-full items-center justify-between px-4 text-left text-sm hover:bg-accent"><span className="font-semibold">{s}</span>{!flat && <span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary">{actions.aisleOf(store.id, s)}</span>}</button></li>)}
         </ul>}
       </div>
 
