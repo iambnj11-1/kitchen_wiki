@@ -19,7 +19,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/')) return
 
   // Hashed build files never change: cache first.
-  if (url.pathname.startsWith('/_next/static/')) {
+  if (url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/zxing/')) {
     e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => keep(req, res))))
     return
   }

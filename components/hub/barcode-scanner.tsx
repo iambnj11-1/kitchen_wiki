@@ -40,7 +40,9 @@ export function BarcodeScanner({ onResult, onClose }: { onResult: (s: Scanned) =
         v.srcObject = stream
         await v.play()
         setMsg('Point at the barcode')
-        const { BarcodeDetector } = await import('barcode-detector/ponyfill')
+        const { BarcodeDetector, setZXingModuleOverrides } = await import('barcode-detector/ponyfill')
+        // Decoder is served from our own site (not a CDN) so the service worker can keep it for offline use.
+        setZXingModuleOverrides({ locateFile: (path: string, prefix: string) => (path.endsWith('.wasm') ? `/zxing/${path}` : prefix + path) })
         const det = new BarcodeDetector({ formats: ['ean_13', 'upc_a', 'ean_8', 'upc_e'] })
         while (!stop) {
           const hit = (await det.detect(v).catch(() => []))[0]
