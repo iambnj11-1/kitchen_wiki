@@ -1,0 +1,4858 @@
+[
+  {
+    "name": "Copycat Popeyes Crispy Chicken Sandwiches",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "1 hr 20 min",
+    "servings": 4,
+    "yield": "4 sandwiches",
+    "times": [
+      {
+        "label": "Prep",
+        "value": "20 min"
+      },
+      {
+        "label": "Marinate",
+        "value": "30 min"
+      },
+      {
+        "label": "Rest",
+        "value": "15–20 min"
+      },
+      {
+        "label": "Fry",
+        "value": "10–15 min"
+      }
+    ],
+    "tags": [
+      "Stovetop",
+      "Kid-Friendly",
+      "High-Protein"
+    ],
+    "tagline": "Extra-crunchy buttermilk fried chicken thighs with spicy mayo on a toasted brioche bun.",
+    "notes": "Written for boneless, skinless chicken thighs. If yours are bone-in, the frying times will need adjusting.",
+    "photo": "/images/copycat-popeyes-crispy-chicken-sandwiches-photo-8.jpg",
+    "ingredients": [
+      {
+        "group": "Chicken",
+        "amount": "4",
+        "name": "boneless, skinless chicken thighs"
+      },
+      {
+        "group": "Chicken",
+        "amount": "2 cups",
+        "name": "buttermilk"
+      },
+      {
+        "group": "Seasoned flour",
+        "amount": "2 cups",
+        "name": "all-purpose flour"
+      },
+      {
+        "group": "Seasoned flour",
+        "amount": "6 tablespoons",
+        "name": "cornstarch"
+      },
+      {
+        "group": "Seasoned flour",
+        "amount": "2 tablespoons",
+        "name": "smoked paprika"
+      },
+      {
+        "group": "Seasoned flour",
+        "amount": "4 teaspoons",
+        "name": "garlic powder"
+      },
+      {
+        "group": "Seasoned flour",
+        "amount": "4 teaspoons",
+        "name": "onion powder"
+      },
+      {
+        "group": "Seasoned flour",
+        "amount": "3 teaspoons",
+        "name": "salt"
+      },
+      {
+        "group": "Frying",
+        "amount": "",
+        "name": "Vegetable or canola oil, enough for about 3 inches in your pan"
+      },
+      {
+        "group": "Spicy mayo",
+        "amount": "⅔ cup",
+        "name": "mayonnaise"
+      },
+      {
+        "group": "Spicy mayo",
+        "amount": "2 tablespoons",
+        "name": "hot sauce"
+      },
+      {
+        "group": "Sandwiches",
+        "amount": "4",
+        "name": "brioche buns"
+      },
+      {
+        "group": "Sandwiches",
+        "amount": "½ cup",
+        "name": "pickle chips"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Soak the chicken in buttermilk",
+        "text": "",
+        "details": [
+          "Place your chicken thighs in a large bowl or baking dish.",
+          "Pour the buttermilk over the chicken.",
+          "Turn the chicken so every piece is covered.",
+          "Cover and refrigerate for at least 30 minutes."
+        ],
+        "callout": {
+          "label": "Why?",
+          "text": "The buttermilk helps tenderize the chicken and gives the flour something to stick to."
+        },
+        "photos": [
+          {
+            "src": "/images/copycat-popeyes-crispy-chicken-sandwiches-photo-1.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Prepare the seasoned flour",
+        "text": "",
+        "details": [
+          "Get a large, separate bowl.",
+          "Add the flour.",
+          "Add the cornstarch.",
+          "Add paprika, garlic powder, onion powder, and salt.",
+          "Mix everything together with a whisk or fork.",
+          "Set this bowl aside."
+        ],
+        "photos": [
+          {
+            "src": "/images/copycat-popeyes-crispy-chicken-sandwiches-photo-2.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Make the crispy flakes (the secret!)",
+        "text": "",
+        "details": [
+          "Take 2–3 tablespoons of buttermilk from the chicken soaking dish.",
+          "Slowly drizzle it into your seasoned flour.",
+          "Mix gently with a fork or your fingers.",
+          "You should see little irregular clumps forming in the flour."
+        ],
+        "callout": {
+          "label": "Important",
+          "text": "Do not smooth these clumps out! They create those crunchy, craggy pieces of coating, just like Popeyes."
+        },
+        "photos": [
+          {
+            "src": "/images/copycat-popeyes-crispy-chicken-sandwiches-photo-3.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Coat the chicken",
+        "text": "",
+        "details": [
+          "Remove one chicken thigh from the buttermilk.",
+          "Let the extra buttermilk drip off.",
+          "Place it directly into the seasoned flour.",
+          "Press flour firmly onto both sides.",
+          "Turn it over and coat the edges.",
+          "Make sure the entire thigh is covered.",
+          "Shake off only the loose excess flour.",
+          "Repeat with all four thighs."
+        ],
+        "callout": {
+          "label": "Remember",
+          "text": "No egg wash and no additional flour dip needed!"
+        },
+        "photos": [
+          {
+            "src": "/images/copycat-popeyes-crispy-chicken-sandwiches-photo-4.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Let the coating rest",
+        "text": "",
+        "details": [
+          "Place the coated chicken on a wire rack over a baking sheet.",
+          "Let it rest for 15–20 minutes.",
+          "Don't stack the chicken pieces."
+        ],
+        "callout": {
+          "label": "Why?",
+          "text": "This helps the coating stick instead of falling off during frying."
+        },
+        "photos": [
+          {
+            "src": "/images/copycat-popeyes-crispy-chicken-sandwiches-photo-5.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Fry the chicken",
+        "text": "",
+        "details": [
+          "Pour oil into a deep skillet, about 3 inches deep.",
+          "Heat oil to 350°F.",
+          "Carefully lower the chicken into the hot oil, one or two pieces at a time, without crowding the pan.",
+          "Fry until golden brown, turning as needed.",
+          "Check the thickest part with a meat thermometer. Chicken must reach 165°F.",
+          "Transfer cooked chicken to a clean wire rack.",
+          "Lightly sprinkle with salt while hot."
+        ],
+        "callout": {
+          "label": "Safety",
+          "text": "Boneless thighs will generally take around 5–7 minutes per side, depending on thickness. The thermometer is your best guide. Never leave hot oil unattended, and keep water away from the frying pan."
+        },
+        "photos": [
+          {
+            "src": "/images/copycat-popeyes-crispy-chicken-sandwiches-photo-6.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Make the spicy mayonnaise",
+        "text": "",
+        "details": [
+          "Add mayonnaise to a small bowl.",
+          "Add hot sauce.",
+          "Whisk until smooth and combined.",
+          "Taste and add more hot sauce if you want it spicier."
+        ],
+        "photos": [
+          {
+            "src": "/images/copycat-popeyes-crispy-chicken-sandwiches-photo-7.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Toast the buns and assemble",
+        "text": "",
+        "details": [
+          "Lightly butter or mayonnaise the inside of each brioche bun.",
+          "Place cut-side down in a skillet.",
+          "Toast until lightly golden.",
+          "Spread spicy mayonnaise on the top and bottom buns.",
+          "Place pickle chips on the bottom bun.",
+          "Add your crispy chicken thigh.",
+          "Place the top bun over the chicken."
+        ],
+        "callout": {
+          "label": "Done",
+          "text": "Enjoy your homemade Popeyes-style chicken sandwich!"
+        },
+        "photos": [
+          {
+            "src": "/images/copycat-popeyes-crispy-chicken-sandwiches-photo-8.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    ],
+    "card": [
+      {
+        "title": "Marinate",
+        "text": "Place chicken thighs in a bowl. Cover with buttermilk, turn to coat, cover and refrigerate for at least 30 minutes."
+      },
+      {
+        "title": "Make seasoned flour",
+        "text": "Combine flour, cornstarch, paprika, garlic powder, onion powder and salt in a large shallow bowl."
+      },
+      {
+        "title": "Create crunchy flakes",
+        "text": "Drizzle 2–3 tablespoons of the buttermilk marinade into the flour mixture. Gently mix with a fork to create small clumps. These create the extra-crunchy coating."
+      },
+      {
+        "title": "Bread the chicken",
+        "text": "Remove each thigh from the buttermilk. Allow excess liquid to drip off. Place directly into seasoned flour. Press flour firmly onto both sides and edges. Shake off loose excess."
+      },
+      {
+        "title": "Rest",
+        "text": "Place coated chicken on a wire rack and let rest for 15–20 minutes."
+      },
+      {
+        "title": "Fry",
+        "text": "Heat approximately 3 inches of oil to 350°F. Fry chicken without overcrowding the pan, turning as needed, until golden brown and the thickest part reaches 165°F internally. Boneless thighs generally take around 5–7 minutes per side, depending on thickness. Transfer to a clean wire rack and lightly season with salt."
+      },
+      {
+        "title": "Make spicy mayo",
+        "text": "Whisk mayonnaise and hot sauce together until smooth."
+      },
+      {
+        "title": "Toast buns",
+        "text": "Lightly spread butter or mayonnaise on the cut sides of brioche buns. Toast cut-side down in a skillet until golden."
+      },
+      {
+        "title": "Assemble",
+        "text": "Spread spicy mayo on both bun halves. Add pickle chips to the bottom bun, place fried chicken on top, and finish with the top bun."
+      }
+    ],
+    "closing": "Serve immediately!",
+    "tips": [
+      "Do not use an egg wash.",
+      "Do not skip the little buttermilk clumps in the flour.",
+      "Let breaded chicken rest before frying.",
+      "Keep oil around 350°F.",
+      "Always verify chicken reaches 165°F internally.",
+      "Fry in batches so the oil temperature doesn't drop too much.",
+      "Never leave hot oil unattended."
+    ],
+    "makeAhead": [
+      "The spicy mayo can be refrigerated in an airtight container for up to 1 week.",
+      "Cooked chicken can be refrigerated in an airtight container for up to 3 days. Reheat on a wire rack in a 375°F oven until heated through and crispy."
+    ],
+    "slug": "copycat-popeyes-crispy-chicken-sandwiches",
+    "calories": 790
+  },
+  {
+    "slug": "cheesy-chicken-broccoli-and-rice-casserole",
+    "photo": "/images/cheesy-chicken-broccoli-and-rice-casserole-hero.jpg",
+    "name": "Cheesy Chicken, Broccoli, and Rice Casserole",
+    "category": "Mains",
+    "difficulty": "Medium",
+    "time": "1 hr",
+    "servings": 6,
+    "tags": [
+      "Instant Pot",
+      "Oven",
+      "Stovetop",
+      "Kid-Friendly"
+    ],
+    "notes": "Extra creamy version with 2 cups heavy cream",
+    "ingredients": [
+      {
+        "amount": "2 pounds",
+        "name": "chicken thighs"
+      },
+      {
+        "amount": "",
+        "name": "Garlic pepper seasoning, onion powder, paprika, cayenne, salt"
+      },
+      {
+        "amount": "",
+        "name": "Olive oil"
+      },
+      {
+        "amount": "",
+        "name": "Butter"
+      },
+      {
+        "amount": "2 cups",
+        "name": "dry rice"
+      },
+      {
+        "amount": "2 cups",
+        "name": "water (for Instant Pot rice)"
+      },
+      {
+        "amount": "1 teaspoon",
+        "name": "salt (for rice)"
+      },
+      {
+        "amount": "1 head",
+        "name": "broccoli, about 4 cups florets"
+      },
+      {
+        "amount": "1 pound",
+        "name": "Velveeta cheese, cubed"
+      },
+      {
+        "amount": "2 cups",
+        "name": "heavy cream"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Season the chicken",
+        "text": "Coat chicken thighs with garlic pepper seasoning, onion powder, paprika, cayenne, salt, and olive oil.",
+        "photos": [
+          {
+            "src": "/images/cheesy-chicken-broccoli-and-rice-casserole-step-1.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Sear the chicken",
+        "text": "Heat cast iron skillet until hot before adding oil, for a charred crust. Add butter to the pan, then cook chicken thighs 5 to 7 minutes per side until charred. Set aside.",
+        "photos": [
+          {
+            "src": "/images/cheesy-chicken-broccoli-and-rice-casserole-step-2.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Cook the rice",
+        "text": "In the Instant Pot, combine 2 cups rinsed rice with 2 cups water and 1 teaspoon salt. Pressure cook on high for 4 minutes, natural release about 10 minutes.",
+        "photos": [
+          {
+            "src": "/images/cheesy-chicken-broccoli-and-rice-casserole-step-3.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Steam the broccoli",
+        "text": "Steam florets in a separate pot until bright green and just tender.",
+        "photos": [
+          {
+            "src": "/images/cheesy-chicken-broccoli-and-rice-casserole-step-4.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Make the cheese sauce",
+        "text": "In a saucepan, melt cubed Velveeta into 2 cups heavy cream over low heat, stirring so it doesn't scorch.",
+        "photos": [
+          {
+            "src": "/images/cheesy-chicken-broccoli-and-rice-casserole-step-5.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Combine and bake",
+        "text": "Mix chicken, rice, broccoli, and cheese sauce together, spread in a baking dish, and bake at 375 for 20 to 25 minutes until bubbly.",
+        "photos": [
+          {
+            "src": "/images/cheesy-chicken-broccoli-and-rice-casserole-step-6.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    ],
+    "guide": true,
+    "times": [
+      {
+        "label": "Prep",
+        "value": "20 min"
+      },
+      {
+        "label": "Cook",
+        "value": "40 min"
+      }
+    ],
+    "calories": 900
+  },
+  {
+    "slug": "fried-fish-shrimp-and-fries",
+    "photo": "/images/fried-fish-shrimp-and-fries-hero.jpg",
+    "name": "Fried Fish, Shrimp & Fries",
+    "category": "Mains",
+    "difficulty": "Medium",
+    "time": "45 min",
+    "servings": null,
+    "times": [
+      {
+        "label": "Total",
+        "value": "45 min"
+      }
+    ],
+    "tags": [
+      "Stovetop",
+      "High-Protein"
+    ],
+    "tagline": "A full fried seafood spread: breaded fish, shrimp, and fries all from one breading station (flour, milk/flaxseed wash, breadcrumbs), fried in batches in the same skillet.",
+    "notes": "One breading station for all three; fry in batches, not together.",
+    "ingredients": [
+      {
+        "amount": "",
+        "name": "Fish fillets (tilapia or similar)"
+      },
+      {
+        "amount": "",
+        "name": "Raw shrimp, peeled and deveined"
+      },
+      {
+        "amount": "2–4",
+        "name": "potatoes, cut into fries"
+      },
+      {
+        "amount": "",
+        "name": "Arrowroot flour (or all-purpose flour), for dredging"
+      },
+      {
+        "amount": "1 cup",
+        "name": "milk + 1 tbsp ground flaxseed, whisked (egg wash substitute)"
+      },
+      {
+        "amount": "",
+        "name": "Breadcrumbs, for coating"
+      },
+      {
+        "amount": "",
+        "name": "Salt, pepper, garlic powder, to taste"
+      },
+      {
+        "amount": "",
+        "name": "Oil, for frying (cast iron skillet)"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Set up breading station",
+        "text": "Flour in one bowl, milk/flaxseed wash in a second, breadcrumbs in a third.",
+        "photos": [
+          {
+            "src": "/images/fried-fish-shrimp-and-fries-step-1.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Bread the fries first",
+        "text": "Dredge fries in flour, dip in milk wash, coat in breadcrumbs.",
+        "photos": [
+          {
+            "src": "/images/fried-fish-shrimp-and-fries-step-2.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Fry the fries",
+        "text": "Fry in hot oil until golden and cooked through, about 8–10 min. Remove and drain.",
+        "photos": [
+          {
+            "src": "/images/fried-fish-shrimp-and-fries-step-3.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Bread the fish",
+        "text": "Same process: flour, wash, breadcrumbs.",
+        "photos": [
+          {
+            "src": "/images/fried-fish-shrimp-and-fries-step-4.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Fry the fish",
+        "text": "3–4 min per side until golden and flaking easily.",
+        "photos": [
+          {
+            "src": "/images/fried-fish-shrimp-and-fries-step-5.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Bread the shrimp",
+        "text": "Same process.",
+        "photos": [
+          {
+            "src": "/images/fried-fish-shrimp-and-fries-step-6.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Fry the shrimp last",
+        "text": "2–3 min total. Shrimp cooks fastest, so it goes in last and comes out hottest.",
+        "photos": [
+          {
+            "src": "/images/fried-fish-shrimp-and-fries-step-7.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Serve",
+        "text": "With Homemade Tartar Sauce and Homemade Cocktail Sauce.",
+        "photos": [
+          {
+            "src": "/images/fried-fish-shrimp-and-fries-step-8.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    ],
+    "tips": [
+      "Order matters: fries, then fish, then shrimp, by cook time and food safety (raw seafood last minimizes cross-contamination risk to other food in the oil).",
+      "Pairs with Homemade Tartar Sauce and Homemade Cocktail Sauce."
+    ],
+    "guide": true
+  },
+  {
+    "slug": "homemade-lo-mein",
+    "photo": "/images/homemade-lo-mein-photo-8.jpg",
+    "name": "Homemade Lo Mein",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "20 min",
+    "servings": null,
+    "times": [
+      {
+        "label": "Total",
+        "value": "20 min"
+      }
+    ],
+    "tags": [
+      "Stovetop",
+      "Quick"
+    ],
+    "tagline": "A quick noodle stir-fry using ramen noodles in place of traditional lo mein noodles. Closer in texture than spaghetti and holds sauce well.",
+    "notes": "Ramen noodle swap for lo mein noodles.",
+    "ingredients": [
+      {
+        "amount": "2",
+        "name": "packs ramen noodles (seasoning packet discarded)"
+      },
+      {
+        "amount": "",
+        "name": "Protein of choice (chicken, beef, shrimp, etc.)"
+      },
+      {
+        "amount": "",
+        "name": "Frozen mixed vegetables (broccoli, cauliflower, carrots) or fresh veg on hand"
+      },
+      {
+        "amount": "2 tbsp",
+        "name": "soy sauce"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "sesame oil"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "brown sugar or honey"
+      },
+      {
+        "amount": "1 clove",
+        "name": "garlic, minced (or garlic powder)"
+      },
+      {
+        "amount": "",
+        "name": "Splash of water, to loosen sauce if needed"
+      },
+      {
+        "amount": "1–2 tbsp",
+        "name": "oil, for the pan"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Cook the noodles",
+        "text": "Boil ramen noodles 2–3 minutes, slightly underdone since they'll finish in the sauce. Drain and rinse with cold water.",
+        "photos": [
+          {
+            "src": "/images/homemade-lo-mein-photo-1.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Mix the sauce",
+        "text": "Stir together soy sauce, sesame oil, brown sugar, and garlic in a small bowl. Set aside.",
+        "photos": [
+          {
+            "src": "/images/homemade-lo-mein-photo-2.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Cook the protein",
+        "text": "Heat oil in a skillet over high heat. Stir-fry protein until cooked through, moving constantly. Remove and set aside.",
+        "photos": [
+          {
+            "src": "/images/homemade-lo-mein-photo-3.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Stir-fry the vegetables",
+        "text": "Same pan, same oil. Add frozen or fresh veg, stir-fry a few minutes until heated through with a little bite left, not mushy.",
+        "photos": [
+          {
+            "src": "/images/homemade-lo-mein-photo-4.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Combine",
+        "text": "Return protein to the pan with the vegetables.",
+        "photos": [
+          {
+            "src": "/images/homemade-lo-mein-photo-5.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Add noodles and sauce",
+        "text": "Toss in the cooked noodles, pour sauce over everything.",
+        "photos": [
+          {
+            "src": "/images/homemade-lo-mein-photo-6.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Toss to coat",
+        "text": "Stir-fry 30–60 seconds until noodles are evenly coated and everything is hot.",
+        "photos": [
+          {
+            "src": "/images/homemade-lo-mein-photo-7.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    ],
+    "tips": [
+      "Ramen is the best spaghetti substitute for lo mein: closer texture and holds sauce better.",
+      "Sauce is a finishing sauce, mixed once and added at the end, not cooked down separately."
+    ],
+    "guide": true
+  },
+  {
+    "slug": "instant-pot-chicken-and-dumplings",
+    "photo": "/images/instant-pot-chicken-and-dumplings-photo-8.jpg",
+    "name": "Instant Pot Chicken & Dumplings",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "40 min",
+    "servings": 6,
+    "yield": "6 servings",
+    "times": [
+      {
+        "label": "Prep",
+        "value": "10 min"
+      },
+      {
+        "label": "Cook",
+        "value": "30 min"
+      }
+    ],
+    "tags": [
+      "Instant Pot",
+      "Kid-Friendly"
+    ],
+    "notes": "",
+    "ingredients": [
+      {
+        "amount": "3",
+        "name": "boneless, skinless chicken breasts"
+      },
+      {
+        "amount": "1 (12 oz)",
+        "name": "bag frozen mixed vegetables (peas and carrots)"
+      },
+      {
+        "amount": "1/2",
+        "name": "onion, chopped"
+      },
+      {
+        "amount": "2 (10.5 oz)",
+        "name": "cans cream of chicken soup"
+      },
+      {
+        "amount": "2 cups",
+        "name": "chicken broth"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "garlic salt"
+      },
+      {
+        "amount": "1/2 tsp",
+        "name": "poultry seasoning"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1/2 tsp",
+        "name": "black pepper"
+      },
+      {
+        "amount": "1 can",
+        "name": "refrigerated biscuits (10 count)"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Add the broth",
+        "text": "Pour chicken broth into the Instant Pot.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chicken-and-dumplings-photo-1.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Add chicken and vegetables",
+        "text": "Add chicken breasts, frozen vegetables, onion, garlic salt, poultry seasoning, salt, and pepper.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chicken-and-dumplings-photo-2.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Top with soup",
+        "text": "Spoon cream of chicken soup over the top. Do not stir.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chicken-and-dumplings-photo-3.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Pressure cook",
+        "text": "Lock lid, seal valve. Cook on High Pressure for 25 minutes.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chicken-and-dumplings-photo-4.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Quick release",
+        "text": "Quick release. Remove lid.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chicken-and-dumplings-photo-4.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Shred the chicken",
+        "text": "Take out chicken, shred with two forks, return to pot and stir.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chicken-and-dumplings-photo-5.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Add the biscuits",
+        "text": "Cut each biscuit into 4 pieces, place on top of mixture.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chicken-and-dumplings-photo-6.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Cook the dumplings",
+        "text": "Close lid, cook on High Pressure for 4 minutes.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chicken-and-dumplings-photo-7.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Release and serve",
+        "text": "Quick release, stir gently, serve warm.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chicken-and-dumplings-photo-8.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    ],
+    "tips": [
+      "For thicker dumplings, let sit 5 minutes before serving.",
+      "Rotisserie chicken can be used to save time. Reduce first cook time to 10 minutes.",
+      "Add extra broth for a thinner, soup-like consistency."
+    ],
+    "guide": true,
+    "calories": 400
+  },
+  {
+    "slug": "instant-pot-chili",
+    "photo": "/images/instant-pot-chili-photo-8.jpg",
+    "name": "Instant Pot Chili",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "35 min",
+    "servings": null,
+    "times": [
+      {
+        "label": "Prep",
+        "value": "10 min"
+      },
+      {
+        "label": "Cook",
+        "value": "15 min"
+      },
+      {
+        "label": "Release",
+        "value": "10 min"
+      }
+    ],
+    "tags": [
+      "Instant Pot",
+      "High-Protein",
+      "Meal Prep"
+    ],
+    "tagline": "Building on a classic chili base, pressure cooking speeds things up while still getting that long-simmered flavor.",
+    "notes": "Uses pantry tomato sauce, beans, corn, and spice cabinet staples.",
+    "ingredients": [
+      {
+        "amount": "1 lb",
+        "name": "ground meat (beef, turkey, or a mix)"
+      },
+      {
+        "amount": "1",
+        "name": "onion, diced"
+      },
+      {
+        "amount": "1",
+        "name": "bell pepper, diced"
+      },
+      {
+        "amount": "1–2",
+        "name": "celery stalks, diced"
+      },
+      {
+        "amount": "1 jar",
+        "name": "tomato sauce"
+      },
+      {
+        "amount": "1 can",
+        "name": "pinto beans, drained"
+      },
+      {
+        "amount": "1 can",
+        "name": "corn, drained (optional)"
+      },
+      {
+        "amount": "1 cup",
+        "name": "beef broth or water"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "chili powder"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "cumin"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "garlic powder"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "onion powder"
+      },
+      {
+        "amount": "½ tsp",
+        "name": "smoked paprika"
+      },
+      {
+        "amount": "",
+        "name": "Salt & pepper, to taste"
+      },
+      {
+        "amount": "",
+        "name": "Pinch of Slap Ya Mama, optional for a kick"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Brown the meat",
+        "text": "Set Instant Pot to Sauté, brown and crumble the ground meat until no pink remains. Drain excess fat.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chili-photo-1.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Sauté the veggies",
+        "text": "Add diced onion, bell pepper, and celery to the pot. Cook 3–4 minutes until softened.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chili-photo-2.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Deglaze",
+        "text": "Pour in a splash of the broth, scraping up any browned bits from the bottom to prevent a \"burn\" error.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chili-photo-3.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Add everything else",
+        "text": "Stir in tomato sauce, beans, corn, remaining broth, and all seasonings.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chili-photo-4.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Pressure cook",
+        "text": "Seal lid, set to high pressure, 15 minutes.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chili-photo-5.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Natural release",
+        "text": "Let sit 10 minutes before manually venting the rest.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chili-photo-6.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Stir and taste",
+        "text": "Adjust seasoning, add more Slap Ya Mama or hot sauce if you want more heat.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chili-photo-7.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Serve",
+        "text": "Top with shredded cheese, sour cream, or diced onion if desired.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-chili-photo-8.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    ],
+    "tips": [
+      "Fully covered by pantry spice cabinet: cumin, chili powder, garlic powder, onion powder, smoked paprika, Slap Ya Mama."
+    ],
+    "guide": true
+  },
+  {
+    "slug": "instant-pot-lasagna-soup",
+    "photo": "/images/instant-pot-lasagna-soup-photo-9.jpg",
+    "name": "Instant Pot Lasagna Soup",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "45 min",
+    "servings": 6,
+    "yield": "6–8 servings",
+    "times": [
+      {
+        "label": "Prep",
+        "value": "15 min"
+      },
+      {
+        "label": "Total",
+        "value": "45 min"
+      }
+    ],
+    "tags": [
+      "Instant Pot",
+      "Meal Prep"
+    ],
+    "notes": "",
+    "ingredients": [
+      {
+        "amount": "1.5 lbs",
+        "name": "ground beef"
+      },
+      {
+        "amount": "1 tbsp",
+        "name": "olive oil (if needed)"
+      },
+      {
+        "amount": "1",
+        "name": "onion, diced"
+      },
+      {
+        "amount": "4 cloves",
+        "name": "garlic, minced"
+      },
+      {
+        "amount": "2 tbsp",
+        "name": "tomato paste"
+      },
+      {
+        "amount": "1 can (28 oz)",
+        "name": "crushed tomatoes"
+      },
+      {
+        "amount": "1 can (14.5 oz)",
+        "name": "diced tomatoes"
+      },
+      {
+        "amount": "4 cups",
+        "name": "beef broth"
+      },
+      {
+        "amount": "2 tsp",
+        "name": "Italian seasoning"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "basil"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "oregano"
+      },
+      {
+        "amount": "",
+        "name": "Salt and pepper"
+      },
+      {
+        "amount": "8–10",
+        "name": "lasagna noodles, broken into pieces"
+      },
+      {
+        "amount": "1 cup",
+        "name": "ricotta cheese"
+      },
+      {
+        "amount": "1 cup",
+        "name": "shredded mozzarella"
+      },
+      {
+        "amount": "½ cup",
+        "name": "parmesan"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Brown the beef",
+        "text": "Sauté beef until browned. Drain excess grease.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-lasagna-soup-photo-1.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Add onion and garlic",
+        "text": "Add onion and garlic. Cook 2 minutes.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-lasagna-soup-photo-2.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Add tomato paste and seasonings",
+        "text": "Add tomato paste and seasonings. Stir.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-lasagna-soup-photo-3.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Add tomatoes and broth",
+        "text": "Add tomatoes and broth. Scrape bottom.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-lasagna-soup-photo-4.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Add the noodles",
+        "text": "Break noodles into pieces, place on top. Do not stir deeply.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-lasagna-soup-photo-5.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Pressure cook",
+        "text": "Pressure cook 5 minutes.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-lasagna-soup-photo-6.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Quick release",
+        "text": "Quick release carefully.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-lasagna-soup-photo-7.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Add the cheese",
+        "text": "Stir in cheeses or add a scoop of ricotta/mozzarella to each bowl.",
+        "photos": [
+          {
+            "src": "/images/instant-pot-lasagna-soup-photo-8.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    ],
+    "tips": [
+      "Add spinach at the end for a lasagna-with-greens vibe."
+    ],
+    "guide": true,
+    "calories": 650
+  },
+  {
+    "slug": "loaded-shrimp-and-broccoli-baked-potatoes",
+    "photo": "/images/loaded-shrimp-and-broccoli-baked-potatoes-photo-8.jpg",
+    "name": "Loaded Shrimp & Broccoli Baked Potatoes",
+    "category": "Mains",
+    "difficulty": "Medium",
+    "time": "50 min",
+    "servings": null,
+    "times": [
+      {
+        "label": "Total",
+        "value": "50 min"
+      }
+    ],
+    "tags": [
+      "High-Protein"
+    ],
+    "tagline": "Twice-baked russet potatoes stuffed with a creamy potato mixture, chopped shrimp, and broccoli, topped with whole shrimp, bacon, and chives. Air-fried from raw for a crisp skin.",
+    "notes": "Air-fry the potatoes from raw for the crispest skin. Broccoli folds into the filling.",
+    "ingredients": [
+      {
+        "group": "Potatoes & Filling",
+        "amount": "2",
+        "name": "russet potatoes"
+      },
+      {
+        "group": "Potatoes & Filling",
+        "amount": "3 tbsp",
+        "name": "heavy whipping cream"
+      },
+      {
+        "group": "Potatoes & Filling",
+        "amount": "1 tbsp",
+        "name": "butter"
+      },
+      {
+        "group": "Potatoes & Filling",
+        "amount": "1 tbsp",
+        "name": "sour cream"
+      },
+      {
+        "group": "Potatoes & Filling",
+        "amount": "3/4 tsp",
+        "name": "salt"
+      },
+      {
+        "group": "Potatoes & Filling",
+        "amount": "1/2 tsp",
+        "name": "garlic powder"
+      },
+      {
+        "group": "Potatoes & Filling",
+        "amount": "1 to 1.5 cups",
+        "name": "broccoli florets, chopped small"
+      },
+      {
+        "group": "Shrimp",
+        "amount": "10",
+        "name": "shrimp, peeled and deveined"
+      },
+      {
+        "group": "Shrimp",
+        "amount": "1/2 tsp",
+        "name": "smoked paprika"
+      },
+      {
+        "group": "Shrimp",
+        "amount": "1/2 tsp",
+        "name": "salt"
+      },
+      {
+        "group": "Shrimp",
+        "amount": "1/2 tsp",
+        "name": "garlic powder"
+      },
+      {
+        "group": "Shrimp",
+        "amount": "1 tbsp",
+        "name": "olive oil, for the skillet"
+      },
+      {
+        "group": "Assembly",
+        "amount": "1 oz",
+        "name": "bacon, cooked and crumbled"
+      },
+      {
+        "group": "Assembly",
+        "amount": "2 tbsp",
+        "name": "sour cream"
+      },
+      {
+        "group": "Assembly",
+        "amount": "1 tsp",
+        "name": "chives"
+      },
+      {
+        "group": "Assembly",
+        "amount": "",
+        "name": "Oil and coarse salt, for the potato skins"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Air-fry the potatoes",
+        "text": "Rinse the russets, poke a few holes, pat dry, then rub with oil and coarse salt. Air fry at 400F for 40 to 50 min, no foil, flipping once halfway. Done when a fork slides in easily or the inside reads about 205F.",
+        "photos": [
+          {
+            "src": "/images/loaded-shrimp-and-broccoli-baked-potatoes-photo-1.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Cook the shrimp",
+        "text": "Season the shrimp with smoked paprika, salt, and garlic powder. Heat olive oil in a skillet over medium and cook 3 to 4 min until opaque. Set 1 to 2 whole shrimp aside for topping; roughly chop the rest.",
+        "photos": [
+          {
+            "src": "/images/loaded-shrimp-and-broccoli-baked-potatoes-photo-2.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Cook the broccoli",
+        "text": "Steam or saute the chopped florets until bright green and just tender, about 3 to 4 min. Keep them small so they fold into the filling evenly.",
+        "photos": [
+          {
+            "src": "/images/loaded-shrimp-and-broccoli-baked-potatoes-photo-3.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Scoop",
+        "text": "Cut the potatoes in half and scoop the flesh into a bowl, leaving about 1/4 inch inside the skin so the shells stay sturdy. Mix the flesh with heavy whipping cream, butter, sour cream, garlic powder, salt, the chopped shrimp, and the broccoli.",
+        "photos": [
+          {
+            "src": "/images/loaded-shrimp-and-broccoli-baked-potatoes-photo-4.jpg",
+            "caption": ""
+          },
+          {
+            "src": "/images/loaded-shrimp-and-broccoli-baked-potatoes-photo-5.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Crisp the shells (optional)",
+        "text": "Brush the empty shells inside and out with butter or oil, then air fry 4 to 5 min at 400F.",
+        "photos": [
+          {
+            "src": "/images/loaded-shrimp-and-broccoli-baked-potatoes-photo-6.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Stuff and brown",
+        "text": "Fill the shells and air fry the stuffed halves 4 to 5 min at 400F to brown the tops.",
+        "photos": [
+          {
+            "src": "/images/loaded-shrimp-and-broccoli-baked-potatoes-photo-7.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Top and serve",
+        "text": "Finish with the whole shrimp, crumbled bacon, chives, and a dollop of sour cream.",
+        "photos": [
+          {
+            "src": "/images/loaded-shrimp-and-broccoli-baked-potatoes-photo-8.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    ],
+    "tips": [
+      "Air-frying from raw gives the crispest skin; an Instant Pot steams the potato and leaves the skin soft, so finish with dry heat if you go that route.",
+      "Leave a 1/4 inch layer of potato in the shell so it does not tear when stuffed.",
+      "Get the shrimp and broccoli ready while the potatoes air fry so everything comes together at the end."
+    ],
+    "guide": true
+  },
+  {
+    "slug": "melt-in-your-mouth-instant-pot-beef-brisket-point",
+    "photo": "/images/melt-in-your-mouth-instant-pot-beef-brisket-point-photo-8.jpg",
+    "name": "Melt-in-Your-Mouth Instant Pot Beef Brisket Point",
+    "category": "Mains",
+    "difficulty": "Medium",
+    "time": "1 hr 45 min",
+    "servings": null,
+    "times": [
+      {
+        "label": "Prep",
+        "value": "10 min"
+      },
+      {
+        "label": "Cook",
+        "value": "75 min"
+      },
+      {
+        "label": "Release",
+        "value": "20 min"
+      }
+    ],
+    "tags": [
+      "Instant Pot",
+      "Meal Prep",
+      "Freezer-Friendly"
+    ],
+    "tagline": "Adding sliced onions and beef bouillon creates a deeply savory, umami-rich broth that braises the brisket point under high pressure, breaking down tough connective tissue until it is fall-apart tender.",
+    "notes": "",
+    "ingredients": [
+      {
+        "amount": "2.14 lb",
+        "name": "beef brisket point"
+      },
+      {
+        "amount": "1",
+        "name": "large yellow or white onion, sliced into thick wedges"
+      },
+      {
+        "amount": "1 cup",
+        "name": "water mixed with 1 tbsp beef bouillon powder"
+      },
+      {
+        "amount": "1 tbsp",
+        "name": "olive oil or butter"
+      },
+      {
+        "amount": "",
+        "name": "Seasonings: salt, black pepper, garlic powder, onion powder (or favorite dry rub)"
+      },
+      {
+        "amount": "",
+        "name": "Optional: 1–2 tbsp Worcestershire sauce or 2 cloves minced garlic"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Season the brisket",
+        "text": "Pat dry, season all sides generously.",
+        "photos": [
+          {
+            "src": "/images/melt-in-your-mouth-instant-pot-beef-brisket-point-photo-1.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Sear the meat (Sauté mode)",
+        "text": "Brown 3–4 min per side until deep crust forms. Remove and set aside.",
+        "photos": [
+          {
+            "src": "/images/melt-in-your-mouth-instant-pot-beef-brisket-point-photo-2.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Sauté the onions & scrape the pot",
+        "text": "Soften onions 2–3 min, pour in 1/2 cup bouillon broth, scrape up browned bits.",
+        "photos": [
+          {
+            "src": "/images/melt-in-your-mouth-instant-pot-beef-brisket-point-photo-3.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Assemble the pot",
+        "text": "Pour in remaining broth, place brisket on top of onions directly in liquid. No trivet needed.",
+        "photos": [
+          {
+            "src": "/images/melt-in-your-mouth-instant-pot-beef-brisket-point-photo-4.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Pressure cook",
+        "text": "High Pressure for 75 minutes.",
+        "photos": [
+          {
+            "src": "/images/melt-in-your-mouth-instant-pot-beef-brisket-point-photo-5.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Natural pressure release",
+        "text": "Leave pot alone for 20 minutes. Do not quick release.",
+        "photos": [
+          {
+            "src": "/images/melt-in-your-mouth-instant-pot-beef-brisket-point-photo-5.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Quick release & rest",
+        "text": "Vent remaining steam, rest brisket 10 minutes.",
+        "photos": [
+          {
+            "src": "/images/melt-in-your-mouth-instant-pot-beef-brisket-point-photo-6.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Shred & serve",
+        "text": "Shred with two forks, toss back into pot with onions and pan juices.",
+        "photos": [
+          {
+            "src": "/images/melt-in-your-mouth-instant-pot-beef-brisket-point-photo-7.jpg",
+            "caption": ""
+          },
+          {
+            "src": "/images/melt-in-your-mouth-instant-pot-beef-brisket-point-photo-8.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    ],
+    "guide": true
+  },
+  {
+    "slug": "oven-roasted-chicken-thighs",
+    "photo": "/images/oven-roasted-chicken-thighs-photo-6.jpg",
+    "name": "Oven-Roasted Chicken Thighs",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "30 min",
+    "servings": null,
+    "times": [
+      {
+        "label": "Prep",
+        "value": "5 min"
+      },
+      {
+        "label": "Cook",
+        "value": "20–25 min"
+      }
+    ],
+    "tags": [
+      "Oven",
+      "High-Protein",
+      "Meal Prep"
+    ],
+    "notes": "",
+    "ingredients": [
+      {
+        "amount": "2–3 lbs",
+        "name": "boneless, skinless chicken thighs"
+      },
+      {
+        "amount": "2 tbsp",
+        "name": "oil"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "black pepper"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "garlic powder"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "onion powder"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "paprika"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Preheat the oven and pan",
+        "text": "Preheat oven to 450°F with the sheet pan inside.",
+        "photos": []
+      },
+      {
+        "title": "Season the chicken",
+        "text": "Toss chicken thighs with oil and seasonings.",
+        "photos": [
+          {
+            "src": "/images/oven-roasted-chicken-thighs-photo-1.jpg",
+            "caption": ""
+          },
+          {
+            "src": "/images/oven-roasted-chicken-thighs-photo-2.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Arrange on the hot pan",
+        "text": "Carefully remove hot sheet pan, arrange chicken in a single layer.",
+        "photos": [
+          {
+            "src": "/images/oven-roasted-chicken-thighs-photo-3.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Bake",
+        "text": "Bake 20–25 minutes.",
+        "photos": [
+          {
+            "src": "/images/oven-roasted-chicken-thighs-photo-4.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Broil to finish",
+        "text": "Broil last 2–4 minutes for extra color/char.",
+        "photos": [
+          {
+            "src": "/images/oven-roasted-chicken-thighs-photo-5.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    ],
+    "tips": [
+      "The hot, preheated sheet pan is the secret: chicken starts browning on contact.",
+      "Substitutions: paprika → chili powder/Cajun; oil → melted butter.",
+      "Approx per thigh: 200–250 cal, 22–26g protein, 10–14g fat."
+    ],
+    "makeAhead": [
+      "Storage: refrigerate up to 4 days, freeze up to 3 months."
+    ],
+    "guide": true
+  },
+  {
+    "slug": "sloppy-joe-style",
+    "photo": "/images/sloppy-joe-style-photo-6.jpg",
+    "name": "Sloppy Joe Style",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "15 min",
+    "servings": null,
+    "times": [
+      {
+        "label": "Total",
+        "value": "15 min"
+      }
+    ],
+    "tags": [
+      "Stovetop",
+      "Quick"
+    ],
+    "tagline": "A quick, classic skillet meal: browned ground meat simmered in a sweet-tangy tomato sauce with a Cajun kick, spooned onto bread.",
+    "notes": "Uses pantry tomato sauce as the base.",
+    "ingredients": [
+      {
+        "amount": "1 lb",
+        "name": "ground meat"
+      },
+      {
+        "amount": "¾ cup",
+        "name": "tomato sauce"
+      },
+      {
+        "amount": "1 tbsp",
+        "name": "brown sugar"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "mustard"
+      },
+      {
+        "amount": "",
+        "name": "Splash Worcestershire sauce"
+      },
+      {
+        "amount": "1/2 tsp",
+        "name": "onion powder"
+      },
+      {
+        "amount": "1/2 tsp",
+        "name": "garlic powder"
+      },
+      {
+        "amount": "1/4 tsp",
+        "name": "smoked paprika"
+      },
+      {
+        "amount": "",
+        "name": "Pinch of Slap Ya Mama Cajun seasoning (or salt, to taste)"
+      },
+      {
+        "amount": "",
+        "name": "Black pepper, to taste"
+      },
+      {
+        "amount": "",
+        "name": "Bread or buns"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Brown the meat",
+        "text": "Cook and crumble ground meat in a skillet until no pink remains. Drain fat.",
+        "photos": [
+          {
+            "src": "/images/sloppy-joe-style-photo-2.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Build the sauce",
+        "text": "Add tomato sauce, brown sugar, mustard, and Worcestershire.",
+        "photos": [
+          {
+            "src": "/images/sloppy-joe-style-photo-3.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Season",
+        "text": "Stir in onion powder, garlic powder, smoked paprika, and a pinch of Slap Ya Mama. Add black pepper to taste.",
+        "photos": [
+          {
+            "src": "/images/sloppy-joe-style-photo-1.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Simmer",
+        "text": "Cook 8–10 min until thickened.",
+        "photos": [
+          {
+            "src": "/images/sloppy-joe-style-photo-4.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Taste and adjust",
+        "text": "Add a touch more Slap Ya Mama if you want more kick.",
+        "photos": [
+          {
+            "src": "/images/sloppy-joe-style-photo-5.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Serve",
+        "text": "Spoon onto bread.",
+        "photos": [
+          {
+            "src": "/images/sloppy-joe-style-photo-6.jpg",
+            "caption": ""
+          },
+          {
+            "src": "/images/sloppy-joe-style-photo-8.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    ],
+    "guide": true
+  },
+  {
+    "slug": "tender-instant-pot-pork-chops-with-gravy",
+    "photo": "/images/tender-instant-pot-pork-chops-with-gravy-photo-6.jpg",
+    "name": "Tender Instant Pot Pork Chops with Gravy",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "25 min",
+    "servings": null,
+    "times": [
+      {
+        "label": "Prep",
+        "value": "5 min"
+      },
+      {
+        "label": "Cook + release",
+        "value": "20 min"
+      }
+    ],
+    "tags": [
+      "Instant Pot",
+      "High-Protein",
+      "Meal Prep"
+    ],
+    "tagline": "Lean center cut chops turn juicy and tender here without ever going \"fall-apart\". The trick is a short pressure time plus a slow natural release so the juices settle back into the meat instead of blasting out.",
+    "notes": "Lean center cut: short pressure time + natural release keeps it juicy instead of stringy.",
+    "ingredients": [
+      {
+        "amount": "4",
+        "name": "boneless center cut pork loin chops (thawed)"
+      },
+      {
+        "amount": "",
+        "name": "Salt, pepper, garlic powder, to taste"
+      },
+      {
+        "amount": "1 tbsp",
+        "name": "oil"
+      },
+      {
+        "amount": "1 cup",
+        "name": "chicken broth"
+      },
+      {
+        "amount": "1",
+        "name": "packet (or homemade) brown gravy base, optional"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Season the chops",
+        "text": "Salt, pepper, and garlic powder on both sides.",
+        "photos": [
+          {
+            "src": "/images/tender-instant-pot-pork-chops-with-gravy-photo-1.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Sear",
+        "text": "Set to Sauté, add oil, sear chops 2 min per side until browned. Don't cook through. This is just for color and flavor.",
+        "photos": [
+          {
+            "src": "/images/tender-instant-pot-pork-chops-with-gravy-photo-2.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Deglaze",
+        "text": "Pour in the broth, scraping up the browned bits from the bottom. This prevents a \"burn\" error and builds the gravy base.",
+        "photos": [
+          {
+            "src": "/images/tender-instant-pot-pork-chops-with-gravy-photo-3.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Nestle chops in liquid",
+        "text": "Return chops directly into the broth. No trivet needed here, they should sit in the liquid.",
+        "photos": [
+          {
+            "src": "/images/tender-instant-pot-pork-chops-with-gravy-photo-4.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Pressure cook",
+        "text": "Seal lid, high pressure, 4–5 minutes.",
+        "photos": [
+          {
+            "src": "/images/tender-instant-pot-pork-chops-with-gravy-photo-4.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Natural release",
+        "text": "Let sit 10 minutes before opening the valve. This is what keeps the meat from turning tough or stringy.",
+        "photos": [
+          {
+            "src": "/images/tender-instant-pot-pork-chops-with-gravy-photo-5.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Rest",
+        "text": "Let chops rest 5 more minutes in the gravy before serving.",
+        "photos": [
+          {
+            "src": "/images/tender-instant-pot-pork-chops-with-gravy-photo-7.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    ],
+    "guide": true
+  },
+  {
+    "slug": "tender-pork-chops-with-homemade-gravy",
+    "photo": "",
+    "name": "Tender Pork Chops with Homemade Gravy",
+    "category": "Mains",
+    "difficulty": "Medium",
+    "time": "20 min",
+    "servings": null,
+    "times": [
+      {
+        "label": "Prep",
+        "value": "5 min"
+      },
+      {
+        "label": "Cook",
+        "value": "15 min"
+      }
+    ],
+    "tags": [
+      "Stovetop",
+      "Kid-Friendly"
+    ],
+    "notes": "",
+    "ingredients": [
+      {
+        "amount": "",
+        "name": "Pork chops"
+      },
+      {
+        "amount": "",
+        "name": "Salt & pepper"
+      },
+      {
+        "amount": "",
+        "name": "Garlic powder (optional)"
+      },
+      {
+        "amount": "2 tbsp",
+        "name": "butter"
+      },
+      {
+        "amount": "2 tbsp",
+        "name": "flour"
+      },
+      {
+        "amount": "1½ cups",
+        "name": "water or broth"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Pat dry",
+        "text": "Pat pork chops dry."
+      },
+      {
+        "title": "Preheat the skillet",
+        "text": "Preheat a skillet over medium-high heat."
+      },
+      {
+        "title": "Season",
+        "text": "Season with salt, pepper, and garlic powder."
+      },
+      {
+        "title": "Sear the chops",
+        "text": "Cook in a hot skillet 3–4 minutes per side."
+      },
+      {
+        "title": "Set aside",
+        "text": "Remove pork chops and set aside."
+      },
+      {
+        "title": "Start the roux",
+        "text": "In same skillet, add butter and flour."
+      },
+      {
+        "title": "Stir",
+        "text": "Stir 1 minute."
+      },
+      {
+        "title": "Add the liquid",
+        "text": "Slowly whisk in water or broth."
+      },
+      {
+        "title": "Season the gravy",
+        "text": "Season with salt and pepper."
+      },
+      {
+        "title": "Simmer",
+        "text": "Simmer until thick."
+      },
+      {
+        "title": "Finish in the gravy",
+        "text": "Return pork chops to gravy for 2–3 minutes."
+      }
+    ],
+    "tips": [
+      "Let the pork chops finish in the gravy. That's what keeps them nice and tender.",
+      "Approx. 300–400 calories per serving."
+    ],
+    "guide": true
+  },
+  {
+    "slug": "basic-rustic-loaf-rosemary-garlic-thyme",
+    "photo": "/images/basic-rustic-loaf-rosemary-garlic-thyme-photo-5.jpg",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [],
+    "notes": "Made in the Ninja food processor using the dough cycle.",
+    "name": "Basic Rustic Loaf (Rosemary Garlic Thyme)",
+    "category": "Baked Goods & Breads",
+    "time": "About 2 hours",
+    "times": [
+      {
+        "label": "Total",
+        "value": "About 2 hours"
+      }
+    ],
+    "guide": true,
+    "tagline": "A simple rustic bread made easy with the Ninja food processor's dough cycle. This version is flavored with rosemary, garlic, and thyme.",
+    "ingredients": [
+      {
+        "amount": "1 cup",
+        "name": "warm water (about 105°F), or substitute part or all with almond milk for a softer crumb"
+      },
+      {
+        "amount": "1 tablespoon",
+        "name": "sugar"
+      },
+      {
+        "amount": "1",
+        "name": "packet active dry yeast"
+      },
+      {
+        "amount": "3 cups",
+        "name": "all-purpose flour"
+      },
+      {
+        "amount": "1 teaspoon",
+        "name": "salt"
+      },
+      {
+        "amount": "2 tablespoons",
+        "name": "oil or melted butter"
+      },
+      {
+        "amount": "1 tablespoon",
+        "name": "chopped fresh rosemary"
+      },
+      {
+        "amount": "1 clove",
+        "name": "garlic, minced (or roasted garlic)"
+      },
+      {
+        "amount": "1 teaspoon",
+        "name": "fresh or dried thyme"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Bloom the yeast",
+        "text": "In the Ninja food processor bowl, combine the warm water (or almond milk), sugar, and yeast. Let sit 5 to 10 minutes until lightly foamy.",
+        "photos": []
+      },
+      {
+        "title": "Add the rest",
+        "text": "Add the flour and salt, along with the oil or butter, rosemary, garlic, and thyme.",
+        "photos": [
+          {
+            "src": "/images/basic-rustic-loaf-rosemary-garlic-thyme-photo-1.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Run the dough cycle",
+        "text": "Run the food processor's dough cycle until the dough is smooth and slightly tacky.",
+        "photos": [
+          {
+            "src": "/images/basic-rustic-loaf-rosemary-garlic-thyme-photo-2.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "First rise",
+        "text": "Transfer dough to a lightly oiled, covered bowl. Let rise until doubled, about 45 minutes.",
+        "photos": [
+          {
+            "src": "/images/basic-rustic-loaf-rosemary-garlic-thyme-photo-2.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Shape",
+        "text": "Gently deflate the dough, shape it, place it into a loaf pan, and cover.",
+        "photos": [
+          {
+            "src": "/images/basic-rustic-loaf-rosemary-garlic-thyme-photo-3.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Second rise",
+        "text": "Let rise again 30 to 45 minutes until puffy.",
+        "photos": []
+      },
+      {
+        "title": "Bake",
+        "text": "Bake at 375°F for 25 to 30 minutes, until golden brown and the loaf sounds hollow when tapped.",
+        "photos": [
+          {
+            "src": "/images/basic-rustic-loaf-rosemary-garlic-thyme-photo-4.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Cool",
+        "text": "Cool completely before slicing.",
+        "photos": [
+          {
+            "src": "/images/basic-rustic-loaf-rosemary-garlic-thyme-photo-5.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "hot-cocoa",
+    "photo": "/images/hot-cocoa-photo-4.jpg",
+    "difficulty": "Easy",
+    "servings": 3,
+    "tags": [
+      "Stovetop"
+    ],
+    "notes": "Made with almond milk",
+    "name": "Hot Cocoa",
+    "category": "Beverages",
+    "time": "10 min",
+    "guide": true,
+    "yield": "3 cups",
+    "tagline": "Made with almond milk.",
+    "ingredients": [
+      {
+        "amount": "6 tablespoons",
+        "name": "cocoa powder"
+      },
+      {
+        "amount": "6 tablespoons",
+        "name": "sugar"
+      },
+      {
+        "amount": "",
+        "name": "Pinch of salt"
+      },
+      {
+        "amount": "1/2 teaspoon",
+        "name": "cinnamon"
+      },
+      {
+        "amount": "3 cups",
+        "name": "almond milk"
+      },
+      {
+        "amount": "",
+        "name": "Splash of vanilla extract"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Make the paste",
+        "text": "Whisk cocoa powder, sugar, salt, and cinnamon together dry. Stir in a small splash of almond milk and mix until smooth with no lumps.",
+        "photos": [
+          {
+            "src": "/images/hot-cocoa-photo-1.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Add the rest of the milk",
+        "text": "Whisk in the remaining almond milk and vanilla.",
+        "photos": [
+          {
+            "src": "/images/hot-cocoa-photo-2.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Warm gently",
+        "text": "Heat on the stove over low to medium heat, stirring so it doesn't scorch on the bottom. Do not let it boil hard.",
+        "photos": [
+          {
+            "src": "/images/hot-cocoa-photo-3.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    ],
+    "times": [
+      {
+        "label": "Prep",
+        "value": "5 min"
+      },
+      {
+        "label": "Cook",
+        "value": "5 min"
+      }
+    ],
+    "calories": 150
+  },
+  {
+    "slug": "chicken-thigh-seasoning-pastes",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "Quick",
+      "Make-Ahead"
+    ],
+    "notes": "",
+    "name": "Chicken Thigh Seasoning Pastes",
+    "category": "Condiments & Sauces",
+    "time": "5 min",
+    "times": [
+      {
+        "label": "Total",
+        "value": "5 min"
+      },
+      {
+        "label": "Rest",
+        "value": "15–30 min"
+      }
+    ],
+    "guide": false,
+    "tagline": "Quick seasoning pastes for chicken thighs (or other proteins) before roasting. Not true marinades: no long acid soak needed. 15–30 min while the oven preheats is plenty.",
+    "ingredients": [
+      {
+        "group": "Lemon-Garlic",
+        "amount": "2 tbsp",
+        "name": "olive oil"
+      },
+      {
+        "group": "Lemon-Garlic",
+        "amount": "",
+        "name": "juice of 1 lemon"
+      },
+      {
+        "group": "Lemon-Garlic",
+        "amount": "1 tsp",
+        "name": "garlic powder"
+      },
+      {
+        "group": "Lemon-Garlic",
+        "amount": "1 tsp",
+        "name": "onion powder"
+      },
+      {
+        "group": "Lemon-Garlic",
+        "amount": "1 tsp",
+        "name": "salt"
+      },
+      {
+        "group": "Lemon-Garlic",
+        "amount": "½ tsp",
+        "name": "black pepper"
+      },
+      {
+        "group": "Soy-Garlic",
+        "amount": "2 tbsp",
+        "name": "soy sauce"
+      },
+      {
+        "group": "Soy-Garlic",
+        "amount": "1 tbsp",
+        "name": "oil"
+      },
+      {
+        "group": "Soy-Garlic",
+        "amount": "1 tsp",
+        "name": "garlic powder"
+      },
+      {
+        "group": "Soy-Garlic",
+        "amount": "1 tsp",
+        "name": "onion powder"
+      },
+      {
+        "group": "Soy-Garlic",
+        "amount": "½ tsp",
+        "name": "black pepper"
+      },
+      {
+        "group": "Sweet & Smoky",
+        "amount": "2 tbsp",
+        "name": "oil"
+      },
+      {
+        "group": "Sweet & Smoky",
+        "amount": "1 tsp",
+        "name": "smoked paprika"
+      },
+      {
+        "group": "Sweet & Smoky",
+        "amount": "1 tsp",
+        "name": "garlic powder"
+      },
+      {
+        "group": "Sweet & Smoky",
+        "amount": "1 tsp",
+        "name": "onion powder"
+      },
+      {
+        "group": "Sweet & Smoky",
+        "amount": "1 tsp",
+        "name": "brown sugar"
+      },
+      {
+        "group": "Sweet & Smoky",
+        "amount": "1 tsp",
+        "name": "salt"
+      },
+      {
+        "group": "Tex-Mex",
+        "amount": "2 tbsp",
+        "name": "oil"
+      },
+      {
+        "group": "Tex-Mex",
+        "amount": "1 tsp",
+        "name": "chili powder"
+      },
+      {
+        "group": "Tex-Mex",
+        "amount": "1 tsp",
+        "name": "cumin"
+      },
+      {
+        "group": "Tex-Mex",
+        "amount": "1 tsp",
+        "name": "garlic powder"
+      },
+      {
+        "group": "Tex-Mex",
+        "amount": "1 tsp",
+        "name": "paprika"
+      },
+      {
+        "group": "Tex-Mex",
+        "amount": "1 tsp",
+        "name": "salt"
+      },
+      {
+        "group": "Meal Prep Favorite",
+        "amount": "2 tbsp",
+        "name": "oil"
+      },
+      {
+        "group": "Meal Prep Favorite",
+        "amount": "1 tbsp",
+        "name": "Worcestershire sauce"
+      },
+      {
+        "group": "Meal Prep Favorite",
+        "amount": "1 tsp",
+        "name": "garlic powder"
+      },
+      {
+        "group": "Meal Prep Favorite",
+        "amount": "1 tsp",
+        "name": "onion powder"
+      },
+      {
+        "group": "Meal Prep Favorite",
+        "amount": "1 tsp",
+        "name": "paprika"
+      },
+      {
+        "group": "Meal Prep Favorite",
+        "amount": "1 tsp",
+        "name": "salt"
+      },
+      {
+        "group": "Meal Prep Favorite",
+        "amount": "½ tsp",
+        "name": "black pepper"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Pick a paste and mix",
+        "text": "Stir the ingredients for the paste you want together in a small bowl."
+      },
+      {
+        "title": "Coat and rest",
+        "text": "Rub it over the chicken thighs and let sit 15–30 minutes while the oven preheats."
+      }
+    ],
+    "tips": [
+      "Biggest flavor boost: plenty of seasoning, hot preheated pan, a few minutes under the broiler."
+    ]
+  },
+  {
+    "slug": "cultured-sour-cream",
+    "photo": "/images/cultured-sour-cream-photo-4.jpg",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "Make-Ahead"
+    ],
+    "notes": "",
+    "name": "Cultured Sour Cream",
+    "category": "Condiments & Sauces",
+    "time": "5 min active + 24 hr rest",
+    "times": [
+      {
+        "label": "Active",
+        "value": "5 min"
+      },
+      {
+        "label": "Culture",
+        "value": "24 hr"
+      },
+      {
+        "label": "Chill",
+        "value": "4 hr+"
+      }
+    ],
+    "guide": true,
+    "yield": "~2 cups",
+    "tagline": "Same live-culture fermentation principle as yogurt.",
+    "ingredients": [
+      {
+        "amount": "2 cups",
+        "name": "heavy cream"
+      },
+      {
+        "amount": "2 tbsp",
+        "name": "buttermilk with live cultures"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Combine",
+        "text": "Stir cream and buttermilk together in a clean glass jar.",
+        "photos": [
+          {
+            "src": "/images/cultured-sour-cream-photo-1.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Culture at room temp",
+        "text": "Cover loosely, let sit at 68–72°F for ~24 hours until thickened.",
+        "photos": [
+          {
+            "src": "/images/cultured-sour-cream-photo-2.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Chill",
+        "text": "Stir well, cover tightly, refrigerate at least 4 hours before using.",
+        "photos": [
+          {
+            "src": "/images/cultured-sour-cream-photo-3.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    ],
+    "tips": [
+      "Save 2 tbsp as your starter for the next batch instead of buying more buttermilk."
+    ]
+  },
+  {
+    "slug": "homemade-cocktail-sauce",
+    "photo": "/images/homemade-cocktail-sauce-photo-3.jpg",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "No-Cook",
+      "Quick",
+      "Make-Ahead"
+    ],
+    "notes": "No-cook. Pairs with shrimp.",
+    "name": "Homemade Cocktail Sauce",
+    "category": "Condiments & Sauces",
+    "time": "5 min prep + brief chill",
+    "times": [
+      {
+        "label": "Prep",
+        "value": "5 min"
+      },
+      {
+        "label": "Chill",
+        "value": "brief"
+      }
+    ],
+    "guide": true,
+    "tagline": "Quick, no-cook cocktail sauce with a horseradish kick. Adjust heat to taste.",
+    "ingredients": [
+      {
+        "amount": "½ cup",
+        "name": "ketchup"
+      },
+      {
+        "amount": "1–2 tbsp",
+        "name": "prepared horseradish (adjust to taste)"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "lemon juice"
+      },
+      {
+        "amount": "",
+        "name": "A few dashes Worcestershire sauce"
+      },
+      {
+        "amount": "",
+        "name": "Pinch of hot sauce, optional"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Mix",
+        "text": "Stir all ingredients together in a bowl until smooth.",
+        "photos": [
+          {
+            "src": "/images/homemade-cocktail-sauce-photo-1.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Chill",
+        "text": "Refrigerate briefly before serving.",
+        "photos": [
+          {
+            "src": "/images/homemade-cocktail-sauce-photo-2.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    ],
+    "tips": [
+      "Pairs well with shrimp."
+    ]
+  },
+  {
+    "slug": "homemade-mayonnaise",
+    "photo": "/images/homemade-mayonnaise-photo-4.jpg",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "Make-Ahead"
+    ],
+    "notes": "",
+    "name": "Homemade Mayonnaise",
+    "category": "Condiments & Sauces",
+    "time": "10 min",
+    "times": [
+      {
+        "label": "Total",
+        "value": "10 min"
+      }
+    ],
+    "guide": true,
+    "yield": "~1 cup",
+    "tagline": "Egg yolk, mustard, lemon juice, and oil, whisked into a creamy emulsion.",
+    "ingredients": [
+      {
+        "amount": "1",
+        "name": "large egg yolk"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "Dijon mustard"
+      },
+      {
+        "amount": "1 tbsp",
+        "name": "lemon juice"
+      },
+      {
+        "amount": "1 cup",
+        "name": "neutral oil (avocado or light olive)"
+      },
+      {
+        "amount": "¼ tsp",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Whisk base",
+        "text": "Whisk egg yolk, mustard, and lemon juice until pale and slightly thickened.",
+        "photos": [
+          {
+            "src": "/images/homemade-mayonnaise-photo-1.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Emulsify",
+        "text": "Add oil one drop at a time at first, whisking constantly, then in a slow thin stream once thickened.",
+        "photos": [
+          {
+            "src": "/images/homemade-mayonnaise-photo-2.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Season",
+        "text": "Stir in salt, taste, adjust.",
+        "photos": [
+          {
+            "src": "/images/homemade-mayonnaise-photo-3.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    ],
+    "tips": [
+      "Room-temp eggs emulsify easier.",
+      "If it breaks, start over with a fresh yolk and slowly whisk in the broken mixture."
+    ]
+  },
+  {
+    "slug": "homemade-taco-seasoning",
+    "photo": "/images/homemade-taco-seasoning-photo-4.jpg",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "Make-Ahead",
+      "Quick"
+    ],
+    "notes": "",
+    "name": "Homemade Taco Seasoning",
+    "category": "Condiments & Sauces",
+    "time": "5 min",
+    "times": [
+      {
+        "label": "Total",
+        "value": "5 min"
+      }
+    ],
+    "guide": true,
+    "yield": "~3 tbsp",
+    "tagline": "A pantry-spice taco blend you can mix in a minute.",
+    "ingredients": [
+      {
+        "amount": "1 tsp",
+        "name": "chili powder"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "cumin"
+      },
+      {
+        "amount": "½ tsp",
+        "name": "paprika"
+      },
+      {
+        "amount": "½ tsp",
+        "name": "garlic powder"
+      },
+      {
+        "amount": "½ tsp",
+        "name": "onion powder"
+      },
+      {
+        "amount": "¼ tsp",
+        "name": "oregano"
+      },
+      {
+        "amount": "¼ tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "",
+        "name": "Pinch black pepper"
+      },
+      {
+        "amount": "",
+        "name": "Pinch cayenne (optional)"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Combine",
+        "text": "Combine all ingredients in a small bowl and stir until evenly mixed.",
+        "photos": [
+          {
+            "src": "/images/homemade-taco-seasoning-photo-1.jpg",
+            "caption": ""
+          },
+          {
+            "src": "/images/homemade-taco-seasoning-photo-2.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Store",
+        "text": "Store in an airtight container or spice jar.",
+        "photos": [
+          {
+            "src": "/images/homemade-taco-seasoning-photo-3.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    ],
+    "tips": [
+      "Use about 2 tbsp per 1 lb ground meat, with ¼–½ cup water while cooking.",
+      "Keeps for several months in a sealed pantry container."
+    ]
+  },
+  {
+    "slug": "homemade-tartar-sauce",
+    "photo": "/images/homemade-tartar-sauce-photo-4.jpg",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "No-Cook",
+      "Quick",
+      "Make-Ahead"
+    ],
+    "notes": "No-cook. Pairs with fried fish/shrimp.",
+    "name": "Homemade Tartar Sauce",
+    "category": "Condiments & Sauces",
+    "time": "5 min prep + 15-20 min chill",
+    "times": [
+      {
+        "label": "Prep",
+        "value": "5 min"
+      },
+      {
+        "label": "Chill",
+        "value": "15–20 min"
+      }
+    ],
+    "guide": true,
+    "tagline": "Quick, no-cook tartar sauce. It tastes far better than bottled once it's had a few minutes to chill and meld.",
+    "ingredients": [
+      {
+        "amount": "½ cup",
+        "name": "mayonnaise"
+      },
+      {
+        "amount": "2 tbsp",
+        "name": "sweet pickle relish (or finely diced dill pickles)"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "lemon juice"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "Dijon mustard (optional, adds tang)"
+      },
+      {
+        "amount": "1 tbsp",
+        "name": "finely chopped onion or a pinch of onion powder"
+      },
+      {
+        "amount": "",
+        "name": "Salt & pepper, to taste"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Mix",
+        "text": "Stir all ingredients together in a bowl until well combined.",
+        "photos": [
+          {
+            "src": "/images/homemade-tartar-sauce-photo-1.jpg",
+            "caption": ""
+          },
+          {
+            "src": "/images/homemade-tartar-sauce-photo-2.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Chill",
+        "text": "Refrigerate at least 15–20 minutes before serving so the flavors meld.",
+        "photos": [
+          {
+            "src": "/images/homemade-tartar-sauce-photo-3.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    ],
+    "tips": [
+      "Pairs well with fried fish and shrimp."
+    ]
+  },
+  {
+    "slug": "pico-de-gallo-fresh-salsa",
+    "photo": "/images/pico-de-gallo-fresh-salsa-photo-4.jpg",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "No-Cook",
+      "Quick"
+    ],
+    "notes": "",
+    "name": "Pico de Gallo (Fresh Salsa)",
+    "category": "Condiments & Sauces",
+    "time": "10–20 min (10 min prep + 5–10 min rest)",
+    "times": [
+      {
+        "label": "Prep",
+        "value": "10 min"
+      },
+      {
+        "label": "Rest",
+        "value": "5–10 min"
+      }
+    ],
+    "guide": true,
+    "yield": "~2 cups",
+    "tagline": "Fresh, no-cook salsa. Dice, mix, and let it rest.",
+    "ingredients": [
+      {
+        "amount": "3–4",
+        "name": "ripe tomatoes (Roma work great), finely diced"
+      },
+      {
+        "amount": "¼–½",
+        "name": "small white or red onion, finely diced"
+      },
+      {
+        "amount": "1",
+        "name": "jalapeño or serrano pepper, finely minced"
+      },
+      {
+        "amount": "¼–½ cup",
+        "name": "fresh cilantro, finely chopped"
+      },
+      {
+        "amount": "",
+        "name": "Juice of 1 lime"
+      },
+      {
+        "amount": "½–¾ tsp",
+        "name": "sea salt"
+      },
+      {
+        "group": "Optional add-ins",
+        "amount": "",
+        "name": "Garlic clove"
+      },
+      {
+        "group": "Optional add-ins",
+        "amount": "",
+        "name": "Pinch of cumin"
+      },
+      {
+        "group": "Optional add-ins",
+        "amount": "",
+        "name": "Extra lime zest"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Dice",
+        "text": "Dice tomatoes, onion, and pepper evenly.",
+        "photos": [
+          {
+            "src": "/images/pico-de-gallo-fresh-salsa-photo-1.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Combine",
+        "text": "Combine everything in a bowl.",
+        "photos": [
+          {
+            "src": "/images/pico-de-gallo-fresh-salsa-photo-2.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Add lime and salt",
+        "text": "Add lime juice and salt.",
+        "photos": [
+          {
+            "src": "/images/pico-de-gallo-fresh-salsa-photo-2.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Mix and taste",
+        "text": "Mix gently, taste, and adjust.",
+        "photos": [
+          {
+            "src": "/images/pico-de-gallo-fresh-salsa-photo-3.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Rest",
+        "text": "Let rest 5–10 minutes.",
+        "photos": [
+          {
+            "src": "/images/pico-de-gallo-fresh-salsa-photo-3.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    ],
+    "tips": [
+      "If tomatoes are very juicy, remove some seeds to avoid watery pico.",
+      "Chill 15 min for extra freshness.",
+      "Roughly 1–2g net carbs per 2 tbsp."
+    ]
+  },
+  {
+    "slug": "banana-nut-bread",
+    "photo": "/images/banana-nut-bread-photo-6.jpg",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "Kid-Friendly",
+      "Freezer-Friendly"
+    ],
+    "notes": "",
+    "name": "Banana Nut Bread",
+    "category": "Desserts",
+    "time": "~1 hr",
+    "times": [
+      {
+        "label": "Total",
+        "value": "~1 hr"
+      }
+    ],
+    "guide": true,
+    "tagline": "Classic banana bread with an optional nut fold-in.",
+    "ingredients": [
+      {
+        "amount": "3",
+        "name": "ripe bananas"
+      },
+      {
+        "amount": "1 1/2 cups",
+        "name": "all-purpose flour"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "baking soda"
+      },
+      {
+        "amount": "1/2 tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1/3 cup",
+        "name": "melted butter (or oil)"
+      },
+      {
+        "amount": "1/2 cup",
+        "name": "sugar (brown or white)"
+      },
+      {
+        "amount": "1",
+        "name": "egg"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "vanilla extract"
+      },
+      {
+        "amount": "1/2 cup",
+        "name": "walnuts or pecans (optional)"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Mash the bananas",
+        "text": "Mash the ripe bananas.",
+        "photos": [
+          {
+            "src": "/images/banana-nut-bread-photo-1.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Add the wet ingredients",
+        "text": "Mix in melted butter, sugar, egg, and vanilla.",
+        "photos": [
+          {
+            "src": "/images/banana-nut-bread-photo-2.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Fold in the dry",
+        "text": "Whisk in flour, baking soda, and salt until just combined.",
+        "photos": [
+          {
+            "src": "/images/banana-nut-bread-photo-3.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Add nuts",
+        "text": "Fold in nuts if using.",
+        "photos": [
+          {
+            "src": "/images/banana-nut-bread-photo-4.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Bake",
+        "text": "Pour into a greased loaf pan and bake at 350°F until a toothpick comes out clean.",
+        "photos": [
+          {
+            "src": "/images/banana-nut-bread-photo-5.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    ],
+    "tips": [
+      "Budget shortcut, Simple Banana Bread (no flour, no refined sugar): 3 bananas, 2 eggs, 1½ cups oats (blended into oat flour), 1 tsp baking soda. Mix and bake at 350°F for 45–50 minutes."
+    ]
+  },
+  {
+    "slug": "frozen-yogurt-bark",
+    "photo": "/images/frozen-yogurt-bark-photo-4.jpg",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "Freezer-Friendly",
+      "High-Protein"
+    ],
+    "notes": "",
+    "name": "Frozen Yogurt Bark",
+    "category": "Desserts",
+    "time": "5 min active + freeze",
+    "times": [
+      {
+        "label": "Active",
+        "value": "5 min"
+      },
+      {
+        "label": "Freeze",
+        "value": "until solid"
+      }
+    ],
+    "guide": true,
+    "tagline": "Greek yogurt and fruit, spread thin and frozen.",
+    "ingredients": [
+      {
+        "amount": "",
+        "name": "Greek yogurt"
+      },
+      {
+        "amount": "",
+        "name": "Frozen fruit"
+      },
+      {
+        "amount": "",
+        "name": "Honey (optional drizzle)"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Mix",
+        "text": "Mix Greek yogurt with frozen fruit and a drizzle of honey if using.",
+        "photos": [
+          {
+            "src": "/images/frozen-yogurt-bark-photo-1.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Spread",
+        "text": "Spread onto a baking sheet lined with parchment.",
+        "photos": [
+          {
+            "src": "/images/frozen-yogurt-bark-photo-2.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Freeze and break",
+        "text": "Freeze until solid, then break into pieces.",
+        "photos": [
+          {
+            "src": "/images/frozen-yogurt-bark-photo-3.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "homemade-potato-salad",
+    "photo": "/images/homemade-potato-salad-photo-7.jpg",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "Make-Ahead",
+      "Kid-Friendly"
+    ],
+    "notes": "",
+    "name": "Homemade Potato Salad",
+    "category": "Sides",
+    "time": "~1 hr (30 min active + 30 min chill)",
+    "times": [
+      {
+        "label": "Active",
+        "value": "30 min"
+      },
+      {
+        "label": "Chill",
+        "value": "30 min"
+      }
+    ],
+    "guide": true,
+    "tagline": "Chunky potato salad with a creamy, tangy dressing.",
+    "ingredients": [
+      {
+        "amount": "4–5",
+        "name": "medium potatoes, cut into chunks"
+      },
+      {
+        "amount": "2",
+        "name": "eggs"
+      },
+      {
+        "amount": "½–¾ cup",
+        "name": "mayo"
+      },
+      {
+        "amount": "1–2 tsp",
+        "name": "mustard"
+      },
+      {
+        "amount": "2–3 tbsp",
+        "name": "sweet relish"
+      },
+      {
+        "amount": "¼",
+        "name": "yellow onion, diced small"
+      },
+      {
+        "amount": "1–2",
+        "name": "celery stalks, diced small"
+      },
+      {
+        "amount": "",
+        "name": "Salt, pepper, garlic/garlic powder, to taste"
+      },
+      {
+        "group": "Optional",
+        "amount": "",
+        "name": "Paprika"
+      },
+      {
+        "group": "Optional",
+        "amount": "",
+        "name": "Cajun seasoning"
+      },
+      {
+        "group": "Optional",
+        "amount": "",
+        "name": "Splash of pickle juice"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Cook the potatoes",
+        "text": "Boil salted water, add potatoes, boil 8–12 min until fork-tender but firm. Drain and cool slightly.",
+        "photos": [
+          {
+            "src": "/images/homemade-potato-salad-photo-1.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Cook the eggs",
+        "text": "Boil 10–12 min, cool under cold water, peel and chop.",
+        "photos": [
+          {
+            "src": "/images/homemade-potato-salad-photo-2.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Cook celery and onion",
+        "text": "Sauté in oil/butter over medium heat ~5 min until softened. Cool slightly.",
+        "photos": [
+          {
+            "src": "/images/homemade-potato-salad-photo-3.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Make the dressing",
+        "text": "Mix mayo, mustard, relish, cooked celery/onion, garlic, salt, pepper.",
+        "photos": [
+          {
+            "src": "/images/homemade-potato-salad-photo-4.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Combine",
+        "text": "Add potatoes and chopped eggs, mix gently so potatoes stay chunky.",
+        "photos": [
+          {
+            "src": "/images/homemade-potato-salad-photo-5.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "title": "Chill",
+        "text": "Chill at least 30 minutes before serving.",
+        "photos": [
+          {
+            "src": "/images/homemade-potato-salad-photo-6.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    ],
+    "tips": [
+      "Paprika: sprinkle on top and mix a little in.",
+      "Cajun seasoning: a little for depth.",
+      "Pickle juice: 1–2 spoonfuls wakes everything up.",
+      "Green onions: fresher flavor than regular onion.",
+      "Dill relish or chopped pickles: more tang.",
+      "Splash of vinegar: balances the mayo.",
+      "1 tsp sugar: smooths out flavor."
+    ]
+  },
+  {
+    "slug": "instant-pot-melt-in-your-mouth-carrots",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "Instant Pot",
+      "Quick"
+    ],
+    "notes": "",
+    "name": "Instant Pot Melt-In-Your-Mouth Carrots",
+    "category": "Sides",
+    "time": "5 min prep, 10 min cook",
+    "times": [
+      {
+        "label": "Prep",
+        "value": "5 min"
+      },
+      {
+        "label": "Cook",
+        "value": "10 min"
+      }
+    ],
+    "guide": true,
+    "tagline": "Pressure-cooked carrots finished in butter.",
+    "ingredients": [
+      {
+        "amount": "1 lb",
+        "name": "carrots, sliced"
+      },
+      {
+        "amount": "½ cup",
+        "name": "water"
+      },
+      {
+        "amount": "3 tbsp",
+        "name": "butter, divided"
+      },
+      {
+        "amount": "½ tsp",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Load the pot",
+        "text": "Add carrots, water, 2 tbsp butter, and salt to Instant Pot."
+      },
+      {
+        "title": "Pressure cook",
+        "text": "Cook on High Pressure for 4 minutes."
+      },
+      {
+        "title": "Quick release",
+        "text": "Quick release."
+      },
+      {
+        "title": "Switch to Sauté",
+        "text": "Switch to Sauté."
+      },
+      {
+        "title": "Finish with butter",
+        "text": "Add remaining butter and cook 2–3 minutes until glossy."
+      }
+    ],
+    "tips": [
+      "Yes, the carrots sit in the water while pressure cooking.",
+      "Approx. 80–120 calories per serving."
+    ]
+  },
+  {
+    "slug": "soft-and-creamy-mashed-potatoes",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "Stovetop",
+      "Kid-Friendly"
+    ],
+    "notes": "",
+    "name": "Soft & Creamy Mashed Potatoes",
+    "category": "Sides",
+    "time": "10 min prep, 20 min cook",
+    "times": [
+      {
+        "label": "Prep",
+        "value": "10 min"
+      },
+      {
+        "label": "Cook",
+        "value": "20 min"
+      }
+    ],
+    "guide": true,
+    "tagline": "Simple, smooth mashed potatoes with butter and warm milk.",
+    "ingredients": [
+      {
+        "amount": "2 lbs",
+        "name": "potatoes"
+      },
+      {
+        "amount": "4 tbsp",
+        "name": "butter"
+      },
+      {
+        "amount": "½",
+        "name": "to ¾ cup warm milk"
+      },
+      {
+        "amount": "",
+        "name": "Salt & pepper"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Peel and cut",
+        "text": "Peel and cut potatoes into chunks."
+      },
+      {
+        "title": "Cover with water",
+        "text": "Put in a pot and cover with cold salted water."
+      },
+      {
+        "title": "Boil",
+        "text": "Boil until very fork-tender, about 15–20 minutes."
+      },
+      {
+        "title": "Drain and dry",
+        "text": "Drain and return to the hot pot for 1 minute."
+      },
+      {
+        "title": "Add the extras",
+        "text": "Add butter, milk, salt, and pepper."
+      },
+      {
+        "title": "Mash",
+        "text": "Mash until smooth."
+      }
+    ],
+    "tips": [
+      "No soaking needed.",
+      "Approx. 200–250 calories per serving."
+    ]
+  },
+  {
+    "slug": "bacon-and-chive-deviled-eggs",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "High-Protein",
+      "Stovetop",
+      "Make-Ahead"
+    ],
+    "notes": "Low-carb, high-protein snack. Techniques Used: Hard-boiling eggs.",
+    "name": "Bacon & Chive Deviled Eggs",
+    "category": "Snacks",
+    "time": "~20 min (mostly hands-off boiling)",
+    "times": [
+      {
+        "label": "Total",
+        "value": "~20 min"
+      }
+    ],
+    "guide": true,
+    "tagline": "Crispy bacon and fresh chives turn the classic deviled egg into something you'll want to make on repeat. The smoky-salty bacon plays perfectly against the creamy, tangy yolk filling.",
+    "ingredients": [
+      {
+        "amount": "6",
+        "name": "large eggs"
+      },
+      {
+        "amount": "2 slices",
+        "name": "bacon, cooked crispy and crumbled (save a little for garnish)"
+      },
+      {
+        "amount": "3 tbsp",
+        "name": "mayonnaise"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "Dijon mustard"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "apple cider vinegar"
+      },
+      {
+        "amount": "2 tbsp",
+        "name": "fresh chives, finely chopped (save a pinch for garnish)"
+      },
+      {
+        "amount": "",
+        "name": "Salt and pepper, to taste"
+      },
+      {
+        "amount": "",
+        "name": "Paprika, for garnish (optional)"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Hard-boil the eggs",
+        "text": "Place eggs in a pot, cover with cold water by an inch. Bring to a boil, then cover, remove from heat, and let sit 10–12 minutes. This gentle finish keeps the yolks creamy instead of chalky."
+      },
+      {
+        "title": "Cool and peel",
+        "text": "Transfer eggs to an ice bath for 5 minutes, then peel. The ice bath stops the cooking and makes peeling much easier."
+      },
+      {
+        "title": "Halve and scoop",
+        "text": "Slice eggs lengthwise, pop the yolks into a bowl, and set the whites aside on a plate."
+      },
+      {
+        "title": "Mash and mix",
+        "text": "Mash the yolks smooth, then stir in mayo, mustard, vinegar, most of the bacon, and most of the chives. Season with salt and pepper. Taste: it should be tangy and rich, not one-note."
+      },
+      {
+        "title": "Fill the whites",
+        "text": "Spoon or pipe the yolk mixture back into the egg white halves, mounding it slightly."
+      },
+      {
+        "title": "Garnish and serve",
+        "text": "Top with the reserved bacon, chives, and a light dusting of paprika if using."
+      }
+    ]
+  },
+  {
+    "slug": "banana-slices-with-peanut-butter",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "No-Cook",
+      "Quick",
+      "Kid-Friendly"
+    ],
+    "notes": "",
+    "name": "Banana Slices with Peanut Butter",
+    "category": "Snacks",
+    "time": "2 min",
+    "times": [
+      {
+        "label": "Total",
+        "value": "2 min"
+      }
+    ],
+    "guide": true,
+    "tagline": "Two ingredients, two minutes.",
+    "ingredients": [
+      {
+        "amount": "1",
+        "name": "banana, sliced"
+      },
+      {
+        "amount": "",
+        "name": "Peanut butter"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Slice",
+        "text": "Slice the banana."
+      },
+      {
+        "title": "Top or dip",
+        "text": "Top or dip with peanut butter."
+      }
+    ]
+  },
+  {
+    "slug": "greek-yogurt-fruit-cups",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "No-Cook",
+      "High-Protein",
+      "Quick"
+    ],
+    "notes": "",
+    "name": "Greek Yogurt Fruit Cups",
+    "category": "Snacks",
+    "time": "5 min",
+    "times": [
+      {
+        "label": "Total",
+        "value": "5 min"
+      }
+    ],
+    "guide": true,
+    "tagline": "Greek yogurt, frozen fruit, and chia seeds.",
+    "ingredients": [
+      {
+        "amount": "",
+        "name": "Greek yogurt"
+      },
+      {
+        "amount": "",
+        "name": "Frozen fruit"
+      },
+      {
+        "amount": "",
+        "name": "Chia seeds"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Spoon the yogurt",
+        "text": "Spoon Greek yogurt into a cup or bowl."
+      },
+      {
+        "title": "Top",
+        "text": "Top with frozen fruit and a sprinkle of chia seeds."
+      }
+    ]
+  },
+  {
+    "slug": "hard-boiled-eggs",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "Meal Prep",
+      "High-Protein"
+    ],
+    "notes": "",
+    "name": "Hard-Boiled Eggs",
+    "category": "Snacks",
+    "time": "15 min (batch a dozen at once)",
+    "times": [
+      {
+        "label": "Total",
+        "value": "15 min"
+      }
+    ],
+    "guide": true,
+    "tagline": "Batch these so you always have grab-and-go protein in the fridge.",
+    "ingredients": [
+      {
+        "amount": "",
+        "name": "Eggs (a dozen)"
+      },
+      {
+        "amount": "",
+        "name": "Slap Ya Mama seasoning"
+      },
+      {
+        "amount": "",
+        "name": "Salt and pepper"
+      },
+      {
+        "amount": "",
+        "name": "Paprika"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Boil",
+        "text": "Boil a dozen eggs at once."
+      },
+      {
+        "title": "Peel and season",
+        "text": "Peel and sprinkle with Slap Ya Mama, salt and pepper, or paprika, whatever you're feeling."
+      }
+    ]
+  },
+  {
+    "slug": "peanut-butter-banana-yogurt-bowl",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "No-Cook",
+      "High-Protein",
+      "Quick"
+    ],
+    "notes": "",
+    "name": "Peanut Butter Banana Yogurt Bowl",
+    "category": "Snacks",
+    "time": "5 min",
+    "times": [
+      {
+        "label": "Total",
+        "value": "5 min"
+      }
+    ],
+    "guide": true,
+    "tagline": "About 20–25g protein.",
+    "ingredients": [
+      {
+        "amount": "1 cup",
+        "name": "Greek yogurt"
+      },
+      {
+        "amount": "1",
+        "name": "banana"
+      },
+      {
+        "amount": "1 tbsp",
+        "name": "peanut butter"
+      },
+      {
+        "amount": "",
+        "name": "Sprinkle of granola"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Mix and eat",
+        "text": "Mix and eat."
+      }
+    ]
+  },
+  {
+    "slug": "popcorn",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "Stovetop",
+      "Quick"
+    ],
+    "notes": "",
+    "name": "Popcorn",
+    "category": "Snacks",
+    "time": "10 min",
+    "times": [
+      {
+        "label": "Total",
+        "value": "10 min"
+      }
+    ],
+    "guide": true,
+    "tagline": "Buying kernels instead of microwave bags is the money saver.",
+    "ingredients": [
+      {
+        "amount": "",
+        "name": "Popcorn kernels (not microwave bags)"
+      },
+      {
+        "amount": "",
+        "name": "Oil"
+      },
+      {
+        "amount": "",
+        "name": "Salt (optional)"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Pop",
+        "text": "Pop kernels on the stovetop or in an air popper."
+      },
+      {
+        "title": "Salt",
+        "text": "Salt to taste."
+      }
+    ]
+  },
+  {
+    "slug": "drying-citrus-peels",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [],
+    "notes": "",
+    "category": "Techniques & Skills",
+    "time": "—",
+    "guide": false,
+    "ingredients": [],
+    "name": "Drying Citrus Peels",
+    "tagline": "Convert leftover citrus peels into a shelf-stable ingredient that can be turned into seasonings, baking ingredients, teas, and flavor enhancers.",
+    "steps": [
+      {
+        "title": "Best fruits",
+        "text": "Lemons, limes, oranges, grapefruit."
+      },
+      {
+        "title": "Preparation",
+        "text": "1. Squeeze fruit. 2. Scrape remaining pulp from peel. 3. Remove damaged or moldy sections. 4. Cut peels into small strips if desired."
+      },
+      {
+        "title": "Air dry",
+        "text": "Spread peels in a single layer in a well-ventilated area, turn occasionally, dry until brittle."
+      },
+      {
+        "title": "Oven dry",
+        "text": "Lowest oven temp, spread on baking sheet, dry until crisp."
+      },
+      {
+        "title": "Dehydrator",
+        "text": "Arrange in a single layer, dry until brittle."
+      },
+      {
+        "title": "Storage",
+        "text": "Whole dried peels go in mason jars, vacuum-sealed bags, or airtight containers, with several months shelf life if kept dry. For peel powder, grind dried peels and store in an airtight jar away from heat and moisture."
+      }
+    ],
+    "tips": [
+      "Recommended system: one jar for peels currently drying, one for long-term dried storage, one for finished products (citrus powder/salt/sugar).",
+      "Seasonings: citrus powder, lemon pepper, citrus salt, citrus BBQ rub, fish seasoning.",
+      "Baking: citrus sugar, muffins, pancakes, cakes, cookies.",
+      "Drinks: tea blends, herbal tea additions, cocktail garnish.",
+      "Cooking: rice seasoning, soup enhancement, bean flavoring, roasted vegetables, pasta finishing dust.",
+      "Household: potpourri, vinegar cleaner, refrigerator deodorizer.",
+      "Daily: juice fruit, remove seeds, scrape pulp into bowl, put peels into drying container. Weekly: move dried peels to storage jar, grind accumulated peels into powder."
+    ]
+  },
+  {
+    "slug": "emulsions",
+    "photo": "",
+    "difficulty": "Medium",
+    "servings": null,
+    "tags": [],
+    "notes": "",
+    "category": "Techniques & Skills",
+    "time": "—",
+    "guide": false,
+    "ingredients": [],
+    "name": "Emulsions",
+    "tagline": "Suspending fat droplets (oil) evenly in a liquid (like egg yolk or lemon juice) so they don't separate.",
+    "steps": [
+      {
+        "title": "Why it matters",
+        "text": "Base skill behind mayonnaise, hollandaise, vinaigrettes, and aioli."
+      },
+      {
+        "title": "Key principle",
+        "text": "Add the fat slowly, whisking constantly. Rushing it is what breaks the emulsion."
+      },
+      {
+        "title": "Common failure",
+        "text": "Sauce \"breaks\" (looks curdled or watery). Fix by starting with a fresh egg yolk and slowly whisking in the broken mixture."
+      }
+    ],
+    "tips": [
+      "Used in: Homemade Mayonnaise."
+    ]
+  },
+  {
+    "slug": "freezing-citrus-pulp",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [],
+    "notes": "",
+    "category": "Techniques & Skills",
+    "time": "—",
+    "guide": false,
+    "ingredients": [],
+    "name": "Freezing Citrus Pulp",
+    "tagline": "Preserve leftover pulp and juice as ready-to-use flavor cubes.",
+    "steps": [
+      {
+        "title": "Prepare",
+        "text": "Squeeze fruit, remove seeds, scrape remaining pulp from peel, and collect pulp and leftover juice."
+      },
+      {
+        "title": "Fill the tray",
+        "text": "Fill ice cube trays with pulp. Add juice as needed."
+      },
+      {
+        "title": "Freeze",
+        "text": "Freeze solid."
+      },
+      {
+        "title": "Bag and label",
+        "text": "Transfer cubes to freezer bag. Label and date."
+      }
+    ],
+    "tips": [
+      "Best fruits: lemons, limes, oranges, grapefruit.",
+      "Recommended: gallon freezer bag, labeled \"Citrus Flavor Cubes,\" use oldest cubes first. Keep one container for fresh pulp awaiting freezing, one for frozen cubes.",
+      "Marinades: chicken, fish, pork, shrimp.",
+      "Sauces: pan sauce, honey-citrus glaze, citrus butter sauce, mustard-citrus sauce.",
+      "Rice/grains: lemon rice, lime rice, citrus quinoa, citrus couscous.",
+      "Soups/beans: bean brightener, chili finisher, soup enhancer.",
+      "Dressings: vinaigrettes, citrus ranch, citrus yogurt dressing.",
+      "Beverages: tea, water flavoring, smoothies, lemonade.",
+      "Daily: juice fruit, remove seeds, scrape pulp into bowl, put into ice cube tray. Weekly: transfer frozen cubes to freezer bag."
+    ]
+  },
+  {
+    "slug": "preheated-sheet-pan-roasting",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [],
+    "notes": "",
+    "category": "Techniques & Skills",
+    "time": "—",
+    "guide": false,
+    "ingredients": [],
+    "name": "Preheated Sheet Pan Roasting",
+    "tagline": "Preheating the sheet pan before the food hits it, so browning starts on contact instead of after several minutes of ambient heat-up.",
+    "steps": [
+      {
+        "title": "Preheat with the pan inside",
+        "text": "Preheat the oven to the target temperature with the sheet pan already inside."
+      },
+      {
+        "title": "Season the food",
+        "text": "Toss food with oil and seasoning while the pan heats."
+      },
+      {
+        "title": "Arrange on the hot pan",
+        "text": "Carefully pull the hot pan out and arrange food in a single layer. It should sizzle on contact."
+      },
+      {
+        "title": "Bake",
+        "text": "Return to the oven and bake as normal."
+      },
+      {
+        "title": "Broil to finish",
+        "text": "Broil for the last few minutes if extra color is wanted."
+      }
+    ],
+    "tips": [
+      "The sudden heat sears the food's underside immediately, giving a browned, cast-iron-style crust without extra fat or stovetop searing.",
+      "Use oven mitts. The pan is fully heated, not just warm.",
+      "Works well for chicken thighs, vegetables, and other foods where you want quick browning without pan-searing first.",
+      "Used in: Oven-Roasted Chicken Thighs."
+    ]
+  },
+  {
+    "slug": "pressure-cooking",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [],
+    "notes": "",
+    "category": "Techniques & Skills",
+    "time": "—",
+    "guide": false,
+    "ingredients": [],
+    "name": "Pressure Cooking",
+    "tagline": "Cooking food in a sealed pot under high steam pressure, which raises the boiling point of water and dramatically speeds up cooking.",
+    "steps": [
+      {
+        "title": "Why it matters",
+        "text": "Turns hours-long braises, soups, and stews into 20–30 minute meals without sacrificing tenderness."
+      },
+      {
+        "title": "Key principle",
+        "text": "The pot needs enough liquid to build steam (usually at least 1 cup) and the valve must be fully sealed before cooking starts. Avoid overfilling: stay under the max fill line, especially with foods that expand or foam (grains, beans, noodles)."
+      },
+      {
+        "title": "Quick release",
+        "text": "Manually vent the steam right away. Best for vegetables, seafood, pasta."
+      },
+      {
+        "title": "Natural release",
+        "text": "Let pressure drop on its own over 10–20+ minutes. Best for meats and beans."
+      },
+      {
+        "title": "Common failure",
+        "text": "\"Burn\" warning or scorched bottom, usually from not enough liquid, or thick sauce/cheese/tomato paste sitting directly on the bottom without being stirred in."
+      },
+      {
+        "title": "Altitude",
+        "text": "Above 3,000 ft, increase cook time by roughly 5% for every additional 1,000 ft."
+      }
+    ],
+    "tips": [
+      "Used in: Instant Pot Chicken & Dumplings, Instant Pot Lasagna Soup, Melt-in-Your-Mouth Instant Pot Beef Brisket Point."
+    ]
+  },
+  {
+    "slug": "roux-and-pan-gravy",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [],
+    "notes": "",
+    "category": "Techniques & Skills",
+    "time": "5 min",
+    "guide": false,
+    "ingredients": [],
+    "name": "Roux & Pan Gravy",
+    "times": [
+      {
+        "label": "Total",
+        "value": "5 min"
+      }
+    ],
+    "tagline": "A basic pan gravy built from butter, flour, and the fond left behind after searing meat.",
+    "steps": [
+      {
+        "title": "Sear and set aside",
+        "text": "Sear or cook your meat, then remove it and set aside. Don't wipe out the pan."
+      },
+      {
+        "title": "Melt the butter",
+        "text": "Add butter to the same pan and let it melt, scraping up any browned bits."
+      },
+      {
+        "title": "Add the flour",
+        "text": "Add an equal amount of flour and stir constantly for about a minute."
+      },
+      {
+        "title": "Whisk in liquid",
+        "text": "Slowly whisk in warm liquid (broth, water, or milk) a little at a time to avoid lumps."
+      },
+      {
+        "title": "Simmer",
+        "text": "Simmer, whisking occasionally, until it thickens to a gravy consistency."
+      },
+      {
+        "title": "Season",
+        "text": "Season with salt and pepper to taste."
+      }
+    ],
+    "tips": [
+      "A roux is equal parts fat and flour cooked together, then thinned with liquid to make a sauce. Making it in the pan you seared meat in picks up the browned bits (fond) for extra flavor.",
+      "Standard ratio: 1 tbsp butter + 1 tbsp flour thickens about 1 cup of liquid.",
+      "Returning cooked meat to the finished gravy to simmer keeps it moist and tender.",
+      "Used in: Tender Pork Chops with Homemade Gravy."
+    ]
+  },
+  {
+    "slug": "storing-citrus-in-water",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [],
+    "notes": "",
+    "category": "Techniques & Skills",
+    "time": "—",
+    "guide": false,
+    "ingredients": [],
+    "name": "Storing Citrus in Water",
+    "tagline": "Storing lemons and limes fully submerged in cold water, refrigerated, instead of leaving them loose in the crisper drawer.",
+    "steps": [
+      {
+        "title": "Fill a container",
+        "text": "Fill a clean container with cold water."
+      },
+      {
+        "title": "Submerge",
+        "text": "Submerge the lemons and limes completely. They can be stored together in the same container."
+      },
+      {
+        "title": "Cover and chill",
+        "text": "Cover with a lid and refrigerate."
+      },
+      {
+        "title": "Change the water",
+        "text": "Change the water every week or so for longer-term storage."
+      }
+    ],
+    "tips": [
+      "Citrus shrivels in the fridge mainly from moisture loss. Submerging fruit in water stops that and can roughly double shelf life: lemons that normally last 3–4 weeks can go a month or longer.",
+      "Check periodically. If any fruit turns soft, moldy, or develops an off smell, remove it right away."
+    ]
+  },
+  {
+    "slug": "all-purpose-vinegar-and-water-cleaning-spray",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "No-Cook",
+      "Quick"
+    ],
+    "notes": "General surface cleaner, top go-to.",
+    "category": "Home & Non-Food",
+    "guide": false,
+    "name": "All-Purpose Vinegar & Water Cleaning Spray",
+    "time": "5 min",
+    "times": [
+      {
+        "label": "Total",
+        "value": "5 min"
+      }
+    ],
+    "tagline": "General surface cleaner, top go-to.",
+    "ingredients": [
+      {
+        "amount": "1",
+        "name": "part white vinegar"
+      },
+      {
+        "amount": "1",
+        "name": "part water"
+      },
+      {
+        "amount": "",
+        "name": "Optional: a few drops essential oil for scent"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Combine",
+        "text": "Combine vinegar and water in a spray bottle."
+      },
+      {
+        "title": "Shake",
+        "text": "Shake to mix."
+      },
+      {
+        "title": "Spray and wipe",
+        "text": "Spray on counters and general surfaces, wipe clean."
+      }
+    ],
+    "tips": [
+      "Avoid using on marble or granite. The acid etches natural stone."
+    ]
+  },
+  {
+    "slug": "baking-soda-carpet-deodorizer",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "No-Cook"
+    ],
+    "notes": "",
+    "category": "Home & Non-Food",
+    "guide": false,
+    "name": "Baking Soda Carpet Deodorizer",
+    "time": "30+ min",
+    "times": [
+      {
+        "label": "Sit",
+        "value": "30+ min"
+      }
+    ],
+    "tagline": "Pulls odors out of carpet before vacuuming.",
+    "ingredients": [
+      {
+        "amount": "",
+        "name": "Baking soda"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Sprinkle",
+        "text": "Sprinkle baking soda generously and evenly over carpet."
+      },
+      {
+        "title": "Let sit",
+        "text": "Let sit at least 30 minutes (longer for stronger odors)."
+      },
+      {
+        "title": "Vacuum",
+        "text": "Vacuum thoroughly."
+      }
+    ]
+  },
+  {
+    "slug": "baking-soda-scrub-paste",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "No-Cook",
+      "Quick"
+    ],
+    "notes": "",
+    "category": "Home & Non-Food",
+    "guide": false,
+    "name": "Baking Soda Scrub Paste",
+    "time": "5 min",
+    "times": [
+      {
+        "label": "Total",
+        "value": "5 min"
+      }
+    ],
+    "tagline": "For sinks, tubs, tough stains.",
+    "ingredients": [
+      {
+        "amount": "",
+        "name": "Baking soda"
+      },
+      {
+        "amount": "",
+        "name": "A little water"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Mix a paste",
+        "text": "Mix baking soda with water until it forms a paste."
+      },
+      {
+        "title": "Apply",
+        "text": "Apply to sinks, tubs, or stains."
+      },
+      {
+        "title": "Scrub and rinse",
+        "text": "Scrub with a sponge or brush and rinse."
+      }
+    ]
+  },
+  {
+    "slug": "citrus-infused-vinegar-degreaser",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "No-Cook",
+      "Make-Ahead"
+    ],
+    "notes": "",
+    "category": "Home & Non-Food",
+    "guide": false,
+    "name": "Citrus-Infused Vinegar Degreaser",
+    "time": "2 weeks (infusion) + 5 min",
+    "times": [
+      {
+        "label": "Active",
+        "value": "5 min"
+      },
+      {
+        "label": "Steep",
+        "value": "2 weeks"
+      }
+    ],
+    "tagline": "Uses saved lemon/lime peels and pulp.",
+    "ingredients": [
+      {
+        "amount": "",
+        "name": "Lemon and/or lime peels and pulp"
+      },
+      {
+        "amount": "",
+        "name": "White vinegar, enough to cover fruit"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Pack the jar",
+        "text": "Pack citrus scraps into a jar."
+      },
+      {
+        "title": "Cover with vinegar",
+        "text": "Cover completely with vinegar."
+      },
+      {
+        "title": "Steep",
+        "text": "Seal and let steep 2 weeks, shaking occasionally."
+      },
+      {
+        "title": "Strain",
+        "text": "Strain out solids; use the vinegar as a degreaser, cleaning spray, or diluted glass cleaner."
+      }
+    ],
+    "tips": [
+      "Great for stovetop grease.",
+      "Do not use on stone countertops."
+    ]
+  },
+  {
+    "slug": "diy-homemade-grease-cutting-dish-soap",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "No-Cook",
+      "Make-Ahead"
+    ],
+    "notes": "",
+    "category": "Home & Non-Food",
+    "guide": false,
+    "name": "DIY Homemade Grease-Cutting Dish Soap",
+    "time": "15 min",
+    "times": [
+      {
+        "label": "Total",
+        "value": "15 min"
+      }
+    ],
+    "yield": "about a 38 oz bottle",
+    "tagline": "Homemade dish soap approximating Dawn Ultra's grease-cutting power using grated Castile bar soap as the base.",
+    "ingredients": [
+      {
+        "amount": "1",
+        "name": "bar Castile soap, grated (Dollar Tree sells this for ~$1.25/bar)"
+      },
+      {
+        "amount": "",
+        "name": "Hot water (enough to dissolve the grated soap, roughly fills a 38 oz bottle)"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "Borax OR washing soda ($9–10 box lasts for dozens of batches)"
+      },
+      {
+        "amount": "",
+        "name": "Splash of white vinegar (cuts extra grease, helps prevent separation)"
+      },
+      {
+        "amount": "",
+        "name": "Optional: 1 tsp vegetable glycerin (helps the soap keep its lathering/cleaning power over time instead of going watery)"
+      },
+      {
+        "amount": "",
+        "name": "Optional: 1–2 tbsp rubbing alcohol (extra degreasing boost)"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Grate the soap",
+        "text": "Grate the full bar of Castile soap."
+      },
+      {
+        "title": "Dissolve",
+        "text": "Dissolve the grated soap into hot water, stirring until fully melted/combined."
+      },
+      {
+        "title": "Add the Borax or washing soda",
+        "text": "Stir in the Borax or washing soda until dissolved."
+      },
+      {
+        "title": "Add vinegar",
+        "text": "Add a splash of white vinegar."
+      },
+      {
+        "title": "Optional extras",
+        "text": "Optionally stir in the glycerin and/or rubbing alcohol."
+      },
+      {
+        "title": "Cool and bottle",
+        "text": "Let cool, then pour into an empty dish soap bottle (e.g., a reused 38 oz Dawn bottle)."
+      }
+    ],
+    "tips": [
+      "Regular bar soap lacks the synthetic surfactants that give products like Dawn Ultra their grease-cutting chemistry, so this version gets close but won't fully match Dawn on heavily baked-on grease.",
+      "Castile soap performs noticeably better as a base than a generic bar soap.",
+      "Avoid mixing in surface cleaners like LA's Totally Awesome. It's not formulated as food-safe for dishware.",
+      "One bar of Castile soap (~4–5 oz) dissolved in water yields roughly 32–48 oz of liquid soap.",
+      "Cost after the first batch: mainly just $1.25 per new bar of Castile soap, since the Borax box lasts many batches."
+    ]
+  },
+  {
+    "slug": "essential-oil-cotton-balls-for-shoes-and-drawers",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "No-Cook",
+      "Quick"
+    ],
+    "notes": "",
+    "category": "Home & Non-Food",
+    "guide": false,
+    "name": "Essential Oil Cotton Balls for Shoes & Drawers",
+    "time": "5 min",
+    "times": [
+      {
+        "label": "Total",
+        "value": "5 min"
+      }
+    ],
+    "tagline": "Lingering freshness for shoes, drawers, closets.",
+    "ingredients": [
+      {
+        "amount": "",
+        "name": "Cotton balls"
+      },
+      {
+        "amount": "",
+        "name": "Essential oil of choice"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Add oil",
+        "text": "Add a few drops of essential oil to each cotton ball."
+      },
+      {
+        "title": "Tuck them in",
+        "text": "Tuck into shoes, drawers, or small enclosed spaces."
+      },
+      {
+        "title": "Refresh",
+        "text": "Refresh with more oil every couple weeks."
+      }
+    ]
+  },
+  {
+    "slug": "hydrogen-peroxide-grout-and-tile-brightener",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "No-Cook",
+      "Quick"
+    ],
+    "notes": "",
+    "category": "Home & Non-Food",
+    "guide": false,
+    "name": "Hydrogen Peroxide Grout & Tile Brightener",
+    "time": "15 min",
+    "times": [
+      {
+        "label": "Total",
+        "value": "15 min"
+      }
+    ],
+    "tagline": "Brightens bathroom grout and tile without harsh chemicals.",
+    "ingredients": [
+      {
+        "amount": "",
+        "name": "Hydrogen peroxide (3%)"
+      },
+      {
+        "amount": "",
+        "name": "Optional: baking soda for a paste"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Apply",
+        "text": "Spray hydrogen peroxide directly onto grout lines, or mix with baking soda for a paste on tougher stains."
+      },
+      {
+        "title": "Let sit",
+        "text": "Let sit 10–15 minutes."
+      },
+      {
+        "title": "Scrub and rinse",
+        "text": "Scrub with a grout brush and rinse."
+      }
+    ]
+  },
+  {
+    "slug": "lemon-and-baking-soda-cutting-board-scrub",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "No-Cook",
+      "Quick"
+    ],
+    "notes": "",
+    "category": "Home & Non-Food",
+    "guide": false,
+    "name": "Lemon & Baking Soda Cutting Board Scrub",
+    "time": "10 min",
+    "times": [
+      {
+        "label": "Total",
+        "value": "10 min"
+      }
+    ],
+    "tagline": "For wooden cutting boards and surfaces.",
+    "ingredients": [
+      {
+        "amount": "",
+        "name": "Half a lemon"
+      },
+      {
+        "amount": "",
+        "name": "Baking soda"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Sprinkle",
+        "text": "Sprinkle baking soda over the cutting board."
+      },
+      {
+        "title": "Scrub",
+        "text": "Scrub with the cut side of the lemon."
+      },
+      {
+        "title": "Rinse and dry",
+        "text": "Rinse and let air dry."
+      }
+    ]
+  },
+  {
+    "slug": "olive-oil-and-vinegar-furniture-polish",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "No-Cook",
+      "Quick"
+    ],
+    "notes": "",
+    "category": "Home & Non-Food",
+    "guide": false,
+    "name": "Olive Oil & Vinegar Furniture Polish",
+    "time": "10 min",
+    "times": [
+      {
+        "label": "Total",
+        "value": "10 min"
+      }
+    ],
+    "tagline": "Cuts dust and adds shine to wood furniture.",
+    "ingredients": [
+      {
+        "amount": "2",
+        "name": "parts olive oil"
+      },
+      {
+        "amount": "1",
+        "name": "part vinegar (citrus-infused vinegar works well)"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Combine",
+        "text": "Combine in a bottle and shake well."
+      },
+      {
+        "title": "Apply to a cloth",
+        "text": "Apply a small amount to a soft cloth."
+      },
+      {
+        "title": "Rub with the grain",
+        "text": "Rub onto wood furniture in the direction of the grain."
+      }
+    ]
+  },
+  {
+    "slug": "open-baking-soda-box-fridge-deodorizer",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "No-Cook",
+      "Quick"
+    ],
+    "notes": "",
+    "category": "Home & Non-Food",
+    "guide": false,
+    "name": "Open Baking Soda Box (Fridge Deodorizer)",
+    "time": "1 min",
+    "times": [
+      {
+        "label": "Total",
+        "value": "1 min"
+      }
+    ],
+    "tagline": "Absorbs food odors in the fridge over time.",
+    "ingredients": [
+      {
+        "amount": "1",
+        "name": "box baking soda"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Open and place",
+        "text": "Open the box and place it in the back of the fridge."
+      },
+      {
+        "title": "Replace",
+        "text": "Replace every 1–3 months for best odor absorption."
+      }
+    ]
+  },
+  {
+    "slug": "rubbing-alcohol-disinfecting-spray",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "No-Cook",
+      "Quick"
+    ],
+    "notes": "",
+    "category": "Home & Non-Food",
+    "guide": false,
+    "name": "Rubbing Alcohol Disinfecting Spray",
+    "time": "5 min",
+    "times": [
+      {
+        "label": "Total",
+        "value": "5 min"
+      }
+    ],
+    "tagline": "For doorknobs, high-touch surfaces.",
+    "ingredients": [
+      {
+        "amount": "",
+        "name": "70%+ rubbing alcohol (use closer to full strength, do not over-dilute)"
+      },
+      {
+        "amount": "",
+        "name": "Optional: a few drops tea tree or eucalyptus oil"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Fill the bottle",
+        "text": "Pour alcohol into a spray bottle, add oil if using."
+      },
+      {
+        "title": "Spray",
+        "text": "Shake and spray directly on high-touch surfaces."
+      }
+    ],
+    "tips": [
+      "Not EPA-registered like a commercial disinfectant, but effective for everyday use.",
+      "Don't dilute too much or it loses disinfecting power."
+    ]
+  },
+  {
+    "slug": "simmered-citrus-and-cinnamon-stovetop-scent",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "Stovetop"
+    ],
+    "notes": "",
+    "category": "Home & Non-Food",
+    "guide": false,
+    "name": "Simmered Citrus & Cinnamon Stovetop Scent",
+    "time": "1-2 hours",
+    "times": [
+      {
+        "label": "Simmer",
+        "value": "1–2 hours"
+      }
+    ],
+    "tagline": "Warm, whole-house natural scent from citrus peels.",
+    "ingredients": [
+      {
+        "amount": "",
+        "name": "Citrus peels (lemon, lime, orange)"
+      },
+      {
+        "amount": "1-2",
+        "name": "cinnamon sticks"
+      },
+      {
+        "amount": "",
+        "name": "Water"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Add to a pot",
+        "text": "Add citrus peels and cinnamon sticks to a pot of water."
+      },
+      {
+        "title": "Simmer",
+        "text": "Simmer on low, uncovered, for 1–2 hours, topping off water as needed."
+      },
+      {
+        "title": "Save for later",
+        "text": "Refrigerate leftover mixture and reuse for a day or two."
+      }
+    ]
+  },
+  {
+    "slug": "vinegar-and-hot-water-floor-mop-solution",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "No-Cook",
+      "Quick"
+    ],
+    "notes": "",
+    "category": "Home & Non-Food",
+    "guide": false,
+    "name": "Vinegar & Hot Water Floor Mop Solution",
+    "time": "5 min",
+    "times": [
+      {
+        "label": "Total",
+        "value": "5 min"
+      }
+    ],
+    "tagline": "For tile and hard floors.",
+    "ingredients": [
+      {
+        "amount": "1/2 cup",
+        "name": "vinegar"
+      },
+      {
+        "amount": "1",
+        "name": "gallon hot water"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Mix",
+        "text": "Mix vinegar into a bucket of hot water."
+      },
+      {
+        "title": "Mop",
+        "text": "Mop floors as usual."
+      },
+      {
+        "title": "Air dry",
+        "text": "Let air dry."
+      }
+    ]
+  },
+  {
+    "slug": "vinegar-glass-and-mirror-cleaner",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "No-Cook",
+      "Quick"
+    ],
+    "notes": "",
+    "category": "Home & Non-Food",
+    "guide": false,
+    "name": "Vinegar Glass & Mirror Cleaner",
+    "time": "5 min",
+    "times": [
+      {
+        "label": "Total",
+        "value": "5 min"
+      }
+    ],
+    "tagline": "Streak-free glass and mirrors.",
+    "ingredients": [
+      {
+        "amount": "",
+        "name": "Equal parts vinegar and water"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Mix",
+        "text": "Mix in a spray bottle."
+      },
+      {
+        "title": "Spray",
+        "text": "Spray on glass or mirrors."
+      },
+      {
+        "title": "Wipe",
+        "text": "Wipe with a lint-free cloth or newspaper for a streak-free finish."
+      }
+    ]
+  },
+  {
+    "slug": "vinegar-soak-for-showerheads-and-faucets",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "No-Cook",
+      "Make-Ahead"
+    ],
+    "notes": "",
+    "category": "Home & Non-Food",
+    "guide": false,
+    "name": "Vinegar Soak for Showerheads & Faucets",
+    "time": "1 hour+ soak",
+    "times": [
+      {
+        "label": "Soak",
+        "value": "1 hr+"
+      }
+    ],
+    "tagline": "Dissolves mineral/hard water buildup.",
+    "ingredients": [
+      {
+        "amount": "",
+        "name": "White vinegar"
+      },
+      {
+        "amount": "",
+        "name": "A plastic bag and rubber band (for showerheads)"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Set up the soak",
+        "text": "Fill a bag with vinegar and secure it around the showerhead so it's fully submerged, or soak faucet parts directly in a bowl of vinegar."
+      },
+      {
+        "title": "Soak",
+        "text": "Let soak at least 1 hour (overnight for heavy buildup)."
+      },
+      {
+        "title": "Scrub and rinse",
+        "text": "Remove, scrub gently if needed, and rinse with water."
+      }
+    ]
+  },
+  {
+    "slug": "vodka-and-essential-oil-room-spray",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [
+      "No-Cook",
+      "Quick"
+    ],
+    "notes": "",
+    "category": "Home & Non-Food",
+    "guide": false,
+    "name": "Vodka & Essential Oil Room Spray",
+    "time": "5 min",
+    "times": [
+      {
+        "label": "Total",
+        "value": "5 min"
+      }
+    ],
+    "tagline": "Natural Febreze alternative; can double as a car air freshener. Pairs well with homemade vanilla vodka once it's ready.",
+    "ingredients": [
+      {
+        "amount": "1 cup",
+        "name": "water"
+      },
+      {
+        "amount": "",
+        "name": "Splash of vodka or rubbing alcohol (helps disperse scent)"
+      },
+      {
+        "amount": "10-20",
+        "name": "drops essential oil (e.g. lavender + vanilla, lemon + eucalyptus, orange + clove)"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Combine",
+        "text": "Combine all ingredients in a spray bottle."
+      },
+      {
+        "title": "Shake well",
+        "text": "Shake well before each use (oil and water separate)."
+      },
+      {
+        "title": "Mist",
+        "text": "Mist into the air, on fabric, or in the car."
+      }
+    ],
+    "tips": [
+      "Store out of direct sunlight to preserve scent.",
+      "In a hot car, scent may fade faster in direct sun."
+    ]
+  }
+]
