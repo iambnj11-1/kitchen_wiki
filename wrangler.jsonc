@@ -12,7 +12,7 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "kitchen-wiki",
+      "database_name": "kitchen_wiki",
       "database_id": "3fe2eacc-edc4-4b61-b160-13c07b00e7ab",
       "migrations_dir": "migrations"
     }
