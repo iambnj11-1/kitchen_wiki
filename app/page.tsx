@@ -44,7 +44,6 @@ function TopNav({ category, favCount, onNavigate }: { category: string; favCount
             </div>
           </>}
         </div>
-        <button onClick={() => go('Home & Non-Food')} className={link(category === 'Home & Non-Food')}>Home recipes</button>
         <span className={soon} title="Coming soon">List<span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary">Soon</span></span>
         <span className={soon} title="Coming soon">Pantry<span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary">Soon</span></span>
       </div>
@@ -57,7 +56,6 @@ function TopNav({ category, favCount, onNavigate }: { category: string; favCount
       <button onClick={() => go('All recipes')} className={`block w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold ${category === 'All recipes' ? 'text-primary' : 'text-foreground'}`}>Home</button>
       <p className="px-3 pt-3 text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">Recipes</p>
       <div role="menu">{recipeMenu.map(item => menuItem(item))}{menuItem('Techniques & Skills')}</div>
-      <button onClick={() => go('Home & Non-Food')} className={`mt-2 block w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold ${category === 'Home & Non-Food' ? 'text-primary' : 'text-foreground'}`}>Home recipes</button>
       <p className="px-3 py-2.5 text-sm font-semibold text-muted-foreground">List <span className="ml-1 rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold uppercase text-primary">Soon</span></p>
       <p className="px-3 py-2.5 text-sm font-semibold text-muted-foreground">Pantry <span className="ml-1 rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold uppercase text-primary">Soon</span></p>
     </div>}
