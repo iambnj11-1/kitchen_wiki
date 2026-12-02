@@ -59,7 +59,7 @@ export function useToast() {
 const goHome = () => { window.location.href = withBase('/') }
 
 /** Page frame for the members screens: top menu, phone tabs, and the loading / signed-out / offline states. */
-export function HubShell({ current, status, error, hasData, children, demo = false }: { current: 'list' | 'plan'; status: HubStatus; error: string; hasData: boolean; children: ReactNode; demo?: boolean }) {
+export function HubShell({ current, status, error, hasData, children, demo = false, pending = 0 }: { current: 'list' | 'plan'; status: HubStatus; error: string; hasData: boolean; children: ReactNode; demo?: boolean; pending?: number }) {
   const { count } = useFavorites()
   const tab = (active: boolean) => `flex h-16 flex-col items-center justify-center gap-1 text-xs ${active ? 'font-bold text-primary' : 'font-semibold text-muted-foreground'}`
   const message = (title: string, text: string) => <div className="mx-auto mt-16 max-w-sm rounded-2xl border border-border bg-card px-6 py-10 text-center"><p className="font-serif text-lg font-semibold">{title}</p><p className="mt-2 text-sm text-muted-foreground">{text}</p></div>
@@ -67,7 +67,8 @@ export function HubShell({ current, status, error, hasData, children, demo = fal
     {demo
       ? <header className="border-b border-border bg-card"><div className="mx-auto flex max-w-xl items-center justify-between gap-3 px-4 py-3"><a href={withBase('/')} className="font-serif text-xl font-semibold text-primary">Kitchen Wiki</a><div className="flex items-center gap-1 rounded-full border border-border p-1 text-sm font-bold">{(['list', 'plan'] as const).map(t => <a key={t} href={withBase(`/demo/?tab=${t}`)} aria-current={current === t ? 'page' : undefined} className={`rounded-full px-4 py-1.5 ${current === t ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'}`}>{t === 'list' ? 'Lists' : 'Meal Plan'}</a>)}</div></div><p className="bg-accent px-4 py-2 text-center text-xs font-semibold text-primary">Demo with sample data. Tap around, nothing is saved. <a href={withBase('/')} className="underline underline-offset-2">See the recipes</a></p></header>
       : <TopNav category="" favCount={count} onNavigate={goHome} current={current} />}
-    {(status === 'offline' && hasData) && <p role="status" className="bg-accent px-4 py-2 text-center text-xs font-semibold text-primary">Offline. Trying again…</p>}
+    {(status === 'offline' && hasData) && <p role="status" className="bg-accent px-4 py-2 text-center text-xs font-semibold text-primary">{pending ? `Offline. ${pending} ${pending === 1 ? 'change' : 'changes'} will sync when you're back online.` : 'Offline. Trying again…'}</p>}
+    {(status !== 'offline' && pending > 0 && hasData) && <p role="status" className="bg-accent px-4 py-2 text-center text-xs font-semibold text-primary">Syncing {pending} {pending === 1 ? 'change' : 'changes'}…</p>}
     {error && <p role="alert" className="bg-accent px-4 py-2 text-center text-xs font-semibold text-primary">{error}</p>}
     {status === 'loading' && !hasData && message('Loading…', 'Getting your lists.')}
     {status === 'signedout' && message('Please sign in', 'This part of Kitchen Wiki is for members. Reload the page to sign in.')}

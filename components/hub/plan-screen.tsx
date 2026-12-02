@@ -10,10 +10,10 @@ import { Avatar, HubShell, PlatePhoto, RecipeRow, Sheet, useToast } from '@/comp
 const entryName = (e?: Entry) => (!e ? '' : 'recipe' in e ? (recipes.find(r => r.slug === e.recipe)?.name ?? '') : e.note)
 
 export function PlanPage({ demo = false }: { demo?: boolean }) {
-  const { state, status, error, actions } = useHub(demo)
+  const { state, status, pending, error, actions } = useHub(demo)
   const [today, setToday] = useState<Date | null>(null)
   useEffect(() => { const t = new Date(); t.setHours(0, 0, 0, 0); setToday(t) }, [])
-  return <HubShell demo={demo} current="plan" status={status} error={error} hasData={!!state && !!today}>
+  return <HubShell demo={demo} current="plan" status={status} pending={pending} error={error} hasData={!!state && !!today}>
     {state && today && <PlanScreen today={today} me={state.me} plan={state.plan} stores={state.stores} items={state.items} actions={actions} />}
   </HubShell>
 }

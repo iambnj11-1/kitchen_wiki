@@ -12,7 +12,7 @@ import { Avatar, HubShell, RecipeRow, Sheet, useToast } from '@/components/hub/c
 const quickTags = ['Instant Pot', 'Oven', 'Quick', 'Kid-Friendly', 'Make-Ahead']
 
 export function ListScreen({ demo = false }: { demo?: boolean }) {
-  const { state, status, error, actions } = useHub(demo)
+  const { state, status, pending, error, actions } = useHub(demo)
   const { say, node } = useToast()
   const [sel, setSel] = useState<number | null>(null)
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})
@@ -58,7 +58,7 @@ export function ListScreen({ demo = false }: { demo?: boolean }) {
     setText(''); setQty(1); say(`Added ${n} to ${store.name}`)
   }
 
-  return <HubShell demo={demo} current="list" status={status} error={error} hasData={!!state && !!store}>
+  return <HubShell demo={demo} current="list" status={status} pending={pending} error={error} hasData={!!state && !!store}>
     {state && store && <div className="mx-auto max-w-xl px-4 pt-6">
       <header className="flex items-center justify-between">
         <h1 className="font-serif text-2xl font-semibold tracking-tight text-primary">Lists</h1>

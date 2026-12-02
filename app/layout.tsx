@@ -2,6 +2,7 @@ import '@fontsource-variable/dm-sans'
 import '@fontsource-variable/fraunces'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
+import { RegisterSW } from '@/components/register-sw'
 
 export const metadata: Metadata = {
   title: 'Kitchen Wiki — Good food, no fuss',
@@ -43,6 +44,7 @@ export default function RootLayout({
     <html lang="en" className="bg-background">
       <body className="font-sans antialiased">
         {children}
+        <RegisterSW />
       </body>
     </html>
   )
