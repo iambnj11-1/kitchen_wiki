@@ -1,7 +1,7 @@
 // Pure helpers shared by the members screens and the Worker. No React or browser APIs in here.
 
 export const AISLES = ['Produce', 'Meat & Seafood', 'Dairy & Eggs', 'Canned & Pantry', 'Frozen', 'Bakery'] as const
-export const SLOTS = ['Dinner', 'Breakfast', 'Lunch', 'Snack'] as const
+export const SLOTS = ['Breakfast', 'Lunch', 'Dinner', 'Snack'] as const
 export type Slot = (typeof SLOTS)[number]
 
 export type Store = { id: number; name: string; flat: boolean }
