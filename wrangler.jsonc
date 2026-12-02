@@ -17,6 +17,7 @@
       "migrations_dir": "migrations"
     }
   ],
+  "ai": { "binding": "AI" },
   // Set these two once Cloudflare Access is on (see README). Without them the API refuses every request.
   "vars": {
     "TEAM_DOMAIN": "kitchen-wiki.cloudflareaccess.com",

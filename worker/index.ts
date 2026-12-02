@@ -12,6 +12,7 @@ interface Env {
   ANTHROPIC_API_KEY?: string // secret, set in the Cloudflare dashboard
   AI_MODEL?: string
   AI_URL?: string // local testing only
+  AI?: { run(model: string, input: Record<string, unknown>): Promise<{ text?: string }> } // Workers AI (speech to text)
 }
 
 // ---------- Cook with a persona ----------
@@ -27,6 +28,8 @@ const APP_RULES = `You are running inside the Kitchen Wiki family app, chatting 
 The family's recipe library is listed below, one recipe per line as: slug | name | category | tags | time | ingredients. Prefer recipes from the library. When you suggest or point to one, write its slug in double square brackets right after the name, like Arroz con Pollo [[arroz-con-pollo]], so the app can link it. Only use slugs from the list. If you suggest something that is not in the library, label it "new idea" and do not give it a slug.\n\nSome library recipes are only parts of a meal (categories Condiments & Sauces, Sides, Snacks, Beverages). Never present one of those as the whole dinner. When a meal is built from parts, name the meal as a plan (for example taco night) and list each library recipe it uses by name with its own link, plus anything else it needs. Ignore recipes in the category Home & Non-Food; they are not cooking.
 
 When your reply includes groceries the family would still need to buy, finish with one final line in exactly this form (the app turns it into an Add to List button and hides the line): <shopping>item one, item two, item three</shopping>. Leave it out when nothing needs buying.
+
+When a PANTRY list is given after the library, it is what the family has in the kitchen right now. Start from it: build ideas around what is there, say what they would still need to buy, and do not put things they already have in the shopping line. If the pantry is empty or missing, do not mention it.
 
 Follow your own workflow exactly as written. Where it says to wait for the family's choice before going further, wait.`
 
@@ -46,6 +49,7 @@ async function cook(req: Request, env: Env, db: D1Database): Promise<Response> {
   const used = await db.prepare('INSERT INTO ai_usage (day, n) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET n = n + 1 RETURNING n').bind(day).first<{ n: number }>()
   if ((used?.n ?? 0) > DAILY_AI_CAP) return bad('Daily limit reached for the cooking assistant. Try again tomorrow.', 429)
 
+  const pantry = await pantryDigest(db)
   let res: Response
   try {
     res = await fetch(env.AI_URL || 'https://api.anthropic.com/v1/messages', {
@@ -54,7 +58,10 @@ async function cook(req: Request, env: Env, db: D1Database): Promise<Response> {
       body: JSON.stringify({
         model: env.AI_MODEL || 'claude-haiku-5-5',
         max_tokens: 1800,
-        system: [{ type: 'text', text: `${persona.prompt}\n\n${APP_RULES}\n\nLIBRARY:\n${LIBRARY}`, cache_control: { type: 'ephemeral' } }],
+        system: [
+          { type: 'text', text: `${persona.prompt}\n\n${APP_RULES}\n\nLIBRARY:\n${LIBRARY}`, cache_control: { type: 'ephemeral' } },
+          { type: 'text', text: pantry },
+        ],
         messages,
       }),
     })
@@ -63,6 +70,82 @@ async function cook(req: Request, env: Env, db: D1Database): Promise<Response> {
   const out = (await res.json()) as { content?: { type: string; text?: string }[] }
   const reply = (out.content ?? []).filter(c => c.type === 'text').map(c => c.text ?? '').join('').trim()
   return reply ? json({ reply }) : bad('The cooking assistant sent an empty answer. Try again.', 502)
+}
+
+
+// ---------- Pantry ----------
+const LOCATIONS = ['Fridge', 'Freezer', 'Pantry', 'Other'] as const
+type PantryRow = { id: number; name: string; qty: string; location: string; note: string; added_by: string }
+
+/** The pantry as short text for the cooks. Kept outside the cached prompt block because it changes. */
+async function pantryDigest(db: D1Database): Promise<string> {
+  const rows = (await db.prepare('SELECT name, qty, location FROM pantry ORDER BY location, name LIMIT 400').all()).results as { name: string; qty: string; location: string }[]
+  if (!rows.length) return 'PANTRY: (nothing tracked yet)'
+  const by: Record<string, string[]> = {}
+  for (const r of rows) (by[r.location] ??= []).push(r.qty ? `${r.name} (${r.qty})` : r.name)
+  return 'PANTRY (what the family has right now):\n' + Object.entries(by).map(([k, v]) => `${k}: ${v.join('; ')}`).join('\n')
+}
+
+const bytesToB64 = (buf: ArrayBuffer) => {
+  const u = new Uint8Array(buf); let s = ''
+  for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000))
+  return btoa(s)
+}
+
+const PARSE_SYSTEM = `You turn what a family says, types, or photographs into a clean list of food items for their kitchen pantry. Reply with JSON only, no other text, in exactly this shape: {"items":[{"name":"black beans","qty":"2 cans","location":"Pantry"}]}.
+Rules: name is short and singular-friendly (no brand unless it matters), qty is what they have, like "2 cans", "1 dozen", "about half a bag", or "" if unknown. location is one of Fridge, Freezer, Pantry, Other: refrigerated and fresh produce go in Fridge, frozen things in Freezer, dry goods, cans, spices and oils in Pantry. Combine duplicates. Skip anything that is not food or drink.
+For a receipt: expand store abbreviations into plain food names, ignore prices, tax, totals, bags, coupons and non-food lines. For a photo of a fridge, shelf or groceries: list what you can clearly see and leave out anything you cannot read or identify. If nothing usable is there, return {"items":[]}.`
+
+async function parsePantry(req: Request, env: Env, db: D1Database): Promise<Response> {
+  if (!env.ANTHROPIC_API_KEY) return bad('The assistant is not set up yet.', 503)
+  const type = (req.headers.get('content-type') ?? '').toLowerCase()
+  let content: unknown[] | string
+  let heard = ''
+  if (type.startsWith('application/json')) {
+    const b = await body(req)
+    const text = b ? str(b.text, 3000) : ''
+    if (!text) return bad('Say or type what you bought.')
+    content = text; heard = text
+  } else if (type.startsWith('audio/')) {
+    if (!env.AI) return bad('Voice is not set up on this site yet.', 503)
+    const buf = await req.arrayBuffer()
+    if (!buf.byteLength) return bad("Didn't catch any audio. Try again.")
+    if (buf.byteLength > 4_000_000) return bad('That recording is too long. Keep it under a minute.', 413)
+    try {
+      const out = await env.AI.run('@cf/openai/whisper-large-v3-turbo', { audio: bytesToB64(buf) })
+      heard = (out.text ?? '').trim()
+    } catch { return bad("Couldn't turn that into text. Try again, or type it instead.", 502) }
+    if (!heard) return bad("Didn't catch that. Try again a little closer to the phone.")
+    content = heard
+  } else if (type.startsWith('image/')) {
+    const buf = await req.arrayBuffer()
+    if (!buf.byteLength) return bad('No photo received.')
+    if (buf.byteLength > 5_000_000) return bad('That photo is too large.', 413)
+    const media = type.startsWith('image/png') ? 'image/png' : type.startsWith('image/webp') ? 'image/webp' : 'image/jpeg'
+    content = [{ type: 'image', source: { type: 'base64', media_type: media, data: bytesToB64(buf) } }, { type: 'text', text: 'List the food items in this photo.' }]
+  } else return bad('Unsupported input', 415)
+
+  const day = new Date().toISOString().slice(0, 10)
+  const used = await db.prepare('INSERT INTO ai_usage (day, n) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET n = n + 1 RETURNING n').bind(day).first<{ n: number }>()
+  if ((used?.n ?? 0) > DAILY_AI_CAP) return bad('Daily limit reached for the assistant. Try again tomorrow.', 429)
+
+  let res: Response
+  try {
+    res = await fetch(env.AI_URL || 'https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({ model: env.AI_MODEL || 'claude-haiku-5-5', max_tokens: 1500, system: PARSE_SYSTEM, messages: [{ role: 'user', content }] }),
+    })
+  } catch { return bad('Could not reach the assistant. Try again.', 502) }
+  if (!res.ok) return bad(res.status === 429 ? 'The assistant is busy. Try again in a minute.' : 'The assistant had a problem. Try again.', 502)
+  const out = (await res.json()) as { content?: { type: string; text?: string }[] }
+  const raw = (out.content ?? []).filter(c => c.type === 'text').map(c => c.text ?? '').join('')
+  let items: { name: string; qty: string; location: string }[] = []
+  try {
+    const parsed = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1)) as { items?: Record<string, unknown>[] }
+    items = (parsed.items ?? []).slice(0, 60).map(i => ({ name: str(i.name, 120), qty: str(i.qty, 60), location: (LOCATIONS as readonly string[]).includes(str(i.location, 20)) ? str(i.location, 20) : 'Pantry' })).filter(i => i.name)
+  } catch { return bad("Couldn't make sense of that. Try again.", 502) }
+  return json({ items, heard })
 }
 
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } })
@@ -242,6 +325,50 @@ export default {
       try {
         await db.batch([db.prepare('INSERT INTO stores (name, flat, sort) VALUES (?, ?, (SELECT COALESCE(MAX(sort), 0) + 1 FROM stores))').bind(name, b.flat ? 1 : 0), bump(db)])
       } catch { return bad('A list with that name already exists', 409) }
+      return json({ ok: true })
+    }
+
+    if (path === 'pantry' && method === 'GET') {
+      const rows = await db.prepare('SELECT id, name, qty, location, note, added_by FROM pantry ORDER BY name COLLATE NOCASE').all()
+      return json({ items: (rows.results as PantryRow[]).map(r => ({ id: r.id, name: r.name, qty: r.qty, location: r.location, note: r.note, by: r.added_by })) })
+    }
+    if (path === 'pantry/parse' && method === 'POST') return parsePantry(req, env, db)
+    if (path === 'pantry' && method === 'POST') {
+      const b = await body(req)
+      const raw = b && Array.isArray(b.items) ? (b.items as Record<string, unknown>[]) : []
+      if (raw.length < 1 || raw.length > 100) return bad('Between 1 and 100 items')
+      const now = Date.now()
+      const stmts: D1PreparedStatement[] = []
+      for (const r of raw) {
+        const name = str(r.name, 120)
+        if (!name) return bad('Item needs a name')
+        const loc = (LOCATIONS as readonly string[]).includes(str(r.location, 20)) ? str(r.location, 20) : 'Pantry'
+        stmts.push(db.prepare('INSERT INTO pantry (name, qty, location, note, added_by, created_at) VALUES (?, ?, ?, ?, ?, ?)').bind(name, str(r.qty, 60), loc, str(r.note, 200), email, now))
+      }
+      stmts.push(bump(db))
+      await db.batch(stmts)
+      return json({ ok: true })
+    }
+    const pantryMatch = path.match(/^pantry\/(\d+)$/)
+    if (pantryMatch && method === 'PATCH') {
+      const id = Number(pantryMatch[1])
+      const b = await body(req)
+      if (!b) return bad('Bad request')
+      const stmts: D1PreparedStatement[] = []
+      if (typeof b.name === 'string' && str(b.name, 120)) stmts.push(db.prepare('UPDATE pantry SET name = ? WHERE id = ?').bind(str(b.name, 120), id))
+      if (typeof b.qty === 'string') stmts.push(db.prepare('UPDATE pantry SET qty = ? WHERE id = ?').bind(str(b.qty, 60), id))
+      if (typeof b.note === 'string') stmts.push(db.prepare('UPDATE pantry SET note = ? WHERE id = ?').bind(str(b.note, 200), id))
+      if (typeof b.location === 'string') {
+        if (!(LOCATIONS as readonly string[]).includes(b.location)) return bad('Unknown place')
+        stmts.push(db.prepare('UPDATE pantry SET location = ? WHERE id = ?').bind(b.location, id))
+      }
+      if (!stmts.length) return bad('Nothing to change')
+      stmts.push(bump(db))
+      await db.batch(stmts)
+      return json({ ok: true })
+    }
+    if (pantryMatch && method === 'DELETE') {
+      await db.batch([db.prepare('DELETE FROM pantry WHERE id = ?').bind(Number(pantryMatch[1])), bump(db)])
       return json({ ok: true })
     }
 
