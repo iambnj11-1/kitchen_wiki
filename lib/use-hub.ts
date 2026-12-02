@@ -42,6 +42,7 @@ export function useHub(demo = false) {
   const [error, setError] = useState('')
   const inflight = useRef(0)
   const version = useRef(-1)
+  const dead = useRef(false) // a static host with no /api: stop trying
   const from = useRef(dkey(addDays(new Date(), -14)))
 
   const load = useCallback(async () => {
@@ -51,6 +52,7 @@ export function useHub(demo = false) {
       if (inflight.current === 0) setState({ ...s, plan: toPlan(s.plan) })
       setStatus('ready')
     } catch (e) {
+      if (e instanceof Unavailable) dead.current = true
       setStatus(e instanceof SignedOut ? 'signedout' : e instanceof Unavailable ? 'unavailable' : 'offline')
     }
   }, [])
@@ -59,7 +61,7 @@ export function useHub(demo = false) {
     if (demo) { setState(demoKept ??= readDemo() ?? makeDemoState()); setStatus('ready'); return }
     load()
     const tick = async () => {
-      if (document.visibilityState !== 'visible' || inflight.current > 0) return
+      if (dead.current || document.visibilityState !== 'visible' || inflight.current > 0) return
       try {
         const { version: v } = (await call('version')) as { version: number }
         if (v !== version.current) await load()

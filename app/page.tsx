@@ -6,6 +6,7 @@ import { recipes, categories, tags, withBase, type Ingredient, type Recipe } fro
 import { useFavorites } from '@/lib/favorites'
 import { CookMode } from './cook-mode'
 import { TopNav, categoryIcon, categoryMenuLabel } from '@/components/top-nav'
+import { RecipeActions } from '@/components/hub/recipe-actions'
 import './recipe-print.css'
 
 const quickTags = ['Faves', 'Quick', 'One-Pot', 'Breakfast', 'Instant Pot', 'Kid-Friendly', 'Oven']
@@ -124,8 +125,9 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
               {stats.map(stat => <div key={stat.label} className="min-w-0 px-1 py-3 sm:px-2 sm:py-4"><p className="text-xs text-muted-foreground">{stat.label}</p><p className="mt-1 break-words text-[13px] font-bold leading-tight sm:text-base">{stat.value}</p></div>)}
             </div>
             <p className="mx-auto mt-5 max-w-[520px] font-serif text-base italic leading-relaxed text-muted-foreground sm:text-lg">{recipe.tagline ?? recipe.notes}</p>
-            <div className="no-print mt-5 flex items-center justify-center gap-3">
+            <div className="no-print mt-5 flex flex-wrap items-center justify-center gap-3">
               <button onClick={() => toggle(recipe.slug)} className="flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground"><BookmarkCheck className="size-4" />{saved ? 'Recipe saved' : 'Save recipe'}</button>
+              <RecipeActions recipe={recipe} />
               <button onClick={() => window.print()} aria-label="Print recipe" title="Print recipe" className="flex size-11 items-center justify-center rounded-full border border-border text-foreground transition hover:border-primary hover:text-primary"><Printer className="size-4" /></button>
               <button onClick={copyLink} aria-label={copied ? 'Link copied' : 'Copy recipe link'} title={copied ? 'Link copied' : 'Copy link'} className="flex size-11 items-center justify-center rounded-full border border-border text-foreground transition hover:border-primary hover:text-primary"><Copy className="size-4" /></button>
             </div>

@@ -182,7 +182,7 @@ function RecipeSheet({ storeName, items, onClose, onAdd }: { storeName: string; 
   </Sheet>
 }
 
-function Pick({ recipe, storeName, items, onBack, onAdd }: { recipe: Recipe; storeName: string; items: Item[]; onBack: () => void; onAdd: (items: { name: string; qty: string; recipe: string }[], recipeName: string) => void }) {
+export function Pick({ recipe, storeName, items, onBack, onAdd, backLabel = 'Back to recipes' }: { recipe: Recipe; storeName: string; items: Item[]; onBack: () => void; backLabel?: string; onAdd: (items: { name: string; qty: string; recipe: string }[], recipeName: string) => void }) {
   const base = recipe.servings ?? 4
   const [servings, setServings] = useState(base)
   const [off, setOff] = useState<number[]>([])
@@ -191,7 +191,7 @@ function Pick({ recipe, storeName, items, onBack, onAdd }: { recipe: Recipe; sto
   const chosen = rows.filter(r => !r.dupe && !off.includes(r.idx))
   return <>
     <div className="overflow-y-auto px-5 pb-2">
-      <button onClick={onBack} className="mb-3 text-sm font-semibold text-primary underline-offset-4 hover:underline">Back to recipes</button>
+      <button onClick={onBack} className="mb-3 text-sm font-semibold text-primary underline-offset-4 hover:underline">{backLabel}</button>
       <div className="flex items-center justify-between rounded-2xl bg-background px-4 py-2">
         <span className="text-sm font-semibold">Servings</span>
         <div className="flex items-center"><button aria-label="Fewer servings" onClick={() => setServings(Math.max(1, servings - 1))} className="flex size-11 items-center justify-center rounded-full"><Minus className="size-4" /></button><span className="w-8 text-center font-bold" aria-live="polite">{servings}</span><button aria-label="More servings" onClick={() => setServings(servings + 1)} className="flex size-11 items-center justify-center rounded-full"><Plus className="size-4" /></button></div>
