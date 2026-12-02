@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { ArrowLeft, BookOpen, Check, ChefHat, Clock3, Heart, Menu, Search, X, Utensils, Wheat, CakeSlice, CupSoda, Salad, CookingPot, Printer, Users, BookmarkCheck, Flame, Soup, Wrench, House, Copy, Camera, Sparkles, ArrowUpRight, ChevronDown } from 'lucide-react'
 import { recipes, categories, tags, withBase, type Ingredient, type Recipe } from '@/lib/recipes'
 import { useFavorites } from '@/lib/favorites'
@@ -21,6 +21,13 @@ const recipeMenu = ['Mains', 'Sides', 'Condiments & Sauces', 'Baked Goods & Brea
 function TopNav({ category, favCount, onNavigate }: { category: string; favCount: number; onNavigate: (category: string) => void }) {
   const [open, setOpen] = useState(false)
   const [mobile, setMobile] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 8)
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
   const inRecipes = recipeMenu.includes(category) || category === 'Techniques & Skills'
   const link = (active: boolean) => `rounded-full px-3 py-2 text-sm font-semibold transition ${active ? 'text-primary' : 'text-foreground hover:text-primary'}`
   const soon = 'inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-muted-foreground'
@@ -29,7 +36,7 @@ function TopNav({ category, favCount, onNavigate }: { category: string; favCount
     const Icon = categoryIcon[item] || Utensils
     return <button key={item} role="menuitem" onClick={() => go(item)} className={`flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm transition hover:bg-accent ${category === item ? 'font-semibold text-primary' : 'text-foreground'} ${extra}`}><Icon className="size-4" strokeWidth={1.7} />{categoryMenuLabel(item)}</button>
   }
-  return <nav aria-label="Main" className="no-print relative z-30 border-b border-border/60 bg-card">
+  return <nav aria-label="Main" className={`no-print sticky top-0 z-30 border-b border-border/60 bg-card/90 backdrop-blur transition-shadow duration-300 ${scrolled ? 'shadow-md' : ''}`}>
     <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-5 py-4 sm:px-8 md:px-10">
       <button onClick={() => go('All recipes')} className="font-serif text-2xl font-semibold tracking-tight text-primary">Kitchen Wiki</button>
       <div className="hidden items-center gap-1 md:flex">
@@ -74,11 +81,25 @@ function RecipePhoto({ recipe, className = '' }: { recipe: Recipe; className?: s
 
 const isFood = (category: string) => category !== 'Home & Non-Food' && category !== 'Techniques & Skills'
 
+function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [seen, setSeen] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (!('IntersectionObserver' in window)) { setSeen(true); return }
+    const io = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setSeen(true); io.disconnect() } }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  return <div ref={ref} style={{ '--d': `${delay}ms` } as CSSProperties} className={`reveal ${seen ? 'in' : ''}`}>{children}</div>
+}
+
 function RecipeCard({ recipe, onSelect, note }: { recipe: Recipe; onSelect: () => void; note?: string }) {
   const { has, toggle } = useFavorites()
   const saved = has(recipe.slug)
   return (
-    <article className="relative flex min-h-[10.5rem] items-stretch rounded-2xl bg-gradient-to-br from-card to-[#FBEFE6] p-4 pr-28 shadow-[0_6px_18px_rgba(80,40,20,0.10)] transition hover:shadow-[0_10px_24px_rgba(80,40,20,0.16)] sm:pr-32">
+    <article className="relative flex min-h-[10.5rem] items-stretch rounded-2xl bg-gradient-to-br from-card to-[#FBEFE6] p-4 pr-28 shadow-[0_6px_18px_rgba(80,40,20,0.10)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_10px_24px_rgba(80,40,20,0.16)] sm:pr-32">
       <div className="flex min-w-0 flex-1 flex-col text-left">
         <button onClick={onSelect} className="text-left">
           <h2 className="font-serif text-base font-semibold leading-snug text-foreground sm:text-[17px]">{recipe.name}</h2>
@@ -262,6 +283,15 @@ export default function Page() {
   const [category, setCategory] = useState('All recipes')
   const [tag, setTag] = useState('')
   const [showAllTags, setShowAllTags] = useState(false)
+  const [showAll, setShowAll] = useState(false)
+  const heroRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let raf = 0
+    const on = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => heroRef.current?.style.setProperty('--sy', String(Math.min(window.scrollY, 700)))) }
+    window.addEventListener('scroll', on, { passive: true })
+    return () => { window.removeEventListener('scroll', on); cancelAnimationFrame(raf) }
+  }, [])
   const { slugs: favSlugs, count: favCount } = useFavorites()
   const words = useMemo(() => search.toLowerCase().split(/[\s,]+/).filter(w => w.length > 1).map(w => w.replace(/s$/, '')), [search])
   const { matches, partials } = useMemo(() => {
@@ -279,47 +309,52 @@ export default function Page() {
   const filtered = matches
   const featured = useMemo(() => recipes.filter(r => r.photo && isFood(r.category)).slice(0, 6), [])
   const heroPhotos = useMemo(() => recipes.filter(r => r.photo && isFood(r.category)).slice(6, 8), [])
-  const showFeatured = !words.length && !tag && category === 'All recipes'
-  const changeCategory = (item: string) => { setCategory(item); setTag(''); window.scrollTo({ top: 0 }) }
-  if (selectedRecipe) return <RecipeDetail recipe={selectedRecipe} onBack={() => setSelectedRecipe(null)} onNavigate={item => { setCategory(item); setTag(''); setSelectedRecipe(null) }} />
+  const home = !words.length && !tag && category === 'All recipes' && !showAll
+  const showFeatured = home
+  const changeCategory = (item: string) => { setCategory(item); setTag(''); setShowAll(false); window.scrollTo({ top: 0 }) }
+  if (selectedRecipe) return <RecipeDetail recipe={selectedRecipe} onBack={() => setSelectedRecipe(null)} onNavigate={item => { setCategory(item); setTag(''); setShowAll(false); setSelectedRecipe(null) }} />
 
   return <main className="min-h-screen bg-card text-foreground">
     <div className="min-h-screen">
       <TopNav category={category} favCount={favCount} onNavigate={changeCategory} />
       <div className="min-w-0 flex-1 bg-card px-4 pb-12 pt-6 sm:px-7 md:px-10 lg:px-14">
         <header className="mx-auto max-w-[1280px]">
-          <section className="relative overflow-hidden rounded-3xl bg-white px-5 pb-10 pt-12 sm:px-10 sm:pt-16">
-            {heroPhotos.map((r, i) => <img key={r.slug} src={withBase(r.photo)} alt="" aria-hidden="true" className={`pointer-events-none absolute hidden rounded-full object-cover shadow-lg ring-4 ring-white lg:block ${['left-2 top-10 size-32', 'right-2 top-8 size-40'][i]}`} />)}
-            <div className="relative text-center">
+          <section ref={heroRef} className="relative overflow-hidden rounded-3xl bg-white px-5 pb-10 pt-12 sm:px-10 sm:pt-16">
+            {heroPhotos.map((r, i) => <img key={r.slug} src={withBase(r.photo)} alt="" aria-hidden="true" style={{ transform: `translateY(calc(var(--sy, 0) * ${i === 0 ? '-0.22' : '-0.38'}px)) rotate(calc(var(--sy, 0) * ${i === 0 ? '-0.03' : '0.03'}deg))` }} className={`pointer-events-none absolute hidden rounded-full object-cover shadow-lg ring-4 ring-white will-change-transform lg:block ${['left-2 top-10 size-32', 'right-2 top-8 size-40'][i]}`} />)}
+            <div className="hero-rise relative text-center">
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Your family recipe box</p>
               <h1 className="mx-auto mt-3 max-w-3xl font-serif text-4xl font-semibold leading-[1.1] tracking-tight text-balance sm:text-5xl lg:text-6xl">{category === 'Favorites' ? 'Your favorites.' : 'Home cooking, kept close to home.'}</h1>
               <p className="mx-auto mt-4 max-w-md text-sm font-medium text-foreground sm:text-base">Browse through {recipes.length} tried-and-true recipes.</p>
               <label className="mx-auto mt-6 flex h-14 max-w-xl items-center gap-3 rounded-full border border-border bg-card px-5 text-muted-foreground shadow-sm focus-within:border-primary"><Search className="size-5 shrink-0" /><input value={search} onChange={event => setSearch(event.target.value)} placeholder="Try: chicken broth Instant Pot" aria-label="Search recipes by name, ingredient or tag" className="w-full bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground" />{search && <button aria-label="Clear search" onClick={() => setSearch('')}><X className="size-4" /></button>}</label>
               <p className="mt-2 text-xs text-muted-foreground">Ingredients, tags and dish names all count.</p>
-              <button onClick={() => document.getElementById('all-recipes')?.scrollIntoView({ behavior: 'smooth' })} className="mt-5 rounded-xl rounded-br-3xl bg-primary px-7 py-3 text-xs font-bold uppercase tracking-wide text-primary-foreground">More recipes</button>
+              {home && <button onClick={() => { setShowAll(true); window.setTimeout(() => document.getElementById('all-recipes')?.scrollIntoView({ behavior: 'smooth' }), 60) }} className="mt-5 rounded-xl rounded-br-3xl bg-primary px-7 py-3 text-xs font-bold uppercase tracking-wide text-primary-foreground transition hover:-translate-y-0.5">More recipes</button>}
             </div>
             {showFeatured && <div className="relative mt-10 grid grid-cols-1 gap-x-10 gap-y-5 md:grid-cols-2 xl:grid-cols-3">
-              {featured.map(recipe => <RecipeCard key={recipe.slug} recipe={recipe} onSelect={() => { setSelectedRecipe(recipe); window.scrollTo({ top: 0 }) }} />)}
+              {featured.map((recipe, i) => <Reveal key={recipe.slug} delay={(i % 3) * 110}><RecipeCard recipe={recipe} onSelect={() => { setSelectedRecipe(recipe); window.scrollTo({ top: 0 }) }} /></Reveal>)}
             </div>}
           </section>
+          {!home && <>
           <div id="all-recipes" className="mt-9 flex scroll-mt-6 items-end justify-between"><h2 className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">{words.length ? 'Matches' : category === 'All recipes' ? 'All recipes' : categoryMenuLabel(category)}</h2><span className="pb-1 text-xs text-muted-foreground">{filtered.length} recipes</span></div>
           <div className="mt-4 flex flex-wrap gap-2" aria-label="Filter by tag">
-            <button onClick={() => setTag('')} className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${!tag ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground hover:border-primary/50'}`}>All</button>
+            <button onClick={() => { setTag(''); setShowAll(true) }} className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${!tag ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground hover:border-primary/50'}`}>All</button>
             {(showAllTags ? tags : quickTags).map(item => <button key={item} onClick={() => setTag(tag === item ? '' : item)} className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${tag === item ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground hover:border-primary/50'}`}>{item}</button>)}
             <button onClick={() => setShowAllTags(!showAllTags)} className="rounded-full px-3 py-2 text-xs font-semibold text-primary underline decoration-primary/40 underline-offset-4">{showAllTags ? 'Fewer filters' : 'All tags +'}</button>
           </div>
+          </>}
         </header>
+        {!home && <>
         <section className="mx-auto mt-6 grid grid-cols-1 gap-x-8 gap-y-5 md:grid-cols-2 2xl:grid-cols-3 max-w-[1280px] px-1 py-2" aria-label="Recipes">
-          {filtered.map(({ recipe }) => <RecipeCard key={recipe.name} recipe={recipe} onSelect={() => { setSelectedRecipe(recipe); window.scrollTo({ top: 0 }) }} />)}
+          {filtered.map(({ recipe }, i) => <Reveal key={recipe.name} delay={(i % 3) * 90}><RecipeCard recipe={recipe} onSelect={() => { setSelectedRecipe(recipe); window.scrollTo({ top: 0 }) }} /></Reveal>)}
         </section>
         {!!partials.length && <section className="mx-auto mt-10 max-w-[1280px]" aria-label="Close matches">
           <div className="flex items-center gap-2"><Sparkles className="size-4 text-primary" /><h2 className="font-serif text-xl font-semibold">Close matches</h2></div>
           <p className="mt-1 text-sm text-muted-foreground">Missing just a word or two from your search.</p>
           <div className="mt-4 grid grid-cols-1 gap-x-8 gap-y-5 md:grid-cols-2 2xl:grid-cols-3">
-            {partials.map(({ recipe, missing }) => <RecipeCard key={recipe.name} recipe={recipe} note={`Missing: ${missing.join(', ')}`} onSelect={() => { setSelectedRecipe(recipe); window.scrollTo({ top: 0 }) }} />)}
+            {partials.map(({ recipe, missing }, i) => <Reveal key={recipe.name} delay={(i % 3) * 90}><RecipeCard recipe={recipe} note={`Missing: ${missing.join(', ')}`} onSelect={() => { setSelectedRecipe(recipe); window.scrollTo({ top: 0 }) }} /></Reveal>)}
           </div>
         </section>}
         {!filtered.length && !partials.length && <div className="mx-auto mt-10 max-w-[1280px] rounded-xl border border-border px-6 py-14 text-center"><Search className="mx-auto size-6 text-muted-foreground" /><p className="mt-3 text-sm text-muted-foreground">{category === 'Favorites' && !search && !tag ? 'No favorites yet. Tap the heart on a recipe to save it here.' : 'No recipes found. Try another search or filter.'}</p></div>}
+        </>}
         <footer className="mx-auto mt-12 max-w-[1280px] border-t border-border pt-5 text-center text-xs text-muted-foreground">Good food, no fuss. A little recipe box for your kitchen.</footer>
       </div>
     </div>
