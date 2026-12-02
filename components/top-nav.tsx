@@ -25,7 +25,6 @@ export function TopNav({ category, favCount, onNavigate, current = 'home' }: { c
   }, [])
   const inRecipes = current === 'home' && (recipeMenu.includes(category) || category === 'Techniques & Skills')
   const link = (active: boolean) => `rounded-full px-3 py-2 text-sm font-semibold transition ${active ? 'text-primary' : 'text-foreground hover:text-primary'}`
-  const soon = 'inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-muted-foreground'
   const go = (item: string) => { onNavigate(item); setOpen(false); setMobile(false) }
   const menuItem = (item: string, extra = '') => {
     const Icon = categoryIcon[item] || Utensils
@@ -50,7 +49,6 @@ export function TopNav({ category, favCount, onNavigate, current = 'home' }: { c
         <a href={withBase('/plan/')} aria-current={current === 'plan' ? 'page' : undefined} className={link(current === 'plan')}>Meal Plan</a>
         <a href={withBase('/cook/')} aria-current={current === 'cook' ? 'page' : undefined} className={link(current === 'cook')}>Cook</a>
         <a href={withBase('/pantry/')} aria-current={current === 'pantry' ? 'page' : undefined} className={link(current === 'pantry')}>Pantry</a>
-        <span className={soon} title="Coming soon">Pantry<span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary">Soon</span></span>
       </div>
       <div className="flex items-center gap-2">
         <button onClick={() => go('Favorites')} aria-label={`Favorites${favCount ? `, ${favCount} saved` : ''}`} className={`flex h-10 items-center gap-1.5 rounded-full border px-3 text-sm font-semibold transition ${category === 'Favorites' ? 'border-primary bg-accent text-primary' : 'border-border text-foreground hover:border-primary hover:text-primary'}`}><Heart className={`size-4 ${category === 'Favorites' ? 'fill-primary' : ''}`} />{favCount > 0 && <span>{favCount}</span>}</button>
@@ -65,7 +63,6 @@ export function TopNav({ category, favCount, onNavigate, current = 'home' }: { c
       <a href={withBase('/plan/')} className={`block rounded-xl px-3 py-2.5 text-sm font-semibold ${current === 'plan' ? 'text-primary' : 'text-foreground'}`}>Meal Plan</a>
       <a href={withBase('/cook/')} className={`block rounded-xl px-3 py-2.5 text-sm font-semibold ${current === 'cook' ? 'text-primary' : 'text-foreground'}`}>Cook</a>
       <a href={withBase('/pantry/')} className={`block rounded-xl px-3 py-2.5 text-sm font-semibold ${current === 'pantry' ? 'text-primary' : 'text-foreground'}`}>Pantry</a>
-      <p className="px-3 py-2.5 text-sm font-semibold text-muted-foreground">Pantry <span className="ml-1 rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold uppercase text-primary">Soon</span></p>
     </div>}
   </nav>
 }
