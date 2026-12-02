@@ -4854,5 +4854,140 @@
       "Store out of direct sunlight to preserve scent.",
       "In a hot car, scent may fade faster in direct sun."
     ]
+  },
+  {
+    "name": "Instant Pot Turkey, Broccoli & Carrot Soup",
+    "slug": "instant-pot-turkey-broccoli-and-carrot-soup",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "30 min",
+    "servings": 6,
+    "yield": "6 bowls",
+    "times": [
+      {
+        "label": "Total",
+        "value": "About 30 min"
+      }
+    ],
+    "tags": [
+      "Instant Pot",
+      "Quick"
+    ],
+    "tagline": "A cozy Instant Pot soup that turns leftover turkey into dinner in about 30 minutes.",
+    "notes": "Written for leftover cooked turkey leg meat. If you are using cooked rice instead of uncooked, skip the pressure-cooking step for it and stir it in with the turkey and broccoli at the end.",
+    "photo": "",
+    "ingredients": [
+      {
+        "amount": "2–3 cups",
+        "name": "leftover cooked turkey leg meat, shredded"
+      },
+      {
+        "amount": "1–2 cups",
+        "name": "broccoli florets"
+      },
+      {
+        "amount": "2",
+        "name": "carrots, sliced"
+      },
+      {
+        "amount": "2 stalks",
+        "name": "celery, chopped (if you have it)"
+      },
+      {
+        "amount": "½",
+        "name": "onion, diced (optional)"
+      },
+      {
+        "amount": "¾ cup",
+        "name": "uncooked white rice (or 1 cup cooked rice)"
+      },
+      {
+        "amount": "6 cups",
+        "name": "chicken or turkey broth"
+      },
+      {
+        "amount": "2 cloves",
+        "name": "garlic, minced"
+      },
+      {
+        "amount": "1 tbsp",
+        "name": "olive oil or butter"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "Italian seasoning"
+      },
+      {
+        "amount": "½ tsp",
+        "name": "dried thyme"
+      },
+      {
+        "amount": "",
+        "name": "Salt and black pepper, to taste"
+      },
+      {
+        "amount": "1",
+        "name": "bay leaf (optional)"
+      },
+      {
+        "amount": "",
+        "name": "Fresh parsley (optional)"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Sauté the vegetables",
+        "text": "Set the Instant Pot to Sauté and add the butter or olive oil. Add the onion, carrots, celery and garlic and cook for 2–3 minutes."
+      },
+      {
+        "title": "Add the broth and rice",
+        "text": "Add the broth, uncooked rice, Italian seasoning, thyme, bay leaf and black pepper. Stir everything together."
+      },
+      {
+        "title": "Pressure cook",
+        "text": "Close the lid with the valve on Sealing. Pressure cook on High for 4 minutes, then let it release naturally for 10 minutes before carefully releasing the rest of the pressure."
+      },
+      {
+        "title": "Add the turkey and broccoli",
+        "text": "Your turkey is already cooked, so it goes in at the end. Shred or chop the meat, then stir it in with the broccoli. Select Sauté and simmer uncovered for 4–5 minutes, until the broccoli is tender and the turkey is heated through.",
+        "callout": {
+          "label": "Why now?",
+          "text": "Cooked turkey only needs to warm through. Adding it at the end keeps the meat tender and the broccoli bright instead of mushy."
+        }
+      },
+      {
+        "title": "Finish and serve",
+        "text": "Taste and adjust the salt and pepper. Remove the bay leaf. Top with fresh parsley if you have it, and add a squeeze of lemon juice."
+      }
+    ],
+    "card": [
+      {
+        "title": "Sauté the vegetables",
+        "text": "Set the Instant Pot to Sauté and add the butter or olive oil. Add the onion, carrots, celery and garlic and cook for 2–3 minutes."
+      },
+      {
+        "title": "Add the broth and rice",
+        "text": "Add the broth, uncooked rice, Italian seasoning, thyme, bay leaf and black pepper. Stir everything together."
+      },
+      {
+        "title": "Pressure cook",
+        "text": "Close the lid with the valve on Sealing. Pressure cook on High for 4 minutes, then let it release naturally for 10 minutes before carefully releasing the rest of the pressure."
+      },
+      {
+        "title": "Add the turkey and broccoli",
+        "text": "Your turkey is already cooked, so it goes in at the end. Shred or chop the meat, then stir it in with the broccoli. Select Sauté and simmer uncovered for 4–5 minutes, until the broccoli is tender and the turkey is heated through."
+      },
+      {
+        "title": "Finish and serve",
+        "text": "Taste and adjust the salt and pepper. Remove the bay leaf. Top with fresh parsley if you have it, and add a squeeze of lemon juice."
+      }
+    ],
+    "closing": "Serve hot, with a squeeze of lemon.",
+    "tips": [
+      "Want it thicker? Mash a few pieces of cooked rice into the broth.",
+      "Want more vegetables? Add extra carrots and broccoli.",
+      "Want a richer broth? Stir in 1–2 tablespoons of butter at the end.",
+      "Using cooked rice? Don't pressure cook it. Add it with the turkey and broccoli at the end."
+    ]
   }
 ]
