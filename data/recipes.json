@@ -4989,5 +4989,141 @@
       "Want a richer broth? Stir in 1–2 tablespoons of butter at the end.",
       "Using cooked rice? Don't pressure cook it. Add it with the turkey and broccoli at the end."
     ]
+  },
+  {
+    "name": "One-Gallon Honey Mead",
+    "slug": "one-gallon-honey-mead",
+    "category": "Beverages",
+    "difficulty": "Medium",
+    "time": "45 min hands-on",
+    "servings": 5,
+    "yield": "1 gallon (about 5 bottles)",
+    "times": [
+      {
+        "label": "Hands-on",
+        "value": "About 45 min"
+      },
+      {
+        "label": "Ferment",
+        "value": "A few weeks"
+      }
+    ],
+    "tags": [
+      "Brewing",
+      "One gallon"
+    ],
+    "tagline": "A simple one-gallon mead made with honey, juice and Red Star Premier Cuvée.",
+    "notes": "Use 100% juice with no sorbate or benzoate, or the yeast will not ferment. With apple juice this becomes a cyser.",
+    "photo": "",
+    "ingredients": [
+      {
+        "amount": "64 oz",
+        "name": "juice (100% juice, no sorbate or benzoate)"
+      },
+      {
+        "amount": "16 oz",
+        "name": "warm water, for dissolving the honey"
+      },
+      {
+        "amount": "8–12 oz",
+        "name": "water, to top off to 1 gallon"
+      },
+      {
+        "amount": "3 lbs",
+        "name": "honey"
+      },
+      {
+        "amount": "1 packet",
+        "name": "Red Star Premier Cuvée yeast"
+      },
+      {
+        "amount": "½ tsp",
+        "name": "yeast energizer, split into two doses"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Sanitize everything",
+        "text": "Sanitize your jug, airlock, and anything that will touch the must."
+      },
+      {
+        "title": "Dissolve the honey",
+        "text": "Warm 16 oz of water to about 100°F and dissolve the 3 lbs of honey, stirring until there are no streaks. It will be thick, so give it a few minutes.",
+        "callout": {
+          "label": "Why warm water?",
+          "text": "Honey dissolves much faster in warm water than cold, and you avoid scorching it or heating it more than you need to."
+        }
+      },
+      {
+        "title": "Combine and fill",
+        "text": "Combine the honey water with the 64 oz of juice. Pour into the jug and top off with water to the gallon mark, leaving 2–3 inches of headspace. That is usually 8–12 oz."
+      },
+      {
+        "title": "Cool and check gravity",
+        "text": "Let it cool to room temperature, then check the gravity. Expect about 1.120–1.130."
+      },
+      {
+        "title": "Rehydrate and pitch the yeast",
+        "text": "Rehydrate the yeast in ¼ cup of 105°F water for 15–20 minutes. Pitch the yeast, add ¼ tsp of the yeast energizer, and swirl to aerate.",
+        "callout": {
+          "label": "Why rehydrate?",
+          "text": "Rehydrating wakes the yeast up gently, so more of it survives the sugary must and the ferment starts strong."
+        }
+      },
+      {
+        "title": "Ferment",
+        "text": "Put the airlock on and keep it somewhere steady at 65–75°F."
+      },
+      {
+        "title": "Add the second energizer dose",
+        "text": "On day 2–3, add the other ¼ tsp of energizer, dissolved in a little must and stirred in slowly."
+      },
+      {
+        "title": "Wait for it to finish",
+        "text": "Ferment until the airlock stops for 2–3 days and two gravity readings a few days apart match."
+      },
+      {
+        "title": "Rack and bottle",
+        "text": "Rack, stabilize if you are back-sweetening, then bottle or age."
+      }
+    ],
+    "card": [
+      {
+        "title": "Sanitize everything",
+        "text": "Sanitize your jug, airlock, and anything that will touch the must."
+      },
+      {
+        "title": "Dissolve the honey",
+        "text": "Warm 16 oz of water to about 100°F and dissolve the 3 lbs of honey, stirring until there are no streaks. It will be thick, so give it a few minutes."
+      },
+      {
+        "title": "Combine and fill",
+        "text": "Combine the honey water with the 64 oz of juice. Pour into the jug and top off with water to the gallon mark, leaving 2–3 inches of headspace. That is usually 8–12 oz."
+      },
+      {
+        "title": "Cool and check gravity",
+        "text": "Let it cool to room temperature, then check the gravity. Expect about 1.120–1.130."
+      },
+      {
+        "title": "Rehydrate and pitch the yeast",
+        "text": "Rehydrate the yeast in ¼ cup of 105°F water for 15–20 minutes. Pitch the yeast, add ¼ tsp of the yeast energizer, and swirl to aerate."
+      },
+      {
+        "title": "Ferment",
+        "text": "Put the airlock on and keep it somewhere steady at 65–75°F."
+      },
+      {
+        "title": "Add the second energizer dose",
+        "text": "On day 2–3, add the other ¼ tsp of energizer, dissolved in a little must and stirred in slowly."
+      },
+      {
+        "title": "Wait for it to finish",
+        "text": "Ferment until the airlock stops for 2–3 days and two gravity readings a few days apart match."
+      },
+      {
+        "title": "Rack and bottle",
+        "text": "Rack, stabilize if you are back-sweetening, then bottle or age."
+      }
+    ]
   }
 ]
