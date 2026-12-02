@@ -5,6 +5,7 @@ import { Camera, Mic, Plus, ScanBarcode, Square, Trash2 } from 'lucide-react'
 import { useHub } from '@/lib/use-hub'
 import { shrinkPhoto, startRecording } from '@/lib/capture'
 import { HubShell, Sheet, useToast } from '@/components/hub/common'
+import { QtyField } from '@/components/hub/qty-field'
 import { BarcodeScanner, rememberBarcode, type Scanned } from '@/components/hub/barcode-scanner'
 
 type P = { id: number; name: string; qty: string; location: string; note: string; by: string }
@@ -109,19 +110,19 @@ export function PantryPage() {
 
     {scan && <BarcodeScanner onResult={onScanned} onClose={() => setScan(false)} />}
     {draft && <Sheet title="Add to the pantry?" subtitle={draft.heard ? `Heard: "${draft.heard}"` : 'Check and fix anything that looks off.'} onClose={() => setDraft(null)}>
-      <ul className="min-h-0 flex-1 space-y-2 overflow-y-auto px-5 pb-3">{draft.rows.map((r, i) => {
+      <ul className="min-h-0 flex-1 space-y-3 overflow-y-auto px-5 pb-3">{draft.rows.map((r, i) => {
         const set = (p: Partial<Draft>) => setDraft({ ...draft, rows: draft.rows.map((x, j) => (j === i ? { ...x, ...p } : x)) })
-        return <li key={i} className="flex items-center gap-2"><input type="checkbox" checked={r.on} onChange={e => set({ on: e.target.checked })} aria-label={`Include ${r.name}`} className="size-5 shrink-0 accent-[#993c1d]" />
-          <input value={r.name} onChange={e => set({ name: e.target.value })} aria-label="Item" className="h-11 min-w-0 flex-1 rounded-lg border border-border bg-background px-3 text-[15px]" />
-          <input value={r.qty} onChange={e => set({ qty: e.target.value })} aria-label="Amount" placeholder="amt" className="h-11 w-20 rounded-lg border border-border bg-background px-2 text-[15px]" />
-          <select value={r.location} onChange={e => set({ location: e.target.value })} aria-label="Where" className="h-11 w-[5.5rem] rounded-lg border border-border bg-background px-1 text-sm">{PLACES.map(p => <option key={p}>{p}</option>)}</select></li>
+        return <li key={i} className="space-y-2 rounded-xl border border-border p-2.5"><div className="flex items-center gap-2"><input type="checkbox" checked={r.on} onChange={e => set({ on: e.target.checked })} aria-label={`Include ${r.name}`} className="size-5 shrink-0 accent-[#993c1d]" />
+          <input value={r.name} onChange={e => set({ name: e.target.value })} aria-label="Item" className="h-11 min-w-0 flex-1 rounded-lg border border-border bg-background px-3 text-[15px]" /></div>
+          <div className="flex gap-2 pl-7"><div className="min-w-0 flex-1"><QtyField value={r.qty} onChange={q => set({ qty: q })} /></div>
+          <select value={r.location} onChange={e => set({ location: e.target.value })} aria-label="Where" className="h-11 w-24 shrink-0 rounded-lg border border-border bg-background px-1 text-sm">{PLACES.map(p => <option key={p}>{p}</option>)}</select></div></li>
       })}</ul>
       <div className="px-5 pb-6 pt-2"><button onClick={save} className="h-12 w-full rounded-xl rounded-br-3xl bg-primary text-sm font-bold uppercase tracking-wider text-primary-foreground">Add {draft.rows.filter(r => r.on).length} to pantry</button></div>
     </Sheet>}
 
     {edit && state && <Sheet title={edit.name} subtitle={edit.by ? `Added by ${edit.by}` : undefined} onClose={() => setEdit(null)}>
       <div className="space-y-3 overflow-y-auto px-5 pb-6">
-        <label className="block text-xs font-bold uppercase tracking-wider text-muted-foreground">Amount<input defaultValue={edit.qty} onBlur={e => { if (e.target.value !== edit.qty) patch(edit.id, { qty: e.target.value }) }} className="mt-1 h-12 w-full rounded-xl border border-border bg-background px-4 text-base normal-case tracking-normal text-foreground" /></label>
+        <div><p className="mb-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">Amount</p><QtyField value={edit.qty} onCommit={v => { if (v !== edit.qty) { patch(edit.id, { qty: v }); setEdit({ ...edit, qty: v }) } }} /></div>
         <label className="block text-xs font-bold uppercase tracking-wider text-muted-foreground">Note<input defaultValue={edit.note} onBlur={e => { if (e.target.value !== edit.note) patch(edit.id, { note: e.target.value }) }} className="mt-1 h-12 w-full rounded-xl border border-border bg-background px-4 text-base normal-case tracking-normal text-foreground" /></label>
         <div><p className="mb-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">Where</p><div className="flex gap-2">{PLACES.map(p => <button key={p} onClick={() => { patch(edit.id, { location: p }); setEdit({ ...edit, location: p }) }} className={`h-10 flex-1 rounded-full text-sm font-bold ${edit.location === p ? 'bg-primary text-primary-foreground' : 'border border-border'}`}>{p}</button>)}</div></div>
         <div><p className="mb-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">We're out. Add to a list</p><div className="flex flex-wrap gap-2">{state.stores.map(s => <button key={s.id} onClick={() => { actions.addItems(s.id, [{ name: edit.name, qty: '' }]); remove(edit.id); say(`Moved to ${s.name}`); setEdit(null) }} className="h-10 rounded-full border border-border px-4 text-sm font-bold">{s.name}</button>)}</div></div>
