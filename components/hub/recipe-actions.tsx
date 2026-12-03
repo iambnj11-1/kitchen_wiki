@@ -6,13 +6,14 @@ import type { Recipe } from '@/lib/recipes'
 import { SLOTS, addDays, dkey, fmtDay, type Slot } from '@/lib/hub-shared'
 import { useHub, type HubState } from '@/lib/use-hub'
 import { Sheet, useToast } from '@/components/hub/common'
+import { IS_MEMBERS } from '@/lib/app-links'
 import { Pick } from '@/components/hub/list-screen'
 
 const btn = 'flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-bold text-primary hover:border-primary/50'
 
-/** "Add to list" and "Add to plan" for one recipe. Renders nothing on the public site, where there is no members area. */
+/** "Add to list" and "Add to plan" for one recipe. On the public site it works on the sample demo data, saved only in the visitor's tab. */
 export function RecipeActions({ recipe }: { recipe: Recipe }) {
-  const { state, status, actions } = useHub()
+  const { state, status, actions } = useHub(!IS_MEMBERS)
   const { say, node } = useToast()
   const [sheet, setSheet] = useState<null | 'list' | 'plan'>(null)
   if (status !== 'ready' || !state) return null
