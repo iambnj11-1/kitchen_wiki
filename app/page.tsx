@@ -231,6 +231,27 @@ export default function Page() {
   const [tag, setTag] = useState('')
   const [showAllTags, setShowAllTags] = useState(false)
   const [showAll, setShowAll] = useState(false)
+  // Keep the filters in the address so a refresh (or a shared link) stays on the same page instead of going home.
+  const [urlReady, setUrlReady] = useState(false)
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search)
+    const c = q.get('c')
+    if (c && (c === 'Favorites' || recipes.some(r => r.category === c))) setCategory(c)
+    setTag(q.get('t') ?? '')
+    setSearch(q.get('q') ?? '')
+    setShowAll(q.get('all') === '1')
+    setUrlReady(true)
+  }, [])
+  useEffect(() => {
+    if (!urlReady) return
+    const q = new URLSearchParams()
+    if (category !== 'All recipes') q.set('c', category)
+    if (tag) q.set('t', tag)
+    if (search) q.set('q', search)
+    if (showAll) q.set('all', '1')
+    const qs = q.toString()
+    window.history.replaceState(window.history.state, '', window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash)
+  }, [urlReady, category, tag, search, showAll])
   const heroRef = useRef<HTMLElement>(null)
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return

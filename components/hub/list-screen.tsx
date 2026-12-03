@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Check, ChefHat, ChevronDown, Minus, Plus, Search, ShoppingCart, Trash2, UtensilsCrossed, X } from 'lucide-react'
 import { recipes, type Recipe } from '@/lib/recipes'
 import { AISLES, cap, isDupe, norm, scaleAmount, type Item, type Store } from '@/lib/hub-shared'
@@ -14,7 +14,9 @@ const quickTags = ['Instant Pot', 'Oven', 'Quick', 'Kid-Friendly', 'Make-Ahead']
 export function ListScreen({ demo = false }: { demo?: boolean }) {
   const { state, status, pending, error, actions } = useHub(demo)
   const { say, node } = useToast()
-  const [sel, setSel] = useState<number | null>(null)
+  const [sel, setSelState] = useState<number | null>(null)
+  const setSel = (id: number) => { setSelState(id); try { localStorage.setItem('kw-list-sel', String(id)) } catch { /* ignore */ } }
+  useEffect(() => { try { const v = Number(localStorage.getItem('kw-list-sel')); if (v) setSelState(v) } catch { /* ignore */ } }, [])
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})
   const [showChecked, setShowChecked] = useState(false)
   const [text, setText] = useState('')
