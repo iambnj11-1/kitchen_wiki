@@ -76,15 +76,24 @@ async function cook(req: Request, env: Env, db: D1Database): Promise<Response> {
 
 // ---------- Pantry ----------
 const LOCATIONS = ['Fridge', 'Freezer', 'Pantry', 'Other'] as const
-type PantryRow = { id: number; name: string; qty: string; location: string; note: string; added_by: string }
+type PantryRow = { id: number; name: string; qty: string; location: string; note: string; added_by: string; staple: number; out: number }
 
 /** The pantry as short text for the cooks. Kept outside the cached prompt block because it changes. */
 async function pantryDigest(db: D1Database): Promise<string> {
-  const rows = (await db.prepare('SELECT name, qty, location FROM pantry ORDER BY location, name LIMIT 400').all()).results as { name: string; qty: string; location: string }[]
+  const rows = (await db.prepare('SELECT name, qty, location, staple, out FROM pantry ORDER BY location, name LIMIT 400').all()).results as { name: string; qty: string; location: string; staple: number; out: number }[]
   if (!rows.length) return 'PANTRY: (nothing tracked yet)'
   const by: Record<string, string[]> = {}
-  for (const r of rows) (by[r.location] ??= []).push(r.qty ? `${r.name} (${r.qty})` : r.name)
-  return 'PANTRY (what the family has right now):\n' + Object.entries(by).map(([k, v]) => `${k}: ${v.join('; ')}`).join('\n')
+  const staples: string[] = []
+  const out: string[] = []
+  for (const r of rows) {
+    if (r.staple && r.out) out.push(r.name)
+    else if (r.staple) staples.push(r.name)
+    else (by[r.location] ??= []).push(r.qty ? `${r.name} (${r.qty})` : r.name)
+  }
+  const lines = Object.entries(by).map(([k, v]) => `${k}: ${v.join('; ')}`)
+  if (staples.length) lines.push(`STAPLES (always on hand, never put these on the shopping line): ${staples.join('; ')}`)
+  if (out.length) lines.push(`OUT OF (staples that ran out: do not assume they have these, and put them on the shopping line if the meal needs them): ${out.join('; ')}`)
+  return 'PANTRY (what the family has right now):\n' + lines.join('\n')
 }
 
 const bytesToB64 = (buf: ArrayBuffer) => {
@@ -93,8 +102,8 @@ const bytesToB64 = (buf: ArrayBuffer) => {
   return btoa(s)
 }
 
-const PARSE_SYSTEM = `You turn what a family says, types, or photographs into a clean list of food items for their kitchen pantry. Reply with JSON only, no other text, in exactly this shape: {"items":[{"name":"black beans","qty":"2 cans","location":"Pantry"}]}.
-Rules: name is short and singular-friendly (no brand unless it matters), qty is what they have, like "2 cans", "1 dozen", "about half a bag", or "" if unknown. location is one of Fridge, Freezer, Pantry, Other: refrigerated and fresh produce go in Fridge, frozen things in Freezer, dry goods, cans, spices and oils in Pantry. Combine duplicates. Skip anything that is not food or drink.
+const PARSE_SYSTEM = `You turn what a family says, types, or photographs into a clean list of food items for their kitchen pantry. Reply with JSON only, no other text, in exactly this shape: {"items":[{"name":"black beans","qty":"2 cans","location":"Pantry","staple":false}]}.
+Rules: name is short and singular-friendly (no brand unless it matters), qty is what they have, like "2 cans", "1 dozen", "about half a bag", or "" if unknown. location is one of Fridge, Freezer, Pantry, Other: refrigerated and fresh produce go in Fridge, frozen things in Freezer, dry goods, cans, spices and oils in Pantry. Combine duplicates. Skip anything that is not food or drink. Add "staple":true for everyday basics a kitchen always keeps (salt, pepper, cooking oil, sugar, flour, butter, common dried spices and seasonings, vinegar, soy sauce), otherwise "staple":false.
 For a receipt: expand store abbreviations into plain food names, ignore prices, tax, totals, bags, coupons and non-food lines. For a photo of a fridge, shelf or groceries: list what you can clearly see and leave out anything you cannot read or identify. If nothing usable is there, return {"items":[]}.`
 
 async function parsePantry(req: Request, env: Env, db: D1Database): Promise<Response> {
@@ -141,10 +150,10 @@ async function parsePantry(req: Request, env: Env, db: D1Database): Promise<Resp
   if (!res.ok) return bad(res.status === 429 ? 'The assistant is busy. Try again in a minute.' : 'The assistant had a problem. Try again.', 502)
   const out = (await res.json()) as { content?: { type: string; text?: string }[] }
   const raw = (out.content ?? []).filter(c => c.type === 'text').map(c => c.text ?? '').join('')
-  let items: { name: string; qty: string; location: string }[] = []
+  let items: { name: string; qty: string; location: string; staple: boolean }[] = []
   try {
     const parsed = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1)) as { items?: Record<string, unknown>[] }
-    items = (parsed.items ?? []).slice(0, 60).map(i => ({ name: str(i.name, 120), qty: str(i.qty, 60), location: (LOCATIONS as readonly string[]).includes(str(i.location, 20)) ? str(i.location, 20) : 'Pantry' })).filter(i => i.name)
+    items = (parsed.items ?? []).slice(0, 60).map(i => ({ name: str(i.name, 120), qty: str(i.qty, 60), location: (LOCATIONS as readonly string[]).includes(str(i.location, 20)) ? str(i.location, 20) : 'Pantry', staple: i.staple === true })).filter(i => i.name)
   } catch { return bad("Couldn't make sense of that. Try again.", 502) }
   return json({ items, heard })
 }
@@ -330,8 +339,8 @@ export default {
     }
 
     if (path === 'pantry' && method === 'GET') {
-      const rows = await db.prepare('SELECT id, name, qty, location, note, added_by FROM pantry ORDER BY name COLLATE NOCASE').all()
-      return json({ items: (rows.results as PantryRow[]).map(r => ({ id: r.id, name: r.name, qty: r.qty, location: r.location, note: r.note, by: r.added_by })) })
+      const rows = await db.prepare('SELECT id, name, qty, location, note, added_by, staple, out FROM pantry ORDER BY name COLLATE NOCASE').all()
+      return json({ items: (rows.results as PantryRow[]).map(r => ({ id: r.id, name: r.name, qty: r.qty, location: r.location, note: r.note, by: r.added_by, staple: !!r.staple, out: !!r.out })) })
     }
     if (path === 'pantry/parse' && method === 'POST') return parsePantry(req, env, db)
     if (path === 'pantry' && method === 'POST') {
@@ -344,7 +353,7 @@ export default {
         const name = str(r.name, 120)
         if (!name) return bad('Item needs a name')
         const loc = (LOCATIONS as readonly string[]).includes(str(r.location, 20)) ? str(r.location, 20) : 'Pantry'
-        stmts.push(db.prepare('INSERT INTO pantry (name, qty, location, note, added_by, created_at) VALUES (?, ?, ?, ?, ?, ?)').bind(name, str(r.qty, 60), loc, str(r.note, 200), email, now))
+        stmts.push(db.prepare('INSERT INTO pantry (name, qty, location, note, added_by, created_at, staple) VALUES (?, ?, ?, ?, ?, ?, ?)').bind(name, str(r.qty, 60), loc, str(r.note, 200), email, now, r.staple === true ? 1 : 0))
       }
       stmts.push(bump(db))
       await db.batch(stmts)
@@ -359,6 +368,8 @@ export default {
       if (typeof b.name === 'string' && str(b.name, 120)) stmts.push(db.prepare('UPDATE pantry SET name = ? WHERE id = ?').bind(str(b.name, 120), id))
       if (typeof b.qty === 'string') stmts.push(db.prepare('UPDATE pantry SET qty = ? WHERE id = ?').bind(str(b.qty, 60), id))
       if (typeof b.note === 'string') stmts.push(db.prepare('UPDATE pantry SET note = ? WHERE id = ?').bind(str(b.note, 200), id))
+      if (typeof b.staple === 'boolean') stmts.push(db.prepare('UPDATE pantry SET staple = ?, out = 0 WHERE id = ?').bind(b.staple ? 1 : 0, id))
+      if (typeof b.out === 'boolean') stmts.push(db.prepare('UPDATE pantry SET out = ? WHERE id = ?').bind(b.out ? 1 : 0, id))
       if (typeof b.location === 'string') {
         if (!(LOCATIONS as readonly string[]).includes(b.location)) return bad('Unknown place')
         stmts.push(db.prepare('UPDATE pantry SET location = ? WHERE id = ?').bind(b.location, id))

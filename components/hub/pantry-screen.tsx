@@ -8,8 +8,8 @@ import { HubShell, Sheet, useToast } from '@/components/hub/common'
 import { QtyField } from '@/components/hub/qty-field'
 import { BarcodeScanner, rememberBarcode, type Scanned } from '@/components/hub/barcode-scanner'
 
-type P = { id: number; name: string; qty: string; location: string; note: string; by: string }
-type Draft = { name: string; qty: string; location: string; on: boolean; code?: string }
+type P = { id: number; name: string; qty: string; location: string; note: string; by: string; staple: boolean; out: boolean }
+type Draft = { name: string; qty: string; location: string; on: boolean; staple?: boolean; code?: string }
 const PLACES = ['Fridge', 'Freezer', 'Pantry', 'Other']
 
 async function api(path: string, init?: RequestInit) {
@@ -76,10 +76,12 @@ export function PantryPage() {
       say(`Added ${rows.length} to the pantry`); setDraft(null); load()
     } catch (e) { setErr(e instanceof Error ? e.message : 'Could not save.') }
   }
-  const patch = async (id: number, b: Record<string, string>) => { try { await api(`pantry/${id}`, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }); load() } catch (e) { setErr(e instanceof Error ? e.message : 'Could not save.') } }
+  const patch = async (id: number, b: Record<string, string | boolean>) => { try { await api(`pantry/${id}`, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }); load() } catch (e) { setErr(e instanceof Error ? e.message : 'Could not save.') } }
   const remove = async (id: number) => { try { await api(`pantry/${id}`, { method: 'DELETE' }); load() } catch (e) { setErr(e instanceof Error ? e.message : 'Could not remove.') } }
 
-  const groups = useMemo(() => PLACES.map(p => [p, (items ?? []).filter(i => i.location === p)] as const).filter(([, v]) => v.length), [items])
+  const groups = useMemo(() => PLACES.map(p => [p, (items ?? []).filter(i => !i.staple && i.location === p)] as const).filter(([, v]) => v.length), [items])
+  const staples = useMemo(() => (items ?? []).filter(i => i.staple && !i.out), [items])
+  const outStaples = useMemo(() => (items ?? []).filter(i => i.staple && i.out), [items])
 
   return <HubShell current="pantry" status={status} pending={pending} error={error} hasData={!!state}>
     <div className="mx-auto max-w-xl px-4 pb-10 pt-4">
@@ -105,6 +107,14 @@ export function PantryPage() {
         <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">{place} · {list.length}</h2>
         <ul className="divide-y divide-border rounded-2xl border border-border bg-card">{list.map(i => <li key={i.id}><button onClick={() => setEdit(i)} className="flex min-h-12 w-full items-center justify-between gap-3 px-4 py-2.5 text-left"><span className="min-w-0"><span className="block truncate text-[15px] font-semibold">{i.name}</span>{i.note && <span className="block truncate text-xs italic text-muted-foreground">{i.note}</span>}</span>{i.qty && <span className="shrink-0 text-sm text-muted-foreground">{i.qty}</span>}</button></li>)}</ul>
       </section>)}
+      {outStaples.length > 0 && <section className="mt-6">
+        <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-primary">Out of · {outStaples.length}</h2>
+        <ul className="divide-y divide-border rounded-2xl border border-primary/40 bg-accent/40">{outStaples.map(i => <li key={i.id} className="flex min-h-12 items-center justify-between gap-3 px-4 py-2"><span className="truncate text-[15px] font-semibold">{i.name}</span><button onClick={() => patch(i.id, { out: false })} className="h-9 shrink-0 rounded-full bg-primary px-4 text-xs font-bold uppercase tracking-wider text-primary-foreground">Got it</button></li>)}</ul>
+      </section>}
+      {staples.length > 0 && <section className="mt-6">
+        <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">Staples · {staples.length}</h2>
+        <ul className="divide-y divide-border rounded-2xl border border-border bg-card">{staples.map(i => <li key={i.id}><button onClick={() => setEdit(i)} className="flex min-h-12 w-full items-center justify-between gap-3 px-4 py-2.5 text-left"><span className="truncate text-[15px] font-semibold">{i.name}</span><span className="shrink-0 text-xs font-bold text-muted-foreground">Always have</span></button></li>)}</ul>
+      </section>}
       <p className="mt-10 text-center text-xs text-muted-foreground"><a href="/api/backup" download className="font-semibold underline underline-offset-2">Download a backup</a> of the lists, meal plan and pantry.</p>
     </div>
 
@@ -115,7 +125,8 @@ export function PantryPage() {
         return <li key={i} className="space-y-2 rounded-xl border border-border p-2.5"><div className="flex items-center gap-2"><input type="checkbox" checked={r.on} onChange={e => set({ on: e.target.checked })} aria-label={`Include ${r.name}`} className="size-5 shrink-0 accent-[#993c1d]" />
           <input value={r.name} onChange={e => set({ name: e.target.value })} aria-label="Item" className="h-11 min-w-0 flex-1 rounded-lg border border-border bg-background px-3 text-[15px]" /></div>
           <div className="flex gap-2 pl-7"><div className="min-w-0 flex-1"><QtyField value={r.qty} onChange={q => set({ qty: q })} /></div>
-          <select value={r.location} onChange={e => set({ location: e.target.value })} aria-label="Where" className="h-11 w-24 shrink-0 rounded-lg border border-border bg-background px-1 text-sm">{PLACES.map(p => <option key={p}>{p}</option>)}</select></div></li>
+          <select value={r.location} onChange={e => set({ location: e.target.value })} aria-label="Where" className="h-11 w-24 shrink-0 rounded-lg border border-border bg-background px-1 text-sm">{PLACES.map(p => <option key={p}>{p}</option>)}</select></div>
+          <label className="flex items-center gap-2 pl-7 text-xs font-semibold text-muted-foreground"><input type="checkbox" checked={!!r.staple} onChange={e => set({ staple: e.target.checked })} className="size-4 accent-[#993c1d]" />Staple, always keep on hand</label></li>
       })}</ul>
       <div className="px-5 pb-6 pt-2"><button onClick={save} className="h-12 w-full rounded-xl rounded-br-3xl bg-primary text-sm font-bold uppercase tracking-wider text-primary-foreground">Add {draft.rows.filter(r => r.on).length} to pantry</button></div>
     </Sheet>}
@@ -125,7 +136,8 @@ export function PantryPage() {
         <div><p className="mb-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">Amount</p><QtyField value={edit.qty} onCommit={v => { if (v !== edit.qty) { patch(edit.id, { qty: v }); setEdit({ ...edit, qty: v }) } }} /></div>
         <label className="block text-xs font-bold uppercase tracking-wider text-muted-foreground">Note<input defaultValue={edit.note} onBlur={e => { if (e.target.value !== edit.note) patch(edit.id, { note: e.target.value }) }} className="mt-1 h-12 w-full rounded-xl border border-border bg-background px-4 text-base normal-case tracking-normal text-foreground" /></label>
         <div><p className="mb-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">Where</p><div className="flex gap-2">{PLACES.map(p => <button key={p} onClick={() => { patch(edit.id, { location: p }); setEdit({ ...edit, location: p }) }} className={`h-10 flex-1 rounded-full text-sm font-bold ${edit.location === p ? 'bg-primary text-primary-foreground' : 'border border-border'}`}>{p}</button>)}</div></div>
-        <div><p className="mb-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">We're out. Add to a list</p><div className="flex flex-wrap gap-2">{state.stores.map(s => <button key={s.id} onClick={() => { actions.addItems(s.id, [{ name: edit.name, qty: '' }]); remove(edit.id); say(`Moved to ${s.name}`); setEdit(null) }} className="h-10 rounded-full border border-border px-4 text-sm font-bold">{s.name}</button>)}</div></div>
+        <label className="flex items-center gap-3 text-sm font-semibold"><input type="checkbox" checked={edit.staple} onChange={e => { patch(edit.id, { staple: e.target.checked }); setEdit({ ...edit, staple: e.target.checked, out: false }) }} className="size-5 accent-[#993c1d]" />Staple: always keep on hand</label>
+        <div><p className="mb-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">We're out. Add to a list</p><div className="flex flex-wrap gap-2">{state.stores.map(s => <button key={s.id} onClick={() => { actions.addItems(s.id, [{ name: edit.name, qty: '' }]); if (edit.staple) patch(edit.id, { out: true }); else remove(edit.id); say(`Added to ${s.name}`); setEdit(null) }} className="h-10 rounded-full border border-border px-4 text-sm font-bold">{s.name}</button>)}</div></div>
         <button onClick={() => { remove(edit.id); setEdit(null) }} className="flex h-11 items-center gap-2 text-sm font-bold text-muted-foreground"><Trash2 className="size-4" />Remove from pantry</button>
       </div>
     </Sheet>}
