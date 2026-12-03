@@ -26,8 +26,6 @@ function RecipePhoto({ recipe, className = '' }: { recipe: Recipe; className?: s
   return <img src={withBase(recipe.photo)} alt={`${recipe.name} recipe`} onError={() => setFailed(true)} className={className} />
 }
 
-// The members app (no base path) gets the phone tab bar; the public GitHub Pages copy has no members pages to link to.
-const MEMBERS = !process.env.NEXT_PUBLIC_BASE_PATH
 const isFood = (category: string) => category !== 'Home & Non-Food' && category !== 'Techniques & Skills'
 
 function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
@@ -112,7 +110,7 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
     }
   }
 
-  return <main className={`recipe-page min-h-screen bg-card text-foreground ${MEMBERS ? 'pb-20 md:pb-0' : ''}`}>
+  return <main className={`recipe-page min-h-screen bg-card text-foreground pb-20 md:pb-0`}>
     <div className="min-h-screen">
       <TopNav category={recipe.category} favCount={favCount} onNavigate={onNavigate} />
       <div className="min-w-0 flex-1 bg-card">
@@ -130,7 +128,7 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
             <p className="mx-auto mt-5 max-w-[520px] font-serif text-base italic leading-relaxed text-muted-foreground sm:text-lg">{recipe.tagline ?? recipe.notes}</p>
             <div className="no-print mt-5 flex flex-wrap items-center justify-center gap-3">
               <button onClick={() => toggle(recipe.slug)} className="flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground"><BookmarkCheck className="size-4" />{saved ? 'Recipe saved' : 'Save recipe'}</button>
-              {MEMBERS && <RecipeActions recipe={recipe} />}
+              <RecipeActions recipe={recipe} />
               <button onClick={() => window.print()} aria-label="Print recipe" title="Print recipe" className="flex size-11 items-center justify-center rounded-full border border-border text-foreground transition hover:border-primary hover:text-primary"><Printer className="size-4" /></button>
               <button onClick={copyLink} aria-label={copied ? 'Link copied' : 'Copy recipe link'} title={copied ? 'Link copied' : 'Copy link'} className="flex size-11 items-center justify-center rounded-full border border-border text-foreground transition hover:border-primary hover:text-primary"><Copy className="size-4" /></button>
             </div>
@@ -214,7 +212,7 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
         </div>
       </div>
     </div>
-  {MEMBERS && <BottomNav current="recipes" />}
+  <BottomNav current="recipes" />
   </main>
 }
 
@@ -286,7 +284,7 @@ export default function Page() {
   const changeCategory = (item: string) => { setCategory(item); setTag(''); setShowAll(false); window.scrollTo({ top: 0 }) }
   if (selectedRecipe) return <RecipeDetail recipe={selectedRecipe} onBack={() => setSelectedRecipe(null)} onNavigate={item => { setCategory(item); setTag(''); setShowAll(false); setSelectedRecipe(null) }} />
 
-  return <main className={`min-h-screen bg-card text-foreground ${MEMBERS ? 'pb-20 md:pb-0' : ''}`}>
+  return <main className={`min-h-screen bg-card text-foreground pb-20 md:pb-0`}>
     <div className="min-h-screen">
       <TopNav category={category} favCount={favCount} onNavigate={changeCategory} />
       <div className="min-w-0 flex-1 bg-card px-4 pb-12 pt-6 sm:px-7 md:px-10 lg:px-14">
@@ -330,6 +328,6 @@ export default function Page() {
         <footer className="mx-auto mt-12 max-w-[1280px] border-t border-border pt-5 text-center text-xs text-muted-foreground">Good food, no fuss. A little recipe box for your kitchen.</footer>
       </div>
     </div>
-  {MEMBERS && <BottomNav current="recipes" />}
+  <BottomNav current="recipes" />
   </main>
 }
