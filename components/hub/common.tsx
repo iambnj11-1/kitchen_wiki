@@ -56,12 +56,26 @@ export function useToast() {
   return { say, node }
 }
 
+
+/** Phone tab bar for the members app. Shown on the recipe pages too, so the same tabs are always at your thumb. */
+export function BottomNav({ current }: { current: 'recipes' | 'list' | 'plan' | 'cook' | 'pantry' }) {
+  const tab = (active: boolean) => `flex h-16 flex-col items-center justify-center gap-1 text-xs ${active ? 'font-bold text-primary' : 'font-semibold text-muted-foreground'}`
+  return <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/95 backdrop-blur md:hidden">
+    <div className="mx-auto grid max-w-xl grid-cols-5 pb-[env(safe-area-inset-bottom)]">
+      <a href={withBase('/list/')} aria-current={current === 'list' ? 'page' : undefined} className={tab(current === 'list')}><ShoppingCart className="size-5" />Lists</a>
+      <a href={withBase('/')} aria-current={current === 'recipes' ? 'page' : undefined} className={tab(current === 'recipes')}><Utensils className="size-5" />Recipes</a>
+      <a href={withBase('/plan/')} aria-current={current === 'plan' ? 'page' : undefined} className={tab(current === 'plan')}><Calendar className="size-5" />Meal Plan</a>
+      <a href={withBase('/cook/')} aria-current={current === 'cook' ? 'page' : undefined} className={tab(current === 'cook')}><ChefHat className="size-5" />Cook</a>
+      <a href={withBase('/pantry/')} aria-current={current === 'pantry' ? 'page' : undefined} className={tab(current === 'pantry')}><Refrigerator className="size-5" />Pantry</a>
+    </div>
+  </nav>
+}
+
 const goHome = () => { window.location.href = withBase('/') }
 
 /** Page frame for the members screens: top menu, phone tabs, and the loading / signed-out / offline states. */
 export function HubShell({ current, status, error, hasData, children, demo = false, pending = 0 }: { current: 'list' | 'plan' | 'cook' | 'pantry'; status: HubStatus; error: string; hasData: boolean; children: ReactNode; demo?: boolean; pending?: number }) {
   const { count } = useFavorites()
-  const tab = (active: boolean) => `flex h-16 flex-col items-center justify-center gap-1 text-xs ${active ? 'font-bold text-primary' : 'font-semibold text-muted-foreground'}`
   const message = (title: string, text: string) => <div className="mx-auto mt-16 max-w-sm rounded-2xl border border-border bg-card px-6 py-10 text-center"><p className="font-serif text-lg font-semibold">{title}</p><p className="mt-2 text-sm text-muted-foreground">{text}</p></div>
   return <main className="min-h-screen bg-card pb-36 text-foreground md:pb-16">
     {demo
@@ -75,14 +89,6 @@ export function HubShell({ current, status, error, hasData, children, demo = fal
     {status === 'unavailable' && message('Not available on this site', 'Lists and the meal plan run on the members version of Kitchen Wiki. This copy of the site only has the recipes.')}
     {status === 'offline' && !hasData && message("Can't reach the server", 'Check your connection. This page will keep trying.')}
     {hasData && children}
-    {!demo && <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/95 backdrop-blur md:hidden">
-      <div className="mx-auto grid max-w-xl grid-cols-5">
-        <a href={withBase('/list/')} aria-current={current === 'list' ? 'page' : undefined} className={tab(current === 'list')}><ShoppingCart className="size-5" />Lists</a>
-        <a href={withBase('/')} className={tab(false)}><Utensils className="size-5" />Recipes</a>
-        <a href={withBase('/plan/')} aria-current={current === 'plan' ? 'page' : undefined} className={tab(current === 'plan')}><Calendar className="size-5" />Meal Plan</a>
-        <a href={withBase('/cook/')} aria-current={current === 'cook' ? 'page' : undefined} className={tab(current === 'cook')}><ChefHat className="size-5" />Cook</a>
-        <a href={withBase('/pantry/')} aria-current={current === 'pantry' ? 'page' : undefined} className={tab(current === 'pantry')}><Refrigerator className="size-5" />Pantry</a>
-      </div>
-    </nav>}
+    {!demo && <BottomNav current={current} />}
   </main>
 }

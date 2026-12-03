@@ -5,6 +5,7 @@ import { ArrowLeft, BookOpen, Check, ChefHat, Clock3, Heart, Menu, Search, X, Ut
 import { recipes, categories, tags, withBase, type Ingredient, type Recipe } from '@/lib/recipes'
 import { useFavorites } from '@/lib/favorites'
 import { CookMode } from './cook-mode'
+import { BottomNav } from '@/components/hub/common'
 import { TopNav, categoryIcon, categoryMenuLabel } from '@/components/top-nav'
 import { RecipeActions } from '@/components/hub/recipe-actions'
 import './recipe-print.css'
@@ -25,6 +26,8 @@ function RecipePhoto({ recipe, className = '' }: { recipe: Recipe; className?: s
   return <img src={withBase(recipe.photo)} alt={`${recipe.name} recipe`} onError={() => setFailed(true)} className={className} />
 }
 
+// The members app (no base path) gets the phone tab bar; the public GitHub Pages copy has no members pages to link to.
+const MEMBERS = !process.env.NEXT_PUBLIC_BASE_PATH
 const isFood = (category: string) => category !== 'Home & Non-Food' && category !== 'Techniques & Skills'
 
 function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
@@ -109,7 +112,7 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
     }
   }
 
-  return <main className="recipe-page min-h-screen bg-card text-foreground">
+  return <main className={`recipe-page min-h-screen bg-card text-foreground ${MEMBERS ? 'pb-20 md:pb-0' : ''}`}>
     <div className="min-h-screen">
       <TopNav category={recipe.category} favCount={favCount} onNavigate={onNavigate} />
       <div className="min-w-0 flex-1 bg-card">
@@ -211,6 +214,7 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
         </div>
       </div>
     </div>
+  {MEMBERS && <BottomNav current="recipes" />}
   </main>
 }
 
@@ -282,7 +286,7 @@ export default function Page() {
   const changeCategory = (item: string) => { setCategory(item); setTag(''); setShowAll(false); window.scrollTo({ top: 0 }) }
   if (selectedRecipe) return <RecipeDetail recipe={selectedRecipe} onBack={() => setSelectedRecipe(null)} onNavigate={item => { setCategory(item); setTag(''); setShowAll(false); setSelectedRecipe(null) }} />
 
-  return <main className="min-h-screen bg-card text-foreground">
+  return <main className={`min-h-screen bg-card text-foreground ${MEMBERS ? 'pb-20 md:pb-0' : ''}`}>
     <div className="min-h-screen">
       <TopNav category={category} favCount={favCount} onNavigate={changeCategory} />
       <div className="min-w-0 flex-1 bg-card px-4 pb-12 pt-6 sm:px-7 md:px-10 lg:px-14">
@@ -326,5 +330,6 @@ export default function Page() {
         <footer className="mx-auto mt-12 max-w-[1280px] border-t border-border pt-5 text-center text-xs text-muted-foreground">Good food, no fuss. A little recipe box for your kitchen.</footer>
       </div>
     </div>
+  {MEMBERS && <BottomNav current="recipes" />}
   </main>
 }
