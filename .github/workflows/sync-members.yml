@@ -1,0 +1,37 @@
+name: Keep members-area up to date with main
+
+# When recipes (or anything else) change on main, merge main into members-area
+# so the members site (Cloudflare) gets them too. If the merge ever conflicts,
+# this job fails and GitHub emails you; nothing is pushed in that case.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-members
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: members-area
+          fetch-depth: 0
+      - name: Merge main into members-area
+        run: |
+          git config user.name "kitchen-wiki-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch origin main
+          if git merge-base --is-ancestor origin/main HEAD; then
+            echo "members-area already has everything from main."
+            exit 0
+          fi
+          git merge origin/main -m "Merge main into members-area (automatic)"
+          git push origin members-area
