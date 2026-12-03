@@ -74,10 +74,17 @@ export async function demoApi(path: string, init?: RequestInit): Promise<Record<
 export const DEMO_COOK = { slug: 'demo', name: 'Sample cook', emoji: '🍳', blurb: 'This is a demo with example answers. The real cooks answer from your pantry and your recipes.' }
 
 export function demoCookReply(question: string): string {
-  const pick = (needle: string) => recipes.find(r => r.name.toLowerCase().includes(needle))
-  const chili = pick('chili'), soup = pick('soup'), lasagna = pick('lasagna')
-  const link = (r?: { slug: string }) => (r ? `[[${r.slug}]]` : '')
-  if (/rate|made|loved|liked/i.test(question)) return `Nice. Tell me what you made and how it went, and I'll say what I'd change next time.\n\nIn the real app I'd compare it to the recipe and your pantry.`
-  if (/fridge|have|pantry/i.test(question)) return `From the sample pantry (eggs, cheddar, black beans, rice, chicken thighs) here are three easy ideas:\n\n1. **Chicken and rice bowls**\n   - Thighs, rice and the black beans\n2. **Cheesy bean quesadillas**\n   - Needs tortillas${chili ? `\n3. **${chili.name}** ${link(chili)}\n   - Uses the thighs and beans you already have` : ''}\n\n<shopping>Flour tortillas, Limes, Cilantro</shopping>`
-  return `Three quick, veggie-forward dinners for tonight:\n\n1. **${soup?.name ?? 'Vegetable soup'}** ${link(soup)}\n   - Mostly pantry staples\n2. **${lasagna?.name ?? 'Veggie pasta'}** ${link(lasagna)}\n   - Make it ahead and bake when you're ready\n3. **Fried rice with peas and eggs**\n   - Ten minutes, one pan\n\n<shopping>Green onions, Soy sauce, Carrots</shopping>`
+  const used = new Set<string>()
+  const pick = (...needles: string[]) => {
+    for (const n of needles) { const r = recipes.find(x => x.name.toLowerCase().includes(n) && !used.has(x.slug)); if (r) { used.add(r.slug); return r } }
+    return undefined
+  }
+  const nameOf = (r: { slug: string } | undefined, fallback: string) => (r ? `[[${r.slug}]]` : `**${fallback}**`)
+  if (/rate|made|loved|liked/i.test(question)) return `Nice. Tell me what you made and how it went, and I'll say what I'd change next time.\n\nThe real cooks compare it to the recipe and what's in your pantry.`
+  if (/fridge|have|pantry/i.test(question)) {
+    const chili = pick('chili'), rice = pick('rice', 'casserole')
+    return `From the sample pantry (eggs, cheddar, black beans, rice, chicken thighs) here are three easy ideas:\n\n1. ${nameOf(chili, 'Chicken and bean chili')}\n   - Uses the thighs and beans you already have\n2. ${nameOf(rice, 'Chicken and rice bowls')}\n   - Thighs, rice and the black beans\n3. **Cheesy bean quesadillas**\n   - Needs tortillas\n\n<shopping>Flour tortillas, Limes, Cilantro</shopping>`
+  }
+  const soup = pick('soup'), pasta = pick('lasagna', 'pasta', 'spaghetti')
+  return `Three quick, veggie-forward dinners for tonight:\n\n1. ${nameOf(soup, 'Vegetable soup')}\n   - Mostly pantry staples\n2. ${nameOf(pasta, 'Veggie pasta')}\n   - Make it ahead and bake when you're ready\n3. **Fried rice with peas and eggs**\n   - Ten minutes, one pan\n\n<shopping>Green onions, Soy sauce, Carrots</shopping>`
 }

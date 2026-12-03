@@ -145,7 +145,7 @@ function Chat({ demo, persona, stores, actions, onSwitch }: { demo: boolean; per
 
     {busy && <p className="mt-3 text-sm font-semibold text-muted-foreground" role="status">{persona.name} is thinking…</p>}
     {err && <p role="alert" className="mt-3 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-primary">{err}</p>}
-    {demo && <p className="mt-4 text-center text-xs text-muted-foreground">Example answers. The real cooks answer from your pantry and your recipes.</p>}
+    {demo && <p className="mb-16 mt-4 text-center text-xs text-muted-foreground">Example answers. The real cooks answer from your pantry and your recipes.</p>}
     <div ref={end} />
 
     <form onSubmit={e => { e.preventDefault(); send(text) }} className="fixed inset-x-0 bottom-16 z-20 border-t border-border bg-card/95 px-4 py-3 backdrop-blur md:bottom-0">
