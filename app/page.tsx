@@ -130,7 +130,7 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
             <p className="mx-auto mt-5 max-w-[520px] font-serif text-base italic leading-relaxed text-muted-foreground sm:text-lg">{recipe.tagline ?? recipe.notes}</p>
             <div className="no-print mt-5 flex flex-wrap items-center justify-center gap-3">
               <button onClick={() => toggle(recipe.slug)} className="flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground"><BookmarkCheck className="size-4" />{saved ? 'Recipe saved' : 'Save recipe'}</button>
-              <RecipeActions recipe={recipe} />
+              {MEMBERS && <RecipeActions recipe={recipe} />}
               <button onClick={() => window.print()} aria-label="Print recipe" title="Print recipe" className="flex size-11 items-center justify-center rounded-full border border-border text-foreground transition hover:border-primary hover:text-primary"><Printer className="size-4" /></button>
               <button onClick={copyLink} aria-label={copied ? 'Link copied' : 'Copy recipe link'} title={copied ? 'Link copied' : 'Copy link'} className="flex size-11 items-center justify-center rounded-full border border-border text-foreground transition hover:border-primary hover:text-primary"><Copy className="size-4" /></button>
             </div>

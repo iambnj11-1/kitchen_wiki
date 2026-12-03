@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ArrowUp, ShoppingCart, SquarePen } from 'lucide-react'
 import { recipes, withBase } from '@/lib/recipes'
 import { useHub } from '@/lib/use-hub'
+import { DEMO_COOK, demoCookReply } from '@/lib/demo-api'
 import { HubShell, Sheet, useToast } from '@/components/hub/common'
 
 type Persona = { slug: string; name: string; emoji: string; blurb: string }
@@ -74,17 +75,18 @@ function Body({ text }: { text: string }) {
   })}</>
 }
 
-export function CookPage() {
-  const { state, status, pending, error, actions } = useHub()
+export function CookPage({ demo = false }: { demo?: boolean }) {
+  const { state, status, pending, error, actions } = useHub(demo)
   const [personas, setPersonas] = useState<Persona[] | null>(null)
   const [pick, setPick] = useState<string>('')
   useEffect(() => {
+    if (demo) { setPersonas([DEMO_COOK]); setPick(DEMO_COOK.slug); return }
     fetch('/api/personas').then(r => r.json()).then((d: { personas?: Persona[] }) => { setPersonas(d.personas ?? []); if (d.personas?.length === 1) setPick(d.personas[0].slug) }).catch(() => setPersonas([]))
-  }, [])
+  }, [demo])
   const persona = personas?.find(p => p.slug === pick)
-  return <HubShell current="cook" status={status} pending={pending} error={error} hasData={!!state}>
+  return <HubShell current="cook" status={status} pending={pending} error={error} hasData={!!state} demo={demo}>
     {state && personas && (persona
-      ? <Chat key={persona.slug} persona={persona} stores={state.stores} actions={actions} onSwitch={personas.length > 1 ? () => setPick('') : undefined} />
+      ? <Chat key={persona.slug} demo={demo} persona={persona} stores={state.stores} actions={actions} onSwitch={personas.length > 1 ? () => setPick('') : undefined} />
       : <div className="mx-auto max-w-xl px-4 pt-8">
           <h1 className="font-serif text-2xl font-semibold">Who is cooking with you?</h1>
           {personas.length === 0 && <p className="mt-4 rounded-2xl border border-border bg-card p-5 text-sm text-muted-foreground">No cooks are set up yet.</p>}
@@ -93,7 +95,7 @@ export function CookPage() {
   </HubShell>
 }
 
-function Chat({ persona, stores, actions, onSwitch }: { persona: Persona; stores: { id: number; name: string }[]; actions: ReturnType<typeof useHub>['actions']; onSwitch?: () => void }) {
+function Chat({ demo, persona, stores, actions, onSwitch }: { demo: boolean; persona: Persona; stores: { id: number; name: string }[]; actions: ReturnType<typeof useHub>['actions']; onSwitch?: () => void }) {
   const [msgs, setMsgs] = useState<Msg[]>([])
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
@@ -102,14 +104,15 @@ function Chat({ persona, stores, actions, onSwitch }: { persona: Persona; stores
   const { say, node } = useToast()
   const end = useRef<HTMLDivElement>(null)
 
-  useEffect(() => { try { const raw = localStorage.getItem(KEY(persona.slug)); if (raw) setMsgs(JSON.parse(raw) as Msg[]) } catch { /* ignore */ } }, [persona.slug])
-  useEffect(() => { try { localStorage.setItem(KEY(persona.slug), JSON.stringify(msgs.slice(-30))) } catch { /* ignore */ } end.current?.scrollIntoView({ block: 'end' }) }, [msgs, busy, persona.slug])
+  useEffect(() => { if (demo) return; try { const raw = localStorage.getItem(KEY(persona.slug)); if (raw) setMsgs(JSON.parse(raw) as Msg[]) } catch { /* ignore */ } }, [persona.slug, demo])
+  useEffect(() => { if (!demo) { try { localStorage.setItem(KEY(persona.slug), JSON.stringify(msgs.slice(-30))) } catch { /* ignore */ } } end.current?.scrollIntoView({ block: 'end' }) }, [msgs, busy, persona.slug, demo])
 
   const send = async (content: string) => {
     const t = content.trim()
     if (!t || busy) return
     const next: Msg[] = [...msgs, { role: 'user', content: t }]
     setMsgs(next); setText(''); setErr(''); setBusy(true)
+    if (demo) { window.setTimeout(() => { setMsgs([...next, { role: 'assistant', content: demoCookReply(t) }]); setBusy(false) }, 700); return }
     try {
       const res = await fetch('/api/cook', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ persona: persona.slug, messages: next }) })
       const data = (await res.json()) as { reply?: string; error?: string }
@@ -142,6 +145,7 @@ function Chat({ persona, stores, actions, onSwitch }: { persona: Persona; stores
 
     {busy && <p className="mt-3 text-sm font-semibold text-muted-foreground" role="status">{persona.name} is thinking…</p>}
     {err && <p role="alert" className="mt-3 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-primary">{err}</p>}
+    {demo && <p className="mb-16 mt-4 text-center text-xs text-muted-foreground">Example answers. The real cooks answer from your pantry and your recipes.</p>}
     <div ref={end} />
 
     <form onSubmit={e => { e.preventDefault(); send(text) }} className="fixed inset-x-0 bottom-16 z-20 border-t border-border bg-card/95 px-4 py-3 backdrop-blur md:bottom-0">

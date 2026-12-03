@@ -6,22 +6,24 @@ import { useHub } from '@/lib/use-hub'
 import { shrinkPhoto, startRecording } from '@/lib/capture'
 import { HubShell, Sheet, useToast } from '@/components/hub/common'
 import { QtyField } from '@/components/hub/qty-field'
+import { demoApi, SAMPLE_RECEIPT, SAMPLE_SCAN, SAMPLE_VOICE } from '@/lib/demo-api'
 import { BarcodeScanner, rememberBarcode, type Scanned } from '@/components/hub/barcode-scanner'
 
 type P = { id: number; name: string; qty: string; location: string; note: string; by: string; staple: boolean; out: boolean }
 type Draft = { name: string; qty: string; location: string; on: boolean; staple?: boolean; code?: string }
 const PLACES = ['Fridge', 'Freezer', 'Pantry', 'Other']
 
-async function api(path: string, init?: RequestInit) {
+async function realApi(path: string, init?: RequestInit) {
   const res = await fetch(`/api/${path}`, init)
   const data = (await res.json().catch(() => ({}))) as Record<string, unknown>
   if (!res.ok) throw new Error(typeof data.error === 'string' ? data.error : 'Something went wrong. Try again.')
   return data
 }
-const post = (path: string, body: BodyInit, type: string) => api(path, { method: 'POST', headers: { 'content-type': type }, body })
 
-export function PantryPage() {
-  const { state, status, pending, error, actions } = useHub()
+export function PantryPage({ demo = false }: { demo?: boolean }) {
+  const { state, status, pending, error, actions } = useHub(demo)
+  const api = demo ? demoApi : realApi
+  const post = (path: string, body: BodyInit, type: string) => api(path, { method: 'POST', headers: { 'content-type': type }, body })
   const [items, setItems] = useState<P[] | null>(null)
   const [text, setText] = useState('')
   const [busy, setBusy] = useState('')
@@ -49,6 +51,7 @@ export function PantryPage() {
 
   const sendText = () => { const t = text.trim(); if (t) run('Reading…', () => post('pantry/parse', JSON.stringify({ text: t }), 'application/json')).then(() => setText('')) }
   const toggleMic = async () => {
+    if (demo) { review(SAMPLE_VOICE); say('Demo: the real app listens through your microphone'); return }
     if (rec) {
       const r = rec; setRec(null)
       await run('Listening…', async () => post('pantry/parse', await r.stop(), 'audio/wav'))
@@ -58,6 +61,7 @@ export function PantryPage() {
     try { setRec(await startRecording()) } catch { setErr('The microphone is blocked. Allow it for this site in your browser settings, or type instead.') }
   }
   const onPhoto = async (f?: File) => {
+    if (demo) { review(SAMPLE_RECEIPT); say('Demo: the real app reads your photo or receipt'); return }
     if (!f) return
     await run('Reading photo…', async () => post('pantry/parse', await shrinkPhoto(f), 'image/jpeg'))
     if (photo.current) photo.current.value = ''
@@ -83,7 +87,7 @@ export function PantryPage() {
   const staples = useMemo(() => (items ?? []).filter(i => i.staple && !i.out), [items])
   const outStaples = useMemo(() => (items ?? []).filter(i => i.staple && i.out), [items])
 
-  return <HubShell current="pantry" status={status} pending={pending} error={error} hasData={!!state}>
+  return <HubShell current="pantry" status={status} pending={pending} error={error} hasData={!!state} demo={demo}>
     <div className="mx-auto max-w-xl px-4 pb-10 pt-4">
       <h1 className="font-serif text-2xl font-semibold">Pantry</h1>
       <p className="mt-1 text-sm text-muted-foreground">What's in the kitchen. The cooks start from this.</p>
@@ -94,10 +98,10 @@ export function PantryPage() {
       </form>
       <div className="mt-3 flex gap-2">
         <button onClick={toggleMic} disabled={!!busy} className={`flex h-12 flex-1 items-center justify-center gap-2 rounded-full text-sm font-bold ${rec ? 'bg-red-600 text-white' : 'border border-border bg-card'}`}>{rec ? <><Square className="size-4" />Tap when done</> : <><Mic className="size-4 text-primary" />Say it</>}</button>
-        <button onClick={() => photo.current?.click()} disabled={!!busy || !!rec} className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full border border-border bg-card text-sm font-bold"><Camera className="size-4 text-primary" />Photo or receipt</button>
+        <button onClick={() => (demo ? onPhoto() : photo.current?.click())} disabled={!!busy || !!rec} className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full border border-border bg-card text-sm font-bold"><Camera className="size-4 text-primary" />Photo or receipt</button>
         <input ref={photo} type="file" accept="image/*" hidden onChange={e => onPhoto(e.target.files?.[0])} />
       </div>
-      <button onClick={() => setScan(true)} disabled={!!busy || !!rec} className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-full border border-border bg-card text-sm font-bold"><ScanBarcode className="size-4 text-primary" />Scan a barcode</button>
+      <button onClick={() => (demo ? onScanned(SAMPLE_SCAN) : setScan(true))} disabled={!!busy || !!rec} className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-full border border-border bg-card text-sm font-bold"><ScanBarcode className="size-4 text-primary" />Scan a barcode</button>
       {busy && <p role="status" className="mt-3 text-sm font-semibold text-muted-foreground">{busy}</p>}
       {rec && <p role="status" className="mt-3 text-sm font-semibold text-primary">Listening. Say what you bought, then tap again.</p>}
       {err && <p role="alert" className="mt-3 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-primary">{err}</p>}
@@ -115,7 +119,7 @@ export function PantryPage() {
         <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">Staples · {staples.length}</h2>
         <ul className="divide-y divide-border rounded-2xl border border-border bg-card">{staples.map(i => <li key={i.id}><button onClick={() => setEdit(i)} className="flex min-h-12 w-full items-center justify-between gap-3 px-4 py-2.5 text-left"><span className="truncate text-[15px] font-semibold">{i.name}</span><span className="shrink-0 text-xs font-bold text-muted-foreground">Always have</span></button></li>)}</ul>
       </section>}
-      <p className="mt-10 text-center text-xs text-muted-foreground"><a href="/api/backup" download className="font-semibold underline underline-offset-2">Download a backup</a> of the lists, meal plan and pantry.</p>
+      {!demo && <p className="mt-10 text-center text-xs text-muted-foreground"><a href="/api/backup" download className="font-semibold underline underline-offset-2">Download a backup</a> of the lists, meal plan and pantry.</p>}
     </div>
 
     {scan && <BarcodeScanner onResult={onScanned} onClose={() => setScan(false)} />}

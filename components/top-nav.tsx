@@ -11,6 +11,9 @@ export const categoryIcon: Record<string, typeof ChefHat> = {
 }
 export const categoryMenuLabel = (item: string) => item === 'Condiments & Sauces' ? 'Sauces' : item === 'Baked Goods & Breads' ? 'Breads' : item === 'Techniques & Skills' ? 'Techniques' : item === 'Home & Non-Food' ? 'Home' : item
 
+/** The public copy of the site only has recipes plus a sample of the members app. */
+const MEMBERS = !process.env.NEXT_PUBLIC_BASE_PATH
+
 const recipeMenu = ['Mains', 'Sides', 'Condiments & Sauces', 'Baked Goods & Breads', 'Desserts', 'Beverages', 'Snacks']
 
 export function TopNav({ category, favCount, onNavigate, current = 'home' }: { category: string; favCount: number; onNavigate: (category: string) => void; current?: 'home' | 'list' | 'plan' | 'cook' | 'pantry' }) {
@@ -45,10 +48,12 @@ export function TopNav({ category, favCount, onNavigate, current = 'home' }: { c
             </div>
           </>}
         </div>
+        {MEMBERS ? <>
         <a href={withBase('/list/')} aria-current={current === 'list' ? 'page' : undefined} className={link(current === 'list')}>List</a>
         <a href={withBase('/plan/')} aria-current={current === 'plan' ? 'page' : undefined} className={link(current === 'plan')}>Meal Plan</a>
         <a href={withBase('/cook/')} aria-current={current === 'cook' ? 'page' : undefined} className={link(current === 'cook')}>Cook</a>
         <a href={withBase('/pantry/')} aria-current={current === 'pantry' ? 'page' : undefined} className={link(current === 'pantry')}>Pantry</a>
+        </> : <a href={withBase('/demo/')} className={link(false)}>Try the app</a>}
       </div>
       <div className="flex items-center gap-2">
         <button onClick={() => go('Favorites')} aria-label={`Favorites${favCount ? `, ${favCount} saved` : ''}`} className={`flex h-10 items-center gap-1.5 rounded-full border px-3 text-sm font-semibold transition ${category === 'Favorites' ? 'border-primary bg-accent text-primary' : 'border-border text-foreground hover:border-primary hover:text-primary'}`}><Heart className={`size-4 ${category === 'Favorites' ? 'fill-primary' : ''}`} />{favCount > 0 && <span>{favCount}</span>}</button>
@@ -59,10 +64,12 @@ export function TopNav({ category, favCount, onNavigate, current = 'home' }: { c
       <button onClick={() => go('All recipes')} className={`block w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold ${current === 'home' && category === 'All recipes' ? 'text-primary' : 'text-foreground'}`}>Home</button>
       <p className="px-3 pt-3 text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">Recipes</p>
       <div role="menu">{recipeMenu.map(item => menuItem(item))}{menuItem('Techniques & Skills')}</div>
+      {MEMBERS ? <>
       <a href={withBase('/list/')} className={`block rounded-xl px-3 py-2.5 text-sm font-semibold ${current === 'list' ? 'text-primary' : 'text-foreground'}`}>List</a>
       <a href={withBase('/plan/')} className={`block rounded-xl px-3 py-2.5 text-sm font-semibold ${current === 'plan' ? 'text-primary' : 'text-foreground'}`}>Meal Plan</a>
       <a href={withBase('/cook/')} className={`block rounded-xl px-3 py-2.5 text-sm font-semibold ${current === 'cook' ? 'text-primary' : 'text-foreground'}`}>Cook</a>
       <a href={withBase('/pantry/')} className={`block rounded-xl px-3 py-2.5 text-sm font-semibold ${current === 'pantry' ? 'text-primary' : 'text-foreground'}`}>Pantry</a>
+      </> : <a href={withBase('/demo/')} className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-foreground">Try the app (demo)</a>}
     </div>}
   </nav>
 }
