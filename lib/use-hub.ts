@@ -1,12 +1,12 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { addDays, aisleFor, dkey, norm, type Entry, type Item, type Plan, type Slot, type Store } from './hub-shared'
+import { addDays, aisleFor, dkey, norm, type Entry, type Idea, type Item, type Plan, type Slot, type Store } from './hub-shared'
 import { makeDemoState } from './demo-data'
 
 type Row = { date: string; slot: string; kind: string; value: string }
-type Server = { me: string; version: number; stores: Store[]; items: Item[]; aisles: Record<string, string>; plan: Row[]; history: string[] }
-export type HubState = { me: string; version: number; stores: Store[]; items: Item[]; aisles: Record<string, string>; plan: Plan; history: string[] }
+type Server = { me: string; version: number; stores: Store[]; items: Item[]; aisles: Record<string, string>; plan: Row[]; history: string[]; ideas?: Idea[] }
+export type HubState = { me: string; version: number; stores: Store[]; items: Item[]; aisles: Record<string, string>; plan: Plan; history: string[]; ideas?: Idea[] }
 export type HubStatus = 'loading' | 'ready' | 'signedout' | 'offline' | 'unavailable'
 
 const toPlan = (rows: Row[]): Plan => {
@@ -165,6 +165,18 @@ export function useHub(demo = false) {
       s => { const day = { ...s.plan[date] }; if (entry) day[slot] = entry; else delete day[slot]; return { ...s, plan: { ...s.plan, [date]: day } } },
       { path: 'plan', init: { method: 'PUT', body: JSON.stringify({ date, slot, entry }) } },
     ),
+    addIdea: (entry: Entry, slot: Slot) => {
+      const id = crypto.randomUUID()
+      return run(s => ({ ...s, ideas: [...(s.ideas ?? []), { id, entry, slot, assigned: null }] }), { path: 'ideas', init: { method: 'POST', body: JSON.stringify({ id, entry, slot }) } })
+    },
+    setIdeaSlot: (id: string, slot: Slot) => run(s => ({ ...s, ideas: (s.ideas ?? []).map(i => (i.id === id ? { ...i, slot } : i)) }), { path: `ideas/${id}`, init: { method: 'PATCH', body: JSON.stringify({ slot }) } }),
+    removeIdea: (id: string) => run(s => ({ ...s, ideas: (s.ideas ?? []).filter(i => i.id !== id) }), { path: `ideas/${id}`, init: { method: 'DELETE' } }),
+    /** Drop an idea onto a day: writes it into the plan and marks the idea as assigned. */
+    assignIdea: (idea: Idea, date: string) => run(
+      s => { const day = { ...s.plan[date], [idea.slot]: idea.entry }; return { ...s, plan: { ...s.plan, [date]: day }, ideas: (s.ideas ?? []).map(i => (i.id === idea.id ? { ...i, assigned: date } : i)) } },
+      { path: 'plan', init: { method: 'PUT', body: JSON.stringify({ date, slot: idea.slot, entry: idea.entry }) } },
+    ).then(() => run(s => s, { path: `ideas/${idea.id}`, init: { method: 'PATCH', body: JSON.stringify({ assigned: date }) } })),
+    unassignIdea: (idea: Idea) => run(s => ({ ...s, ideas: (s.ideas ?? []).map(i => (i.id === idea.id ? { ...i, assigned: null } : i)) }), { path: `ideas/${idea.id}`, init: { method: 'PATCH', body: JSON.stringify({ assigned: null }) } }),
     addStore: (name: string, flat: boolean) => run(s => (demo ? { ...s, stores: [...s.stores, { id: tempId--, name, flat }] } : s), { path: 'stores', init: { method: 'POST', body: JSON.stringify({ name, flat }) } }),
   }
 
