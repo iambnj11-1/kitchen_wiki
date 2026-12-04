@@ -40,5 +40,5 @@ export function makeDemoState(): HubState {
   plan[dkey(monday)].Breakfast = { note: 'Oatmeal and fruit' }
   plan[dkey(addDays(monday, 1))].Lunch = { note: 'Leftover chili' }
   plan[dkey(addDays(monday, 5))].Breakfast = { note: 'Pancakes' }
-  return { me: 'You', version: 0, stores, items, aisles: {}, plan, history: ['Avocados', 'Butter', 'Garlic', 'Lemons', 'Pasta', 'Sour cream'] }
+  return { me: 'You', version: 0, stores, items, aisles: {}, plan, ideas: [], history: ['Avocados', 'Butter', 'Garlic', 'Lemons', 'Pasta', 'Sour cream'] }
 }

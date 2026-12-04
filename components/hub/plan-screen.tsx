@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Check, ChevronLeft, ChevronRight, Clock3, Plus, Search, ShoppingCart, Users, X } from 'lucide-react'
 import { recipes, type Recipe } from '@/lib/recipes'
-import { SLOTS, addDays, dkey, fmtDay, isDupe, norm, weekStart, type Entry, type Item, type Plan, type Slot, type Store } from '@/lib/hub-shared'
+import { SLOTS, addDays, dkey, fmtDay, isDupe, norm, weekStart, type Entry, type Idea, type Item, type Plan, type Slot, type Store } from '@/lib/hub-shared'
 import { useHub } from '@/lib/use-hub'
 import { Avatar, HubShell, PlatePhoto, RecipeRow, Sheet, useToast } from '@/components/hub/common'
 
@@ -14,7 +14,7 @@ export function PlanPage({ demo = false }: { demo?: boolean }) {
   const [today, setToday] = useState<Date | null>(null)
   useEffect(() => { const t = new Date(); t.setHours(0, 0, 0, 0); setToday(t) }, [])
   return <HubShell demo={demo} current="plan" status={status} pending={pending} error={error} hasData={!!state && !!today}>
-    {state && today && <PlanScreen today={today} me={state.me} plan={state.plan} stores={state.stores} items={state.items} actions={actions} />}
+    {state && today && <PlanScreen today={today} me={state.me} plan={state.plan} ideas={state.ideas ?? []} stores={state.stores} items={state.items} actions={actions} />}
   </HubShell>
 }
 
@@ -36,13 +36,15 @@ function SlotCard({ slot, entry, large, onPick, onClear }: { slot: Slot; entry?:
   </div>
 }
 
-function PlanScreen({ today, me, plan, stores, items, actions }: { today: Date; me: string; plan: Plan; stores: Store[]; items: Item[]; actions: Actions }) {
+function PlanScreen({ today, me, plan, ideas, stores, items, actions }: { today: Date; me: string; plan: Plan; ideas: Idea[]; stores: Store[]; items: Item[]; actions: Actions }) {
   const { say, node } = useToast()
-  const [mode, setMode] = useState<'tonight' | 'week'>('tonight')
+  const [mode, setMode] = useState<'tonight' | 'week' | 'ideas'>('tonight')
   const [anchor, setAnchor] = useState(today)
   const [picker, setPicker] = useState<null | { date: Date; slot: Slot }>(null)
   const [shop, setShop] = useState(false)
   const step = mode === 'tonight' ? 1 : 7
+  const [ideaPicker, setIdeaPicker] = useState(false)
+  const [assigning, setAssigning] = useState<Idea | null>(null)
   const days = Array.from({ length: 7 }, (_, i) => addDays(weekStart(anchor), i))
   const sameDay = (a: Date, b: Date) => dkey(a) === dkey(b)
   const label = mode === 'tonight' ? (sameDay(anchor, today) ? 'Today' : sameDay(anchor, addDays(today, 1)) ? 'Tomorrow' : sameDay(anchor, addDays(today, -1)) ? 'Yesterday' : anchor.toLocaleDateString('en-US', { weekday: 'long' })) : (sameDay(weekStart(anchor), weekStart(today)) ? 'This week' : `Week of ${days[0].toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`)
@@ -52,16 +54,18 @@ function PlanScreen({ today, me, plan, stores, items, actions }: { today: Date; 
 
   return <div className="mx-auto max-w-xl px-4 pt-6">
     <header className="flex items-center justify-between"><h1 className="font-serif text-2xl font-semibold tracking-tight text-primary">Meal Plan</h1><Avatar who={me} /></header>
-    <div role="tablist" aria-label="Plan view" className="mt-5 grid grid-cols-2 rounded-full border border-border bg-card p-1">
-      {(['tonight', 'week'] as const).map(m => <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} className={`h-11 rounded-full text-sm font-bold ${mode === m ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'}`}>{m === 'tonight' ? 'Tonight' : 'Week'}</button>)}
+    <div role="tablist" aria-label="Plan view" className="mt-5 grid grid-cols-3 rounded-full border border-border bg-card p-1">
+      {(['tonight', 'week', 'ideas'] as const).map(m => <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} className={`h-11 rounded-full text-sm font-bold ${mode === m ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'}`}>{m === 'tonight' ? 'Tonight' : m === 'week' ? 'Week' : 'Ideas'}</button>)}
     </div>
-    <div className="mt-5 flex items-center justify-between">
+    {mode !== 'ideas' && <div className="mt-5 flex items-center justify-between">
       <button aria-label={mode === 'tonight' ? 'Previous day' : 'Previous week'} onClick={() => setAnchor(addDays(anchor, -step))} className="flex size-11 items-center justify-center rounded-full border border-border bg-card"><ChevronLeft className="size-5" /></button>
       <div className="text-center"><p className="font-serif text-xl font-semibold">{label}</p><p className="text-xs text-muted-foreground">{sub}</p></div>
       <button aria-label={mode === 'tonight' ? 'Next day' : 'Next week'} onClick={() => setAnchor(addDays(anchor, step))} className="flex size-11 items-center justify-center rounded-full border border-border bg-card"><ChevronRight className="size-5" /></button>
-    </div>
+    </div>}
 
-    {mode === 'tonight'
+    {mode === 'ideas'
+      ? <IdeasView ideas={ideas} actions={actions} onAdd={() => setIdeaPicker(true)} onAssign={setAssigning} />
+      : mode === 'tonight'
       ? <div className="mt-5 space-y-3">{SLOTS.map(slot => <SlotCard key={slot} slot={slot} entry={plan[dkey(anchor)]?.[slot]} onPick={() => setPicker({ date: anchor, slot })} onClear={() => actions.setPlan(dkey(anchor), slot, null)} />)}</div>
       : <div className="mt-5 space-y-3">
         {days.map(d => {
@@ -85,12 +89,14 @@ function PlanScreen({ today, me, plan, stores, items, actions }: { today: Date; 
       </div>}
     {node}
 
+    {ideaPicker && <PlanPicker slot="Dinner" date={null} title="Add an idea" onClose={() => setIdeaPicker(false)} onPick={e => { actions.addIdea(e, 'Dinner'); setIdeaPicker(false) }} />}
+    {assigning && <AssignSheet idea={assigning} today={today} plan={plan} onClose={() => setAssigning(null)} onPick={d => { actions.assignIdea(assigning, dkey(d)); say(`${entryName(assigning.entry)} is on ${fmtDay(d)}`); setAssigning(null) }} />}
     {picker && <PlanPicker slot={picker.slot} date={picker.date} onClose={() => setPicker(null)} onPick={e => { actions.setPlan(dkey(picker.date), picker.slot, e); setPicker(null) }} />}
     {shop && <WeekShop recipesPlanned={weekRecipes.map(e => e.recipe)} stores={stores} items={items} onClose={() => setShop(false)} onAdd={(storeId, list) => { actions.addItems(storeId, list); setShop(false); say(`Added ${list.length} items to ${stores.find(s => s.id === storeId)?.name}`) }} />}
   </div>
 }
 
-function PlanPicker({ slot, date, onClose, onPick }: { slot: Slot; date: Date; onClose: () => void; onPick: (e: Entry) => void }) {
+function PlanPicker({ slot, date, title, onClose, onPick }: { slot: Slot; date: Date | null; title?: string; onClose: () => void; onPick: (e: Entry) => void }) {
   const [search, setSearch] = useState('')
   const [note, setNote] = useState('')
   const words = useMemo(() => search.toLowerCase().split(/[\s,]+/).filter(w => w.length > 1).map(w => w.replace(/s$/, '')), [search])
@@ -100,7 +106,7 @@ function PlanPicker({ slot, date, onClose, onPick }: { slot: Slot; date: Date; o
     const sc = food.map(r => { const hay = `${r.name} ${r.category} ${r.tags.join(' ')} ${r.ingredients.map(i => i.name).join(' ')}`.toLowerCase(); const missing = words.filter(w => !hay.includes(w)); return { r, missing, hit: words.length - missing.length } }).filter(x => x.hit > 0)
     return { full: sc.filter(x => !x.missing.length), close: sc.filter(x => x.missing.length && x.hit >= Math.ceil(words.length / 2)) }
   }, [words])
-  return <Sheet title={`Pick ${slot.toLowerCase()}`} subtitle={fmtDay(date)} onClose={onClose}>
+  return <Sheet title={title ?? `Pick ${slot.toLowerCase()}`} subtitle={date ? fmtDay(date) : undefined} onClose={onClose}>
     <div className="overflow-y-auto px-5 pb-6">
       <label className="flex h-12 items-center gap-3 rounded-full border border-border bg-background px-4 text-muted-foreground focus-within:border-primary"><Search className="size-4 shrink-0" /><input autoFocus value={search} onChange={e => setSearch(e.target.value)} placeholder="Dish or ingredient" aria-label="Search recipes" className="w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground" /></label>
       <div className="mt-3 flex flex-wrap gap-2">{['Leftovers', 'Eating out', 'Skip'].map(n => <button key={n} onClick={() => onPick({ note: n })} className="h-9 rounded-full border border-border px-4 text-xs font-semibold text-muted-foreground">{n}</button>)}</div>
@@ -144,5 +150,48 @@ function WeekShop({ recipesPlanned, stores, items, onClose, onAdd }: { recipesPl
       </button></li> })}
     </ul>
     <div className="border-t border-border p-4"><button disabled={!chosen.length} onClick={() => onAdd(storeId, chosen.map(r => ({ name: r.name, qty: r.amounts.join(' + '), recipe: r.from.length > 1 ? `${r.from.length} meals` : r.from[0] })))} className="h-12 w-full rounded-xl rounded-br-3xl bg-primary text-xs font-bold uppercase tracking-wider text-primary-foreground disabled:opacity-50">{chosen.length ? `Add ${chosen.length} items to ${storeName}` : 'Nothing new to add'}</button></div>
+  </Sheet>
+}
+
+
+function IdeasView({ ideas, actions, onAdd, onAssign }: { ideas: Idea[]; actions: Actions; onAdd: () => void; onAssign: (i: Idea) => void }) {
+  return <div className="mt-5 space-y-3">
+    {ideas.length === 0 && <p className="px-2 pt-2 text-center text-sm text-muted-foreground">No ideas yet. Add the meals you are thinking about cooking, then put each one on a day.</p>}
+    {ideas.map(idea => {
+      const r = 'recipe' in idea.entry ? recipes.find(x => x.slug === (idea.entry as { recipe: string }).recipe) : undefined
+      return <div key={idea.id} className="rounded-2xl bg-gradient-to-br from-card to-[#FBEFE6] p-3 pl-4 shadow-[0_4px_14px_rgba(80,40,20,0.08)]">
+        <div className="flex items-center gap-1">
+          <div className="flex min-h-16 min-w-0 flex-1 items-center gap-3">
+            <span className="min-w-0 flex-1">
+              <span className="block text-[11px] font-bold uppercase tracking-wide text-muted-foreground">{idea.slot}</span>
+              <span className="block font-serif text-lg font-semibold leading-snug">{entryName(idea.entry) || 'Recipe removed'}</span>
+              {r && <span className="mt-1 flex items-center gap-3 text-xs text-muted-foreground"><span className="flex items-center gap-1"><Clock3 className="size-3.5 text-primary" />{r.time}</span>{!!r.servings && <span className="flex items-center gap-1"><Users className="size-3.5 text-primary" />{r.servings}</span>}</span>}
+            </span>
+            {r && <span className="size-20 shrink-0 overflow-hidden rounded-full shadow-md ring-4 ring-card"><PlatePhoto recipe={r} /></span>}
+          </div>
+          <button onClick={() => actions.removeIdea(idea.id)} aria-label="Remove idea" className="flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground"><X className="size-4" /></button>
+        </div>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          {SLOTS.map(sl => <button key={sl} aria-pressed={idea.slot === sl} onClick={() => actions.setIdeaSlot(idea.id, sl)} className={`h-8 rounded-full border px-3 text-xs font-semibold ${idea.slot === sl ? 'border-primary bg-primary text-primary-foreground' : 'border-border text-muted-foreground'}`}>{sl}</button>)}
+        </div>
+        <div className="mt-3 flex items-center gap-2">
+          <button onClick={() => onAssign(idea)} className="h-11 flex-1 rounded-xl bg-primary text-xs font-bold uppercase tracking-wider text-primary-foreground">{idea.assigned ? 'Change day' : 'Assign to a day'}</button>
+          {idea.assigned && <>
+            <span className="rounded-full bg-accent px-3 py-1.5 text-xs font-bold text-primary">{new Date(idea.assigned + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'short' })}</span>
+            <button onClick={() => actions.unassignIdea(idea)} className="h-11 rounded-xl border border-border px-3 text-xs font-semibold text-muted-foreground">Unassign</button>
+          </>}
+        </div>
+      </div>
+    })}
+    <button onClick={onAdd} className="flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-[#FBEFE6] text-sm font-semibold text-primary shadow-[0_4px_14px_rgba(80,40,20,0.08)]"><Plus className="size-4" />Add idea</button>
+  </div>
+}
+
+function AssignSheet({ idea, today, plan, onClose, onPick }: { idea: Idea; today: Date; plan: Plan; onClose: () => void; onPick: (d: Date) => void }) {
+  const days = Array.from({ length: 14 }, (_, i) => addDays(today, i))
+  return <Sheet title="Assign to a day" subtitle={entryName(idea.entry)} onClose={onClose}>
+    <ul className="divide-y divide-border overflow-y-auto px-5 pb-6">
+      {days.map(d => { const taken = plan[dkey(d)]?.[idea.slot]; return <li key={dkey(d)}><button onClick={() => onPick(d)} className="flex min-h-12 w-full items-center justify-between gap-3 py-1.5 text-left"><span className="text-sm font-semibold">{fmtDay(d)}</span>{taken && <span className="min-w-0 truncate text-xs text-muted-foreground">Replaces {entryName(taken)}</span>}</button></li> })}
+    </ul>
   </Sheet>
 }

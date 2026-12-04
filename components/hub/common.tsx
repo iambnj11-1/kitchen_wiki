@@ -63,11 +63,11 @@ export function BottomNav({ current }: { current: 'recipes' | 'list' | 'plan' | 
   const tab = (active: boolean) => `flex h-16 flex-col items-center justify-center gap-1 text-xs ${active ? 'font-bold text-primary' : 'font-semibold text-muted-foreground'}`
   return <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/95 backdrop-blur md:hidden">
     <div className="mx-auto grid max-w-xl grid-cols-5 pb-[env(safe-area-inset-bottom)]">
-      <a href={appHref('list')} aria-current={current === 'list' ? 'page' : undefined} className={tab(current === 'list')}><ShoppingCart className="size-5" />Lists</a>
       <a href={withBase('/')} aria-current={current === 'recipes' ? 'page' : undefined} className={tab(current === 'recipes')}><Utensils className="size-5" />Recipes</a>
       <a href={appHref('plan')} aria-current={current === 'plan' ? 'page' : undefined} className={tab(current === 'plan')}><Calendar className="size-5" />Meal Plan</a>
       <a href={appHref('cook')} aria-current={current === 'cook' ? 'page' : undefined} className={tab(current === 'cook')}><ChefHat className="size-5" />Cook</a>
       <a href={appHref('pantry')} aria-current={current === 'pantry' ? 'page' : undefined} className={tab(current === 'pantry')}><Refrigerator className="size-5" />Pantry</a>
+      <a href={appHref('list')} aria-current={current === 'list' ? 'page' : undefined} className={tab(current === 'list')}><ShoppingCart className="size-5" />Lists</a>
     </div>
   </nav>
 }

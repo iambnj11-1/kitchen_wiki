@@ -236,13 +236,14 @@ export default {
 
     if (path === 'state' && method === 'GET') {
       const from = /^\d{4}-\d{2}-\d{2}$/.test(url.searchParams.get('from') ?? '') ? url.searchParams.get('from')! : '0000-00-00'
-      const [stores, items, aisles, plan, history, meta] = await db.batch([
+      const [stores, items, aisles, plan, history, meta, ideas] = await db.batch([
         db.prepare('SELECT id, name, flat FROM stores ORDER BY sort, id'),
         db.prepare('SELECT id, store_id, name, qty, aisle, recipe, note, added_by, checked FROM items ORDER BY id DESC'),
         db.prepare('SELECT store_id, key, aisle FROM aisle_memory'),
         db.prepare('SELECT date, slot, kind, value FROM plan WHERE date >= ?').bind(from),
         db.prepare('SELECT name FROM history ORDER BY uses DESC, last_used DESC LIMIT 300'),
         db.prepare('SELECT version FROM meta WHERE id = 1'),
+        db.prepare('SELECT id, kind, value, slot, assigned_date FROM ideas ORDER BY created_at, id'),
       ])
       return json({
         me: email,
@@ -252,6 +253,7 @@ export default {
         aisles: Object.fromEntries((aisles.results as { store_id: number; key: string; aisle: string }[]).map(a => [`${a.store_id}|${a.key}`, a.aisle])),
         plan: (plan.results as { date: string; slot: string; kind: string; value: string }[]).map(p => ({ date: p.date, slot: p.slot, kind: p.kind, value: p.value })),
         history: (history.results as { name: string }[]).map(h => h.name),
+        ideas: (ideas.results as { id: string; kind: string; value: string; slot: string; assigned_date: string | null }[]).map(i => ({ id: i.id, entry: i.kind === 'recipe' ? { recipe: i.value } : { note: i.value }, slot: i.slot, assigned: i.assigned_date })),
       })
     }
 
@@ -328,6 +330,37 @@ export default {
       return json({ ok: true })
     }
 
+    if (path === 'ideas' && method === 'POST') {
+      const b = await body(req)
+      const id = b ? str(b.id, 64) : ''
+      const slot = b ? str(b.slot, 20) : ''
+      const e = b?.entry as Record<string, unknown> | undefined
+      const kind = e && typeof e.recipe === 'string' ? 'recipe' : e && typeof e.note === 'string' ? 'note' : ''
+      const value = e ? str(kind === 'recipe' ? e.recipe : e.note, 160) : ''
+      if (!id || !kind || !value || !(SLOTS as readonly string[]).includes(slot)) return bad('Bad request')
+      await db.batch([db.prepare('INSERT OR IGNORE INTO ideas (id, kind, value, slot, assigned_date, created_at) VALUES (?, ?, ?, ?, NULL, ?)').bind(id, kind, value, slot, Date.now()), bump(db)])
+      return json({ ok: true })
+    }
+
+    const ideaMatch = path.match(/^ideas\/([\w-]{1,64})$/)
+    if (ideaMatch && method === 'PATCH') {
+      const b = await body(req)
+      if (!b) return bad('Bad request')
+      const slot = typeof b.slot === 'string' ? str(b.slot, 20) : null
+      if (slot !== null && !(SLOTS as readonly string[]).includes(slot)) return bad('Bad request')
+      if ('assigned' in b) {
+        const a = b.assigned === null ? null : str(b.assigned, 10)
+        if (a !== null && !/^\d{4}-\d{2}-\d{2}$/.test(a)) return bad('Bad request')
+        await db.batch([db.prepare('UPDATE ideas SET assigned_date = ? WHERE id = ?').bind(a, ideaMatch[1]), bump(db)])
+      }
+      if (slot !== null) await db.batch([db.prepare('UPDATE ideas SET slot = ? WHERE id = ?').bind(slot, ideaMatch[1]), bump(db)])
+      return json({ ok: true })
+    }
+    if (ideaMatch && method === 'DELETE') {
+      await db.batch([db.prepare('DELETE FROM ideas WHERE id = ?').bind(ideaMatch[1]), bump(db)])
+      return json({ ok: true })
+    }
+
     if (path === 'stores' && method === 'POST') {
       const b = await body(req)
       const name = b ? str(b.name, 40) : ''
@@ -385,7 +418,7 @@ export default {
     }
 
     if (path === 'backup' && method === 'GET') {
-      const tables = ['stores', 'items', 'aisle_memory', 'plan', 'history', 'pantry']
+      const tables = ['stores', 'items', 'aisle_memory', 'plan', 'history', 'pantry', 'ideas']
       const rs = await db.batch(tables.map(t => db.prepare(`SELECT * FROM ${t}`)))
       const data: Record<string, unknown> = { exportedAt: new Date().toISOString(), exportedBy: email }
       tables.forEach((t, i) => { data[t] = rs[i].results })
