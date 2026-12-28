@@ -10,7 +10,8 @@ import { TopNav, categoryIcon, categoryMenuLabel } from '@/components/top-nav'
 import { RecipeActions, QuickAdd, openQuickAdd, tile } from '@/components/hub/recipe-actions'
 import './recipe-print.css'
 
-const quickTags = ['Faves', 'Keto', 'Quick', 'Instant Pot', 'Oven']
+const quickTags = ['Keto', 'Instant Pot', 'Faves']
+const quickTypes = ['Mains', 'Sides', 'Snacks', 'Beverages']
 // Tags that still exist on recipes (and in the editor) but no longer get a filter pill.
 const hiddenFilterTags = ['Freezer-Friendly', 'Meal Prep', 'High-Protein', 'Kid-Friendly', 'Make-Ahead']
 const dishTypes = ['Mains', 'Sides', 'Snacks', 'Desserts', 'Beverages', 'Baked Goods & Breads', 'Condiments & Sauces']
@@ -302,7 +303,7 @@ export default function Page() {
     setTypes(next)
     setShowAll(true)
   }
-  const pill = (on: boolean) => `rounded-full border px-4 py-2 text-xs font-semibold transition ${on ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground hover:border-primary/50'}`
+  const pill = (on: boolean) => `rounded-full border px-3 py-2 text-xs font-semibold transition ${on ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground hover:border-primary/50'}`
   const filterTags = tags.filter(t => !hiddenFilterTags.includes(t))
   if (selectedRecipe) return <RecipeDetail recipe={selectedRecipe} onBack={() => setSelectedRecipe(null)} onNavigate={item => { setCategory(item); setSel([]); setTypes([]); setShowAll(false); setSelectedRecipe(null) }} />
 
@@ -327,12 +328,15 @@ export default function Page() {
           </section>
           {!home && <>
           <div id="all-recipes" className="mt-9 flex scroll-mt-6 items-end justify-between"><h2 className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">{words.length ? 'Matches' : activeTypes.length ? activeTypes.map(categoryMenuLabel).join(' & ') : category === 'All recipes' ? 'All recipes' : categoryMenuLabel(category)}</h2><span className="pb-1 text-xs text-muted-foreground">{filtered.length} recipes</span></div>
-          <div className="mt-4 flex flex-wrap gap-2" aria-label="Filter by tag">
-            <button onClick={() => { setSel([]); setTypes([]); setCategory(c => (c === 'Favorites' ? c : 'All recipes')); setShowAll(true) }} className={pill(!sel.length && !activeTypes.length)}>All</button>
-            {dishTypes.map(item => <button key={item} aria-pressed={activeTypes.includes(item)} onClick={() => toggleType(item)} className={pill(activeTypes.includes(item))}>{categoryMenuLabel(item)}</button>)}
-            <span aria-hidden className="mx-1 w-px self-stretch bg-border" />
-            {(showAllTags ? filterTags : quickTags.filter(t => t === 'Faves' || filterTags.includes(t))).map(item => <button key={item} aria-pressed={sel.includes(item)} onClick={() => toggleTag(item)} className={pill(sel.includes(item))}>{tagLabel(item)}</button>)}
-            <button onClick={() => setShowAllTags(!showAllTags)} className="rounded-full px-3 py-2 text-xs font-semibold text-primary underline decoration-primary/40 underline-offset-4">{showAllTags ? 'Fewer filters' : 'All tags +'}</button>
+          <div className="mt-4 space-y-2" aria-label="Filter by tag">
+            <div className="flex flex-wrap gap-2">
+              <button onClick={() => { setSel([]); setTypes([]); setCategory(c => (c === 'Favorites' ? c : 'All recipes')); setShowAll(true) }} className={pill(!sel.length && !activeTypes.length)}>All</button>
+              {dishTypes.filter(t => showAllTags || quickTypes.includes(t) || activeTypes.includes(t)).map(item => <button key={item} aria-pressed={activeTypes.includes(item)} onClick={() => toggleType(item)} className={pill(activeTypes.includes(item))}>{categoryMenuLabel(item)}</button>)}
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {(showAllTags ? ['Faves', ...filterTags] : [...filterTags, 'Faves'].filter(t => quickTags.includes(t) || sel.includes(t))).map(item => <button key={item} aria-pressed={sel.includes(item)} onClick={() => toggleTag(item)} className={pill(sel.includes(item))}>{tagLabel(item)}</button>)}
+              <button onClick={() => setShowAllTags(!showAllTags)} className="rounded-full px-3 py-2 text-xs font-semibold text-primary underline decoration-primary/40 underline-offset-4">{showAllTags ? 'Fewer filters' : 'All filters +'}</button>
+            </div>
           </div>
           </>}
         </header>
