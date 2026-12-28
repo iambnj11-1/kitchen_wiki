@@ -69,6 +69,7 @@ content:
         list: true
         options:
           values:
+            - Keto
             - Instant Pot
             - Air Fryer
             - Oven
