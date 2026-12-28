@@ -6261,5 +6261,59 @@
     ],
     "tips": [],
     "guide": false
+  },
+  {
+    "slug": "buffalo-chicken-lettuce-wraps",
+    "photo": "",
+    "name": "Buffalo Chicken Lettuce Wraps",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "10 min",
+    "servings": null,
+    "times": [],
+    "tags": [
+      "Keto",
+      "No-Cook",
+      "Quick",
+      "High-Protein"
+    ],
+    "notes": "",
+    "tagline": "Shredded rotisserie chicken tossed in buffalo sauce with a little ranch or blue cheese, served in lettuce wraps.",
+    "ingredients": [
+      {
+        "amount": "",
+        "name": "plain store-bought rotisserie chicken, shredded"
+      },
+      {
+        "amount": "",
+        "name": "buffalo sauce"
+      },
+      {
+        "amount": "",
+        "name": "ranch or blue cheese dressing (a little)"
+      },
+      {
+        "amount": "",
+        "name": "lettuce leaves, for wrapping"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Shred the chicken",
+        "text": "Pick up a plain store-bought rotisserie chicken and shred the meat."
+      },
+      {
+        "title": "Toss",
+        "text": "Toss the shredded chicken with buffalo sauce and a little ranch or blue cheese."
+      },
+      {
+        "title": "Wrap",
+        "text": "Spoon into lettuce leaves and serve."
+      }
+    ],
+    "tips": [
+      "No amounts yet. Add them after you make it."
+    ],
+    "guide": false
   }
 ]
