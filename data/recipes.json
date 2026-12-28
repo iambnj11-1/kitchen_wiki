@@ -5125,5 +5125,506 @@
         "text": "Rack, stabilize if you are back-sweetening, then bottle or age."
       }
     ]
+  },
+  {
+    "slug": "single-banana-blueberry-keto-style-waffle",
+    "photo": "",
+    "name": "Single Banana Blueberry Keto-Style Waffle",
+    "category": "Baked Goods & Breads",
+    "difficulty": "Easy",
+    "time": "15 min",
+    "servings": 1,
+    "yield": "1 waffle",
+    "times": [
+      {
+        "label": "Rest",
+        "value": "2–3 min"
+      }
+    ],
+    "tags": [
+      "Keto",
+      "Quick"
+    ],
+    "notes": "",
+    "tagline": "A soft, slightly cake-like Belgian waffle with banana sweetness and blueberry bursts, made for one.",
+    "ingredients": [
+      {
+        "amount": "½ cup",
+        "name": "almond flour"
+      },
+      {
+        "amount": "1",
+        "name": "egg"
+      },
+      {
+        "amount": "1 tbsp",
+        "name": "coconut oil, melted"
+      },
+      {
+        "amount": "½ tsp",
+        "name": "baking powder"
+      },
+      {
+        "amount": "2 tbsp",
+        "name": "Greek yogurt or almond milk (yogurt = fluffier, milk = crispier)"
+      },
+      {
+        "amount": "¼",
+        "name": "banana, well mashed"
+      },
+      {
+        "amount": "5–6",
+        "name": "blueberries"
+      },
+      {
+        "amount": "1–2 tsp",
+        "name": "monk fruit (optional, depending on banana ripeness)"
+      },
+      {
+        "amount": "¼ tsp",
+        "name": "vanilla extract"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Mash the banana",
+        "text": "Mash the banana until it's basically puree. No chunks, so it cooks evenly."
+      },
+      {
+        "title": "Mix the wet ingredients",
+        "text": "Mix the egg, coconut oil, Greek yogurt or almond milk, vanilla, and monk fruit."
+      },
+      {
+        "title": "Add the dry ingredients",
+        "text": "Stir in the almond flour and baking powder until you get a thick batter, like muffin batter."
+      },
+      {
+        "title": "Rest the batter",
+        "text": "Let it rest 2–3 minutes so the almond flour absorbs the moisture."
+      },
+      {
+        "title": "Fold in the blueberries",
+        "text": "Gently fold in the blueberries last."
+      },
+      {
+        "title": "Cook in the Ninja Belgian waffle maker",
+        "text": "Preheat fully and lightly grease (coconut oil works fine). Pour the batter in the center and don't overfill, it expands. Cook until deep golden brown and the steam slows down."
+      }
+    ],
+    "tips": [
+      "Don't open the waffle maker early or the waffle will tear. Almond flour waffles set slower than regular batter.",
+      "Too thick: add a splash of almond milk. Too runny: add 1 tbsp almond flour. Not crispy enough: cook an extra 1–2 minutes.",
+      "You get a soft, slightly cake-like Belgian waffle with banana sweetness, blueberry bursts, and light crisp edges if you cook it long enough."
+    ],
+    "guide": false
+  },
+  {
+    "slug": "berry-lime-blended-keto-boost",
+    "photo": "",
+    "name": "Berry-Lime Blended Keto Boost",
+    "category": "Beverages",
+    "difficulty": "Easy",
+    "time": "5 min",
+    "servings": 1,
+    "tags": [
+      "Keto",
+      "No-Cook",
+      "Quick"
+    ],
+    "notes": "",
+    "tagline": "A low-sugar blended drink with berries, spinach, cucumber, and lime.",
+    "ingredients": [
+      {
+        "amount": "¼ cup",
+        "name": "raspberries or blackberries"
+      },
+      {
+        "amount": "1 cup",
+        "name": "spinach"
+      },
+      {
+        "amount": "½",
+        "name": "cucumber"
+      },
+      {
+        "amount": "½",
+        "name": "lime (juice)"
+      },
+      {
+        "amount": "1 tbsp",
+        "name": "MCT oil or coconut milk (optional)"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Blend",
+        "text": "Add everything to the blender and blend until smooth."
+      }
+    ],
+    "tips": [
+      "Net carbs: about 5–6 per serving."
+    ],
+    "guide": false
+  },
+  {
+    "slug": "instant-pot-creamy-spinach-chicken-thighs",
+    "photo": "",
+    "name": "Instant Pot Creamy Spinach Chicken Thighs",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "25 min",
+    "servings": 4,
+    "yield": "4 servings",
+    "tags": [
+      "Keto",
+      "Instant Pot",
+      "High-Protein",
+      "Kid-Friendly",
+      "Quick"
+    ],
+    "notes": "",
+    "tagline": "Tender chicken thighs in a creamy cream cheese and spinach sauce. About 3–4g net carbs per serving.",
+    "ingredients": [
+      {
+        "amount": "2–2½ lbs",
+        "name": "boneless, skinless chicken thighs"
+      },
+      {
+        "amount": "8 oz",
+        "name": "cream cheese, cut into cubes (softened if you can)"
+      },
+      {
+        "amount": "4 cups",
+        "name": "fresh spinach (or 1–1½ cups frozen, thawed and squeezed dry)"
+      },
+      {
+        "amount": "1 cup",
+        "name": "chicken broth"
+      },
+      {
+        "amount": "1 tbsp",
+        "name": "olive oil or butter"
+      },
+      {
+        "amount": "3 cloves",
+        "name": "garlic, minced (or 1 tsp garlic powder)"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "onion powder"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "paprika"
+      },
+      {
+        "amount": "",
+        "name": "salt and black pepper, to taste"
+      },
+      {
+        "amount": "½ tsp",
+        "name": "red pepper flakes (optional)"
+      },
+      {
+        "amount": "½ cup",
+        "name": "shredded parmesan (optional)"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Season the chicken",
+        "text": "Pat the thighs dry. Season both sides with salt, pepper, paprika, onion powder, and garlic."
+      },
+      {
+        "title": "Sauté (optional but recommended)",
+        "text": "Set the Instant Pot to Sauté and add the oil or butter. Brown the chicken 2–3 minutes per side. Remove and set aside."
+      },
+      {
+        "title": "Deglaze",
+        "text": "Pour in the chicken broth. Scrape up any browned bits to avoid a burn warning."
+      },
+      {
+        "title": "Pressure cook",
+        "text": "Add the chicken back in. Place the cream cheese cubes on top without stirring. Seal the lid and Pressure Cook on High for 8 minutes."
+      },
+      {
+        "title": "Release the pressure",
+        "text": "Natural release for 5 minutes, then quick release."
+      },
+      {
+        "title": "Make it creamy",
+        "text": "Stir until the cream cheese melts into a smooth sauce."
+      },
+      {
+        "title": "Add the spinach",
+        "text": "Stir in the spinach. It wilts in 1–2 minutes from the heat. Add the parmesan, if using, and stir until thickened."
+      },
+      {
+        "title": "Taste and adjust",
+        "text": "Add salt, pepper, or chili flakes as needed."
+      }
+    ],
+    "tips": [
+      "Serve over cauliflower rice, with zucchini noodles, or on its own with a side of roasted broccoli.",
+      "Keeps 4 days in the fridge. Reheats well, add a splash of broth if it's thick."
+    ],
+    "guide": false
+  },
+  {
+    "slug": "lemon-garlic-olive-oil-dressing",
+    "photo": "",
+    "name": "Lemon-Garlic Olive Oil Dressing",
+    "category": "Condiments & Sauces",
+    "difficulty": "Easy",
+    "time": "5 min",
+    "servings": null,
+    "tags": [
+      "Keto",
+      "No-Cook",
+      "Quick"
+    ],
+    "notes": "",
+    "tagline": "An all-purpose dressing for bowls, greens, quinoa, and beans.",
+    "ingredients": [
+      {
+        "amount": "3 tbsp",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1 tbsp",
+        "name": "lemon juice"
+      },
+      {
+        "amount": "1 small clove",
+        "name": "garlic, grated"
+      },
+      {
+        "amount": "",
+        "name": "salt and pepper"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Mix",
+        "text": "Whisk or shake everything in a jar."
+      }
+    ],
+    "tips": [
+      "Keeps 4–5 days."
+    ],
+    "guide": false
+  },
+  {
+    "slug": "smoky-bean-bowl-sauce",
+    "photo": "",
+    "name": "Smoky Bean Bowl Sauce",
+    "category": "Condiments & Sauces",
+    "difficulty": "Easy",
+    "time": "5 min",
+    "servings": null,
+    "tags": [
+      "Quick"
+    ],
+    "notes": "",
+    "tagline": "A smoky, spiced drizzle made for the Bean & Veggie Power Bowl.",
+    "ingredients": [
+      {
+        "amount": "2 tbsp",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "smoked paprika"
+      },
+      {
+        "amount": "½ tsp",
+        "name": "cumin"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "lime juice"
+      },
+      {
+        "amount": "",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Warm the spices",
+        "text": "Warm the oil and spices slightly to bloom them."
+      },
+      {
+        "title": "Finish and drizzle",
+        "text": "Stir in the lime juice and salt, then drizzle over the bowl."
+      }
+    ],
+    "tips": [],
+    "guide": false
+  },
+  {
+    "slug": "honey-lime-vinaigrette",
+    "photo": "",
+    "name": "Honey-Lime Vinaigrette",
+    "category": "Condiments & Sauces",
+    "difficulty": "Easy",
+    "time": "5 min",
+    "servings": null,
+    "tags": [
+      "No-Cook",
+      "Quick"
+    ],
+    "notes": "",
+    "tagline": "A bright vinaigrette with a touch of sweetness. Great with cucumber and beans.",
+    "ingredients": [
+      {
+        "amount": "2 tbsp",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1 tbsp",
+        "name": "lime juice"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "honey or agave"
+      },
+      {
+        "amount": "1 pinch",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Shake",
+        "text": "Shake everything well in a jar."
+      }
+    ],
+    "tips": [],
+    "guide": false
+  },
+  {
+    "slug": "garlic-lemon-pan-sauce",
+    "photo": "",
+    "name": "Garlic Lemon Pan Sauce",
+    "category": "Condiments & Sauces",
+    "difficulty": "Easy",
+    "time": "5 min",
+    "servings": null,
+    "tags": [
+      "Keto",
+      "Stovetop",
+      "Quick"
+    ],
+    "notes": "",
+    "tagline": "A quick pan sauce for salmon, made in the same pan after the fish cooks.",
+    "ingredients": [
+      {
+        "amount": "1 tsp",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1 clove",
+        "name": "garlic, minced"
+      },
+      {
+        "amount": "1 splash",
+        "name": "lemon juice"
+      },
+      {
+        "amount": "1 pinch",
+        "name": "chili flakes (optional)"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Sauté the garlic",
+        "text": "In the same pan the salmon cooked in, sauté the garlic in the oil for 30 seconds."
+      },
+      {
+        "title": "Add the lemon",
+        "text": "Add the lemon juice and chili flakes, if using."
+      },
+      {
+        "title": "Spoon over",
+        "text": "Spoon the sauce over the salmon."
+      }
+    ],
+    "tips": [],
+    "guide": false
+  },
+  {
+    "slug": "coconut-ginger-drizzle",
+    "photo": "",
+    "name": "Coconut-Ginger Drizzle",
+    "category": "Condiments & Sauces",
+    "difficulty": "Easy",
+    "time": "5 min",
+    "servings": null,
+    "tags": [
+      "Keto",
+      "Stovetop",
+      "Quick"
+    ],
+    "notes": "",
+    "tagline": "A warm, comforting drizzle that's great on quinoa bowls.",
+    "ingredients": [
+      {
+        "amount": "1 tbsp",
+        "name": "coconut oil"
+      },
+      {
+        "amount": "½ tsp",
+        "name": "ginger, grated"
+      },
+      {
+        "amount": "1 pinch",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Warm gently",
+        "text": "Warm everything gently, then drizzle."
+      }
+    ],
+    "tips": [],
+    "guide": false
+  },
+  {
+    "slug": "seed-crunch-topper",
+    "photo": "",
+    "name": "Seed Crunch Topper",
+    "category": "Condiments & Sauces",
+    "difficulty": "Easy",
+    "time": "5 min",
+    "servings": null,
+    "tags": [
+      "Keto",
+      "Stovetop",
+      "Quick"
+    ],
+    "notes": "",
+    "tagline": "A fat-and-texture topper to sprinkle on anything.",
+    "ingredients": [
+      {
+        "amount": "1 tbsp",
+        "name": "chia seeds"
+      },
+      {
+        "amount": "1 tbsp",
+        "name": "flax seeds"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Toast",
+        "text": "Toast the seeds lightly in a dry pan."
+      }
+    ],
+    "tips": [
+      "Store dry for the week."
+    ],
+    "guide": false
   }
 ]
