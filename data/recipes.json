@@ -5626,5 +5626,640 @@
       "Store dry for the week."
     ],
     "guide": false
+  },
+  {
+    "slug": "keto-turkey-burgers",
+    "photo": "",
+    "name": "Keto Turkey Burgers",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "15 min",
+    "servings": 2,
+    "yield": "1–2 servings",
+    "times": [
+      {
+        "label": "Prep",
+        "value": "2 min"
+      },
+      {
+        "label": "Cook",
+        "value": "10–12 min"
+      }
+    ],
+    "tags": [
+      "Keto",
+      "Air Fryer",
+      "Stovetop",
+      "Quick",
+      "High-Protein"
+    ],
+    "notes": "",
+    "tagline": "Frozen turkey burgers wrapped in romaine with cheese, avocado, a fried egg, and a quick sauce.",
+    "ingredients": [
+      {
+        "amount": "2",
+        "name": "frozen turkey burger patties"
+      },
+      {
+        "amount": "2 slices",
+        "name": "cheddar or pepper jack cheese"
+      },
+      {
+        "amount": "½",
+        "name": "avocado, sliced"
+      },
+      {
+        "amount": "1–2",
+        "name": "eggs (optional, for topping)"
+      },
+      {
+        "amount": "",
+        "name": "large romaine lettuce leaves, for wrapping"
+      },
+      {
+        "group": "Quick sauce",
+        "amount": "2 tbsp",
+        "name": "mayo"
+      },
+      {
+        "group": "Quick sauce",
+        "amount": "1 tsp",
+        "name": "yellow mustard"
+      },
+      {
+        "group": "Quick sauce",
+        "amount": "1 pinch",
+        "name": "smoked paprika"
+      },
+      {
+        "group": "Quick sauce",
+        "amount": "1 pinch",
+        "name": "garlic powder"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Cook the patties",
+        "text": "Air fry the frozen patties at 375°F for 10–12 minutes, flipping halfway. Or cook in a greased skillet over medium heat for about 5–6 minutes per side until cooked through."
+      },
+      {
+        "title": "Melt the cheese",
+        "text": "Lay a slice of cheese on each patty during the last minute."
+      },
+      {
+        "title": "Fry the egg",
+        "text": "Fry an egg in a separate pan, if using."
+      },
+      {
+        "title": "Make the sauce and wrap",
+        "text": "Mix the mayo, mustard, paprika, and garlic powder. Wrap the burgers in crisp romaine leaves with the sauce, sliced avocado, and the fried egg."
+      }
+    ],
+    "tips": [],
+    "guide": false
+  },
+  {
+    "slug": "cajun-sausage-pepper-skillet",
+    "photo": "",
+    "name": "Cajun Sausage & Pepper Skillet",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "15 min",
+    "servings": 4,
+    "yield": "3–4 servings",
+    "times": [
+      {
+        "label": "Prep",
+        "value": "5 min"
+      },
+      {
+        "label": "Cook",
+        "value": "10 min"
+      }
+    ],
+    "tags": [
+      "Keto",
+      "Stovetop",
+      "Quick"
+    ],
+    "notes": "",
+    "tagline": "Smoked sausage and frozen peppers and onions, seasoned and browned in one skillet.",
+    "ingredients": [
+      {
+        "amount": "1 package (12–14 oz)",
+        "name": "pre-cooked smoked sausage or jalapeño cheddar sausage, sliced into coins"
+      },
+      {
+        "amount": "1 bag (12–16 oz)",
+        "name": "frozen sliced bell peppers and onions"
+      },
+      {
+        "amount": "1 tbsp",
+        "name": "olive oil or butter"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "Slap Ya Mama seasoning"
+      },
+      {
+        "amount": "½ tsp",
+        "name": "garlic powder"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Heat the pan",
+        "text": "Heat the oil or butter in a large skillet over medium-high heat."
+      },
+      {
+        "title": "Add the sausage and peppers",
+        "text": "Toss in the sliced sausage and the frozen peppers and onions straight from the bag."
+      },
+      {
+        "title": "Season",
+        "text": "Sprinkle with Slap Ya Mama and garlic powder."
+      },
+      {
+        "title": "Cook",
+        "text": "Cook 8–10 minutes, stirring occasionally, until the liquid cooks off, the veggies are tender, and the sausage gets browned edges."
+      }
+    ],
+    "tips": [],
+    "guide": false
+  },
+  {
+    "slug": "loaded-tex-mex-taco-bowls",
+    "photo": "",
+    "name": "Loaded Tex-Mex Taco Bowls",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "15 min",
+    "servings": 4,
+    "yield": "4 servings",
+    "times": [
+      {
+        "label": "Prep",
+        "value": "5 min"
+      },
+      {
+        "label": "Cook",
+        "value": "10 min"
+      }
+    ],
+    "tags": [
+      "Keto",
+      "Stovetop",
+      "Quick",
+      "High-Protein",
+      "Kid-Friendly"
+    ],
+    "notes": "",
+    "tagline": "Taco-seasoned beef or turkey over shredded lettuce with cheese, sour cream, salsa, and avocado. No shell.",
+    "ingredients": [
+      {
+        "amount": "1 lb",
+        "name": "ground beef or ground turkey"
+      },
+      {
+        "amount": "1 tbsp",
+        "name": "chili powder"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "cumin"
+      },
+      {
+        "amount": "½ tsp",
+        "name": "garlic powder"
+      },
+      {
+        "amount": "½ tsp",
+        "name": "onion powder"
+      },
+      {
+        "amount": "¼ cup",
+        "name": "water"
+      },
+      {
+        "group": "Bowl base and toppings",
+        "amount": "4 cups",
+        "name": "shredded romaine or iceberg lettuce"
+      },
+      {
+        "group": "Bowl base and toppings",
+        "amount": "1 cup",
+        "name": "shredded cheddar or Monterey Jack"
+      },
+      {
+        "group": "Bowl base and toppings",
+        "amount": "½ cup",
+        "name": "sour cream"
+      },
+      {
+        "group": "Bowl base and toppings",
+        "amount": "½ cup",
+        "name": "salsa"
+      },
+      {
+        "group": "Bowl base and toppings",
+        "amount": "1",
+        "name": "avocado, diced"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Brown the meat",
+        "text": "Brown the ground meat in a skillet over medium-high heat, breaking it up as it cooks. Drain any excess grease."
+      },
+      {
+        "title": "Season",
+        "text": "Stir in the chili powder, cumin, garlic powder, onion powder, and water. Simmer 2–3 minutes until thickened."
+      },
+      {
+        "title": "Build the bowls",
+        "text": "Divide the shredded lettuce into bowls, pile the hot meat on top, and load up with cheese, sour cream, salsa, and avocado."
+      }
+    ],
+    "tips": [],
+    "guide": false
+  },
+  {
+    "slug": "instant-pot-smoky-pulled-pork-bowls",
+    "photo": "",
+    "name": "Instant Pot Smoky Pulled Pork Bowls",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "1 hr 20 min",
+    "servings": 8,
+    "yield": "6–8 servings",
+    "times": [
+      {
+        "label": "Prep",
+        "value": "5 min"
+      },
+      {
+        "label": "Cook",
+        "value": "60 min"
+      },
+      {
+        "label": "Natural release",
+        "value": "15 min"
+      }
+    ],
+    "tags": [
+      "Keto",
+      "Instant Pot",
+      "High-Protein",
+      "Meal Prep"
+    ],
+    "notes": "",
+    "tagline": "Smoky pulled pork served over a quick mayo slaw instead of a bun.",
+    "ingredients": [
+      {
+        "amount": "3–4 lb",
+        "name": "boneless pork shoulder (Boston butt), cut into 3–4 large chunks"
+      },
+      {
+        "amount": "1 tbsp",
+        "name": "smoked paprika"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "garlic powder"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "onion powder"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "½ tsp",
+        "name": "black pepper"
+      },
+      {
+        "amount": "1 cup",
+        "name": "chicken broth (or water)"
+      },
+      {
+        "group": "Quick slaw",
+        "amount": "1 bag (14 oz)",
+        "name": "coleslaw mix"
+      },
+      {
+        "group": "Quick slaw",
+        "amount": "⅓ cup",
+        "name": "mayo"
+      },
+      {
+        "group": "Quick slaw",
+        "amount": "1 tbsp",
+        "name": "apple cider vinegar"
+      },
+      {
+        "group": "Quick slaw",
+        "amount": "1 pinch",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Season the pork",
+        "text": "Rub the pork chunks with the smoked paprika, garlic powder, onion powder, salt, and pepper."
+      },
+      {
+        "title": "Load the pot",
+        "text": "Pour the broth into the Instant Pot and place the pork inside."
+      },
+      {
+        "title": "Pressure cook",
+        "text": "Lock the lid and cook on High Pressure for 60 minutes. Let the pressure release naturally for 15 minutes, then quick-release the rest."
+      },
+      {
+        "title": "Shred",
+        "text": "Shred the meat with two forks right in the pot juices."
+      },
+      {
+        "title": "Make the slaw and serve",
+        "text": "Toss the coleslaw mix with the mayo, vinegar, and salt. Serve the pulled pork right over the slaw."
+      }
+    ],
+    "tips": [],
+    "guide": false
+  },
+  {
+    "slug": "5-minute-garlic-butter-skillet-shrimp",
+    "photo": "",
+    "name": "5-Minute Garlic Butter Skillet Shrimp",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "10 min",
+    "servings": 3,
+    "yield": "2–3 servings",
+    "times": [
+      {
+        "label": "Prep",
+        "value": "5 min"
+      },
+      {
+        "label": "Cook",
+        "value": "4–5 min"
+      }
+    ],
+    "tags": [
+      "Keto",
+      "Stovetop",
+      "Quick",
+      "High-Protein"
+    ],
+    "notes": "",
+    "tagline": "Shrimp sautéed in garlic butter with red pepper flakes and a squeeze of lemon.",
+    "ingredients": [
+      {
+        "amount": "1 lb",
+        "name": "raw large shrimp, peeled and deveined (if frozen, thaw in a bowl of cold water for 10 minutes and pat dry)"
+      },
+      {
+        "amount": "3 tbsp",
+        "name": "butter"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "garlic powder (or 3 cloves minced garlic)"
+      },
+      {
+        "amount": "¼ tsp",
+        "name": "crushed red pepper flakes"
+      },
+      {
+        "amount": "",
+        "name": "salt and black pepper, to taste"
+      },
+      {
+        "amount": "1 tbsp",
+        "name": "lemon juice (about ½ lemon)"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Melt the butter",
+        "text": "Melt the butter in a skillet over medium-high heat."
+      },
+      {
+        "title": "Add the shrimp",
+        "text": "Add the shrimp in a single layer and season with the garlic powder, red pepper flakes, salt, and pepper."
+      },
+      {
+        "title": "Cook",
+        "text": "Cook for 2 minutes, flip each shrimp, and cook another 1–2 minutes until pink and opaque. Don't overcook or they get rubbery."
+      },
+      {
+        "title": "Finish",
+        "text": "Pull off the heat, squeeze the lemon juice over the top, and toss to coat."
+      }
+    ],
+    "tips": [
+      "Great over steamed broccoli or cauliflower rice."
+    ],
+    "guide": false
+  },
+  {
+    "slug": "the-carnivore-crunch",
+    "photo": "",
+    "name": "The Carnivore Crunch",
+    "category": "Snacks",
+    "difficulty": "Easy",
+    "time": "5 min",
+    "servings": null,
+    "yield": "About 3–3.5 cups (12–14 servings of ¼ cup)",
+    "times": [
+      {
+        "label": "Prep",
+        "value": "5 min"
+      }
+    ],
+    "tags": [
+      "Keto",
+      "No-Cook",
+      "Meal Prep"
+    ],
+    "notes": "",
+    "tagline": "A savory keto trail mix with nuts, pepitas, and jerky.",
+    "ingredients": [
+      {
+        "amount": "1 cup",
+        "name": "roasted salted almonds"
+      },
+      {
+        "amount": "1 cup",
+        "name": "pecan halves"
+      },
+      {
+        "amount": "½ cup",
+        "name": "macadamia nuts"
+      },
+      {
+        "amount": "½ cup",
+        "name": "roasted pumpkin seeds (pepitas)"
+      },
+      {
+        "amount": "½ cup",
+        "name": "chopped sugar-free beef jerky (or crushed pork rinds)"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Mix",
+        "text": "Toss everything together in a bowl and portion into snack bags."
+      }
+    ],
+    "tips": [
+      "If using pork rinds, add them right before eating so they stay crisp."
+    ],
+    "guide": false
+  },
+  {
+    "slug": "dark-chocolate-sea-salt-crunch",
+    "photo": "",
+    "name": "Dark Chocolate Sea Salt Crunch",
+    "category": "Snacks",
+    "difficulty": "Easy",
+    "time": "5 min",
+    "servings": null,
+    "yield": "About 3–3.5 cups (12–14 servings of ¼ cup)",
+    "times": [
+      {
+        "label": "Prep",
+        "value": "5 min"
+      }
+    ],
+    "tags": [
+      "Keto",
+      "No-Cook",
+      "Meal Prep"
+    ],
+    "notes": "",
+    "tagline": "A sweet and salty keto trail mix with pecans, walnuts, coconut, and sugar-free dark chocolate.",
+    "ingredients": [
+      {
+        "amount": "1 cup",
+        "name": "pecan halves"
+      },
+      {
+        "amount": "1 cup",
+        "name": "walnut halves"
+      },
+      {
+        "amount": "½ cup",
+        "name": "unsweetened coconut flakes (large chips work best)"
+      },
+      {
+        "amount": "½ cup",
+        "name": "sugar-free dark chocolate chips (like Lily's or Bake Believe)"
+      },
+      {
+        "amount": "2 tbsp",
+        "name": "cacao nibs (optional, for extra crunch)"
+      },
+      {
+        "amount": "¼ tsp",
+        "name": "flaky sea salt"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Mix and store",
+        "text": "Mix all the ingredients together in a bowl. Store in an airtight container or snack bags in a cool spot."
+      }
+    ],
+    "tips": [],
+    "guide": false
+  },
+  {
+    "slug": "chili-lime-smokehouse-mix",
+    "photo": "",
+    "name": "Chili-Lime Smokehouse Mix",
+    "category": "Snacks",
+    "difficulty": "Easy",
+    "time": "20 min",
+    "servings": null,
+    "yield": "About 3–3.5 cups (12–14 servings of ¼ cup)",
+    "times": [
+      {
+        "label": "Prep",
+        "value": "5 min"
+      },
+      {
+        "label": "Cook",
+        "value": "10–12 min"
+      }
+    ],
+    "tags": [
+      "Keto",
+      "Oven",
+      "Meal Prep"
+    ],
+    "notes": "",
+    "tagline": "A spicy, smoky roasted nut and seed mix.",
+    "ingredients": [
+      {
+        "amount": "1½ cups",
+        "name": "raw or dry-roasted almonds"
+      },
+      {
+        "amount": "1 cup",
+        "name": "roasted pumpkin seeds (pepitas)"
+      },
+      {
+        "amount": "½ cup",
+        "name": "roasted peanuts"
+      },
+      {
+        "amount": "1 tbsp",
+        "name": "melted butter or olive oil"
+      },
+      {
+        "group": "Seasoning",
+        "amount": "1 tsp",
+        "name": "smoked paprika"
+      },
+      {
+        "group": "Seasoning",
+        "amount": "½ tsp",
+        "name": "chili powder"
+      },
+      {
+        "group": "Seasoning",
+        "amount": "½ tsp",
+        "name": "cumin"
+      },
+      {
+        "group": "Seasoning",
+        "amount": "½ tsp",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Preheat",
+        "text": "Preheat the oven to 325°F."
+      },
+      {
+        "title": "Coat",
+        "text": "Toss the nuts and seeds with the melted butter or oil and all the spices until evenly coated."
+      },
+      {
+        "title": "Roast",
+        "text": "Spread on a baking sheet and roast for 10–12 minutes, stirring halfway."
+      },
+      {
+        "title": "Cool",
+        "text": "Let cool completely before bagging so it crisps up."
+      }
+    ],
+    "tips": [],
+    "guide": false
   }
 ]
