@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Check, ChevronLeft, ChevronRight, Clock3, Plus, Search, ShoppingCart, Users, X } from 'lucide-react'
 import { recipes, type Recipe } from '@/lib/recipes'
-import { SLOTS, addDays, dkey, fmtDay, isDupe, norm, weekStart, type Entry, type Idea, type Item, type Plan, type Slot, type Store } from '@/lib/hub-shared'
+import { SLOTS, addDays, dkey, fmtDay, hasIdea, isDupe, norm, weekStart, type Entry, type Idea, type Item, type Plan, type Slot, type Store } from '@/lib/hub-shared'
 import { useHub } from '@/lib/use-hub'
 import { Avatar, HubShell, PlatePhoto, RecipeRow, Sheet, useToast } from '@/components/hub/common'
 
@@ -89,7 +89,7 @@ function PlanScreen({ today, me, plan, ideas, stores, items, actions }: { today:
       </div>}
     {node}
 
-    {ideaPicker && <PlanPicker slot="Dinner" date={null} title="Add an idea" onClose={() => setIdeaPicker(false)} onPick={e => { actions.addIdea(e, 'Dinner'); setIdeaPicker(false) }} />}
+    {ideaPicker && <PlanPicker slot="Dinner" date={null} title="Add an idea" onClose={() => setIdeaPicker(false)} onPick={e => { if (!hasIdea(ideas, e)) actions.addIdea(e, 'Dinner'); setIdeaPicker(false) }} />}
     {assigning && <AssignSheet idea={assigning} today={today} plan={plan} onClose={() => setAssigning(null)} onPick={d => { actions.assignIdea(assigning, dkey(d)); say(`${entryName(assigning.entry)} is on ${fmtDay(d)}`); setAssigning(null) }} />}
     {picker && <PlanPicker slot={picker.slot} date={picker.date} onClose={() => setPicker(null)} onPick={e => { actions.setPlan(dkey(picker.date), picker.slot, e); setPicker(null) }} />}
     {shop && <WeekShop recipesPlanned={weekRecipes.map(e => e.recipe)} stores={stores} items={items} onClose={() => setShop(false)} onAdd={(storeId, list) => { actions.addItems(storeId, list); setShop(false); say(`Added ${list.length} items to ${stores.find(s => s.id === storeId)?.name}`) }} />}
