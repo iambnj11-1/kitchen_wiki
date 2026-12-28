@@ -6670,5 +6670,75 @@
       "About 4g net carbs per serving."
     ],
     "guide": false
+  },
+  {
+    "slug": "bacon-egg-cups",
+    "photo": "",
+    "name": "Bacon Egg Cups",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "25 min",
+    "servings": null,
+    "yield": "6 egg cups",
+    "times": [
+      {
+        "label": "Bake",
+        "value": "15–20 min"
+      }
+    ],
+    "tags": [
+      "Keto",
+      "Oven",
+      "Quick",
+      "High-Protein"
+    ],
+    "notes": "",
+    "tagline": "Eggs baked inside crisscrossed bacon cups in a muffin tin.",
+    "ingredients": [
+      {
+        "amount": "12 strips",
+        "name": "bacon (2 per cup)"
+      },
+      {
+        "amount": "6",
+        "name": "eggs"
+      },
+      {
+        "amount": "1 spoonful",
+        "name": "finely diced onion, per cup"
+      },
+      {
+        "amount": "",
+        "name": "salt, pepper, and any spices you like"
+      },
+      {
+        "amount": "",
+        "name": "oil or cooking spray, to grease the pan"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Preheat and grease",
+        "text": "Preheat the oven to 400°F (200°C) and grease a 6-cup muffin tin."
+      },
+      {
+        "title": "Line with bacon",
+        "text": "Line each muffin cup with 2 strips of bacon, crisscrossed."
+      },
+      {
+        "title": "Add the onion",
+        "text": "Toss a spoonful of finely diced onion into each cup."
+      },
+      {
+        "title": "Crack the eggs",
+        "text": "Crack 1 raw egg into each bacon cup and season with salt, pepper, and whatever spices you like."
+      },
+      {
+        "title": "Bake",
+        "text": "Bake at 400°F for 15–20 minutes, until the bacon is crispy and the egg whites are set."
+      }
+    ],
+    "tips": [],
+    "guide": false
   }
 ]
