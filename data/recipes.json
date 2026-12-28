@@ -6315,5 +6315,430 @@
       "No amounts yet. Add them after you make it."
     ],
     "guide": false
+  },
+  {
+    "slug": "crack-chicken",
+    "photo": "",
+    "name": "Crack Chicken",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "25 min",
+    "servings": 4,
+    "yield": "4 servings",
+    "times": [],
+    "tags": [
+      "Keto",
+      "Stovetop",
+      "Quick",
+      "High-Protein"
+    ],
+    "notes": "",
+    "tagline": "Shredded chicken in a creamy ranch, bacon, and cheddar sauce. About 4g net carbs per serving.",
+    "ingredients": [
+      {
+        "amount": "2 lbs",
+        "name": "boneless, skinless chicken breasts"
+      },
+      {
+        "amount": "¼ cup",
+        "name": "water or broth"
+      },
+      {
+        "amount": "8 oz",
+        "name": "cream cheese, cubed"
+      },
+      {
+        "amount": "1 packet",
+        "name": "ranch seasoning"
+      },
+      {
+        "amount": "6 strips",
+        "name": "cooked bacon, crumbled"
+      },
+      {
+        "amount": "1 cup",
+        "name": "shredded cheddar"
+      },
+      {
+        "amount": "¼ cup",
+        "name": "sliced green onions"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Cook the chicken",
+        "text": "Place the chicken in a skillet with the water or broth. Cover and cook 12–15 minutes until it reaches 165°F."
+      },
+      {
+        "title": "Shred",
+        "text": "Shred the chicken in the pan."
+      },
+      {
+        "title": "Make it creamy",
+        "text": "Stir in the cream cheese and ranch seasoning until melted."
+      },
+      {
+        "title": "Add the bacon and cheese",
+        "text": "Fold in the bacon and cheddar. Cover for 2 minutes to melt."
+      },
+      {
+        "title": "Serve",
+        "text": "Top with the green onions and serve."
+      }
+    ],
+    "tips": [
+      "About 4g net carbs per serving."
+    ],
+    "guide": false
+  },
+  {
+    "slug": "lemon-herb-chicken-thighs",
+    "photo": "",
+    "name": "Lemon Herb Chicken Thighs",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "25 min",
+    "servings": 4,
+    "yield": "4 servings",
+    "times": [],
+    "tags": [
+      "Keto",
+      "Stovetop",
+      "Oven",
+      "Quick",
+      "High-Protein"
+    ],
+    "notes": "",
+    "tagline": "Crispy-skinned chicken thighs with garlic, lemon, and herbs. About 1g net carb per serving.",
+    "ingredients": [
+      {
+        "amount": "4",
+        "name": "bone-in, skin-on chicken thighs"
+      },
+      {
+        "amount": "2 tbsp",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1 tbsp",
+        "name": "lemon juice"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "lemon zest"
+      },
+      {
+        "amount": "2 cloves",
+        "name": "garlic, minced"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "dried oregano"
+      },
+      {
+        "amount": "½ tsp",
+        "name": "thyme"
+      },
+      {
+        "amount": "",
+        "name": "salt and pepper"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Season",
+        "text": "Pat the thighs dry and season with salt, pepper, oregano, and thyme."
+      },
+      {
+        "title": "Sear",
+        "text": "Sear skin-side down in the olive oil over medium-high heat for 6–7 minutes until crispy."
+      },
+      {
+        "title": "Flip and add the lemon",
+        "text": "Flip and add the garlic, lemon juice, and zest."
+      },
+      {
+        "title": "Finish",
+        "text": "Cook 8–10 minutes more, or finish at 400°F, until the internal temperature reaches 165°F."
+      }
+    ],
+    "tips": [
+      "About 1g net carb per serving."
+    ],
+    "guide": false
+  },
+  {
+    "slug": "cajun-smoked-sausage-veggies",
+    "photo": "",
+    "name": "Cajun Smoked Sausage & Veggies",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "20 min",
+    "servings": 4,
+    "yield": "4 servings",
+    "times": [],
+    "tags": [
+      "Keto",
+      "Stovetop",
+      "Quick"
+    ],
+    "notes": "",
+    "tagline": "Smoked sausage with peppers, zucchini, and onion, cooked in a cast iron skillet. About 6g net carbs per serving.",
+    "ingredients": [
+      {
+        "amount": "14 oz",
+        "name": "smoked sausage, sliced"
+      },
+      {
+        "amount": "1",
+        "name": "red bell pepper, sliced"
+      },
+      {
+        "amount": "1",
+        "name": "green bell pepper, sliced"
+      },
+      {
+        "amount": "1 small",
+        "name": "zucchini, cut into half-moons"
+      },
+      {
+        "amount": "½ medium",
+        "name": "onion, sliced"
+      },
+      {
+        "amount": "2 tbsp",
+        "name": "butter or oil"
+      },
+      {
+        "amount": "1½ tbsp",
+        "name": "Cajun seasoning"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Heat the skillet",
+        "text": "Heat a cast iron skillet over medium-high heat."
+      },
+      {
+        "title": "Brown the sausage",
+        "text": "Brown the sausage slices 3–4 minutes, then set aside."
+      },
+      {
+        "title": "Sauté the veggies",
+        "text": "Melt the butter. Sauté the peppers, zucchini, and onion with the Cajun seasoning 6–8 minutes until tender-crisp."
+      },
+      {
+        "title": "Finish",
+        "text": "Return the sausage to the skillet, toss 2 minutes, and serve."
+      }
+    ],
+    "tips": [
+      "About 6g net carbs per serving."
+    ],
+    "guide": false
+  },
+  {
+    "slug": "chicken-fajitas",
+    "photo": "",
+    "name": "Chicken Fajitas",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "20 min",
+    "servings": 4,
+    "yield": "4 servings",
+    "times": [],
+    "tags": [
+      "Keto",
+      "Stovetop",
+      "Quick",
+      "High-Protein"
+    ],
+    "notes": "",
+    "tagline": "Seared chicken strips with peppers and onion, served in lettuce wraps or bowls. About 7g net carbs per serving.",
+    "ingredients": [
+      {
+        "amount": "1½ lbs",
+        "name": "chicken breast, sliced into strips"
+      },
+      {
+        "amount": "2",
+        "name": "bell peppers, sliced"
+      },
+      {
+        "amount": "½",
+        "name": "onion, sliced"
+      },
+      {
+        "amount": "2 tbsp",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1½ tbsp",
+        "name": "fajita seasoning (or chili powder, cumin, paprika, garlic powder)"
+      },
+      {
+        "amount": "",
+        "name": "lime juice"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Sear the chicken",
+        "text": "Toss the chicken with 1 tbsp of the oil and half the seasoning. Sear in a hot skillet 5–6 minutes until cooked through, then remove."
+      },
+      {
+        "title": "Cook the veggies",
+        "text": "Add the remaining oil, peppers, onion, and the rest of the seasoning. Cook 5–6 minutes."
+      },
+      {
+        "title": "Finish",
+        "text": "Return the chicken, squeeze fresh lime over the top, and serve in lettuce wraps or bowls."
+      }
+    ],
+    "tips": [
+      "About 7g net carbs per serving."
+    ],
+    "guide": false
+  },
+  {
+    "slug": "salmon-with-zucchini",
+    "photo": "",
+    "name": "Salmon with Zucchini",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "18 min",
+    "servings": 4,
+    "yield": "4 servings",
+    "times": [],
+    "tags": [
+      "Keto",
+      "Oven",
+      "Quick",
+      "High-Protein"
+    ],
+    "notes": "",
+    "tagline": "Sheet-pan salmon and zucchini with garlic and Italian seasoning. About 4g net carbs per serving.",
+    "ingredients": [
+      {
+        "amount": "4",
+        "name": "salmon fillets (6 oz each)"
+      },
+      {
+        "amount": "2 medium",
+        "name": "zucchini, sliced"
+      },
+      {
+        "amount": "2 tbsp",
+        "name": "olive oil or melted butter"
+      },
+      {
+        "amount": "2 cloves",
+        "name": "garlic, minced"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "Italian seasoning"
+      },
+      {
+        "amount": "",
+        "name": "lemon wedges"
+      },
+      {
+        "amount": "",
+        "name": "salt and pepper"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Preheat",
+        "text": "Preheat the oven to 400°F (200°C)."
+      },
+      {
+        "title": "Load the pan",
+        "text": "Place the salmon and zucchini on a lined sheet pan and drizzle with the oil or butter."
+      },
+      {
+        "title": "Season",
+        "text": "Season with the garlic, Italian seasoning, salt, and pepper."
+      },
+      {
+        "title": "Bake",
+        "text": "Bake 12–15 minutes until the salmon flakes easily and the zucchini is tender. Serve with lemon."
+      }
+    ],
+    "tips": [
+      "About 4g net carbs per serving."
+    ],
+    "guide": false
+  },
+  {
+    "slug": "bacon-egg-cups",
+    "photo": "",
+    "name": "Bacon Egg Cups",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "25 min",
+    "servings": null,
+    "yield": "6 egg cups",
+    "times": [
+      {
+        "label": "Bake",
+        "value": "15–20 min"
+      }
+    ],
+    "tags": [
+      "Keto",
+      "Oven",
+      "Quick",
+      "High-Protein"
+    ],
+    "notes": "",
+    "tagline": "Eggs baked inside crisscrossed bacon cups in a muffin tin.",
+    "ingredients": [
+      {
+        "amount": "12 strips",
+        "name": "bacon (2 per cup)"
+      },
+      {
+        "amount": "6",
+        "name": "eggs"
+      },
+      {
+        "amount": "1 spoonful",
+        "name": "finely diced onion, per cup"
+      },
+      {
+        "amount": "",
+        "name": "salt, pepper, and any spices you like"
+      },
+      {
+        "amount": "",
+        "name": "oil or cooking spray, to grease the pan"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Preheat and grease",
+        "text": "Preheat the oven to 400°F (200°C) and grease a 6-cup muffin tin."
+      },
+      {
+        "title": "Line with bacon",
+        "text": "Line each muffin cup with 2 strips of bacon, crisscrossed."
+      },
+      {
+        "title": "Add the onion",
+        "text": "Toss a spoonful of finely diced onion into each cup."
+      },
+      {
+        "title": "Crack the eggs",
+        "text": "Crack 1 raw egg into each bacon cup and season with salt, pepper, and whatever spices you like."
+      },
+      {
+        "title": "Bake",
+        "text": "Bake at 400°F for 15–20 minutes, until the bacon is crispy and the egg whites are set."
+      }
+    ],
+    "tips": [],
+    "guide": false
   }
 ]
