@@ -1,13 +1,13 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { ArrowLeft, BookOpen, Check, ChefHat, Clock3, Heart, Menu, Search, X, Utensils, Wheat, CakeSlice, CupSoda, Salad, CookingPot, Printer, Share2, Users, BookmarkCheck, Flame, Soup, Wrench, House, Copy, Camera, Sparkles, ArrowUpRight, ChevronDown } from 'lucide-react'
+import { ArrowLeft, BookOpen, Check, ChefHat, Clock3, Heart, Menu, Search, X, Utensils, Wheat, CakeSlice, CupSoda, Salad, CookingPot, Printer, Share2, Plus, Users, BookmarkCheck, Flame, Soup, Wrench, House, Copy, Camera, Sparkles, ArrowUpRight, ChevronDown } from 'lucide-react'
 import { recipes, categories, tags, withBase, type Ingredient, type Recipe } from '@/lib/recipes'
 import { useFavorites } from '@/lib/favorites'
 import { CookMode } from './cook-mode'
 import { BottomNav } from '@/components/hub/common'
 import { TopNav, categoryIcon, categoryMenuLabel } from '@/components/top-nav'
-import { RecipeActions, tile } from '@/components/hub/recipe-actions'
+import { RecipeActions, QuickAdd, openQuickAdd, tile } from '@/components/hub/recipe-actions'
 import './recipe-print.css'
 
 const quickTags = ['Faves', 'Keto', 'Quick', 'Instant Pot', 'Oven']
@@ -65,6 +65,7 @@ function RecipeCard({ recipe, onSelect, note }: { recipe: Recipe; onSelect: () =
           <button onClick={() => toggle(recipe.slug)} aria-label={saved ? `Remove ${recipe.name} from saved recipes` : `Save ${recipe.name}`} aria-pressed={saved} className="flex size-8 items-center justify-center rounded-full border border-border bg-card text-foreground">
             <Heart className={`size-4 ${saved ? 'fill-primary text-primary' : ''}`} />
           </button>
+          <button onClick={() => openQuickAdd(recipe.slug)} aria-label={`Add ${recipe.name} to ideas, plan or list`} className="flex size-8 items-center justify-center rounded-full border border-border bg-card text-foreground"><Plus className="size-4" /></button>
         </div>
       </div>
       <button onClick={onSelect} tabIndex={-1} aria-hidden="true" className="absolute -right-3 top-1/2 size-28 -translate-y-1/2 overflow-hidden rounded-full bg-muted shadow-md ring-4 ring-card sm:size-32">
@@ -351,6 +352,7 @@ export default function Page() {
         <footer className="mx-auto mt-12 max-w-[1280px] border-t border-border pt-5 text-center text-xs text-muted-foreground">Good food, no fuss. A little recipe box for your kitchen.</footer>
       </div>
     </div>
+  <QuickAdd />
   <BottomNav current="recipes" />
   </main>
 }
