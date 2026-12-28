@@ -1,8 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Calendar, Lightbulb, ShoppingCart } from 'lucide-react'
-import type { Recipe } from '@/lib/recipes'
+import { recipes, type Recipe } from '@/lib/recipes'
 import { SLOTS, addDays, dkey, fmtDay, type Slot } from '@/lib/hub-shared'
 import { useHub, type HubState } from '@/lib/use-hub'
 import { Sheet, useToast } from '@/components/hub/common'
@@ -66,6 +66,42 @@ function IdeaSheet({ recipe, actions, onClose, onDone }: Omit<Props, 'state'>) {
       <div><p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">Meal</p><div className="flex flex-wrap gap-2">{SLOTS.map(sl => <button key={sl} aria-pressed={slot === sl} onClick={() => setSlot(sl)} className={chip(slot === sl)}>{sl}</button>)}</div></div>
       <p className="text-xs text-muted-foreground">It goes on your Ideas tab. You can give it a day later.</p>
       <button onClick={() => { actions.addIdea({ recipe: recipe.slug }, slot); onDone(`${recipe.name} added to ideas`) }} className="h-12 w-full rounded-xl rounded-br-3xl bg-primary text-xs font-bold uppercase tracking-wider text-primary-foreground">Add to ideas</button>
+    </div>
+  </Sheet>
+}
+
+/** Event the recipe cards fire when the plus button is tapped. */
+export const QUICK_ADD = 'kitchen-quick-add'
+export const openQuickAdd = (slug: string) => window.dispatchEvent(new CustomEvent(QUICK_ADD, { detail: slug }))
+
+/** One shared host for the plus button on recipe cards: a small menu (Ideas, Plan, List) that opens the same sheets as the recipe page. The hub only loads once a card is tapped. */
+export function QuickAdd() {
+  const [recipe, setRecipe] = useState<Recipe | null>(null)
+  const { say, node } = useToast()
+  useEffect(() => {
+    const on = (e: Event) => setRecipe(recipes.find(r => r.slug === (e as CustomEvent<string>).detail) ?? null)
+    window.addEventListener(QUICK_ADD, on)
+    return () => window.removeEventListener(QUICK_ADD, on)
+  }, [])
+  return <>
+    {recipe && <QuickAddFlow recipe={recipe} onClose={() => setRecipe(null)} onDone={m => { setRecipe(null); say(m) }} />}
+    {node}
+  </>
+}
+
+function QuickAddFlow({ recipe, onClose, onDone }: { recipe: Recipe; onClose: () => void; onDone: (msg: string) => void }) {
+  const { state, status, actions } = useHub(!IS_MEMBERS)
+  const [step, setStep] = useState<'menu' | 'idea' | 'plan' | 'list'>('menu')
+  if (status !== 'ready' || !state) return null
+  if (step === 'idea') return <IdeaSheet recipe={recipe} actions={actions} onClose={onClose} onDone={onDone} />
+  if (step === 'plan') return <PlanSheet recipe={recipe} state={state} actions={actions} onClose={onClose} onDone={onDone} />
+  if (step === 'list') return <ListSheet recipe={recipe} state={state} actions={actions} onClose={onClose} onDone={onDone} />
+  const row = 'flex w-full items-center gap-3 rounded-xl border border-border px-4 py-3.5 text-left text-sm font-bold text-primary hover:border-primary/50'
+  return <Sheet title={recipe.name} subtitle="Add to…" label={`Add ${recipe.name}`} onClose={onClose}>
+    <div className="space-y-2 px-5 pb-6">
+      <button onClick={() => setStep('idea')} className={row}><Lightbulb className="size-5" />Ideas</button>
+      <button onClick={() => setStep('plan')} className={row}><Calendar className="size-5" />Meal plan</button>
+      <button onClick={() => setStep('list')} className={row}><ShoppingCart className="size-5" />Shopping list</button>
     </div>
   </Sheet>
 }
