@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { Calendar, Lightbulb, ShoppingCart } from 'lucide-react'
 import { recipes, type Recipe } from '@/lib/recipes'
-import { SLOTS, addDays, dkey, fmtDay, type Slot } from '@/lib/hub-shared'
+import { SLOTS, addDays, dkey, fmtDay, hasIdea, type Slot } from '@/lib/hub-shared'
 import { useHub, type HubState } from '@/lib/use-hub'
 import { Sheet, useToast } from '@/components/hub/common'
 import { IS_MEMBERS } from '@/lib/app-links'
@@ -25,7 +25,7 @@ export function RecipeActions({ recipe }: { recipe: Recipe }) {
     <button onClick={() => setSheet('idea')} aria-label="Add to ideas" className={tileIdle}><Lightbulb className="size-5" />Ideas</button>
     {sheet === 'list' && <ListSheet recipe={recipe} state={state} actions={actions} onClose={() => setSheet(null)} onDone={m => { setSheet(null); say(m) }} />}
     {sheet === 'plan' && <PlanSheet recipe={recipe} state={state} actions={actions} onClose={() => setSheet(null)} onDone={m => { setSheet(null); say(m) }} />}
-    {sheet === 'idea' && <IdeaSheet recipe={recipe} actions={actions} onClose={() => setSheet(null)} onDone={m => { setSheet(null); say(m) }} />}
+    {sheet === 'idea' && <IdeaSheet recipe={recipe} state={state} actions={actions} onClose={() => setSheet(null)} onDone={m => { setSheet(null); say(m) }} />}
     {node}
   </>
 }
@@ -58,14 +58,15 @@ function PlanSheet({ recipe, state, actions, onClose, onDone }: Props) {
   </Sheet>
 }
 
-function IdeaSheet({ recipe, actions, onClose, onDone }: Omit<Props, 'state'>) {
+function IdeaSheet({ recipe, state, actions, onClose, onDone }: Props) {
+  const already = hasIdea(state.ideas, { recipe: recipe.slug })
   const [slot, setSlot] = useState<Slot>('Dinner')
   const chip = (on: boolean) => `h-10 shrink-0 rounded-full border px-4 text-sm font-semibold ${on ? 'border-primary bg-primary text-primary-foreground' : 'border-border text-muted-foreground'}`
   return <Sheet title={`Add ${recipe.name} to ideas`} label="Add to ideas" onClose={onClose}>
     <div className="space-y-4 px-5 pb-6">
       <div><p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">Meal</p><div className="flex flex-wrap gap-2">{SLOTS.map(sl => <button key={sl} aria-pressed={slot === sl} onClick={() => setSlot(sl)} className={chip(slot === sl)}>{sl}</button>)}</div></div>
-      <p className="text-xs text-muted-foreground">It goes on your Ideas tab. You can give it a day later.</p>
-      <button onClick={() => { actions.addIdea({ recipe: recipe.slug }, slot); onDone(`${recipe.name} added to ideas`) }} className="h-12 w-full rounded-xl rounded-br-3xl bg-primary text-xs font-bold uppercase tracking-wider text-primary-foreground">Add to ideas</button>
+      <p className="text-xs text-muted-foreground">{already ? 'This one is already on your Ideas tab.' : 'It goes on your Ideas tab. You can give it a day later.'}</p>
+      <button onClick={() => { if (already) { onDone(`${recipe.name} is already in your ideas`); return } actions.addIdea({ recipe: recipe.slug }, slot); onDone(`${recipe.name} added to ideas`) }} className="h-12 w-full rounded-xl rounded-br-3xl bg-primary text-xs font-bold uppercase tracking-wider text-primary-foreground">Add to ideas</button>
     </div>
   </Sheet>
 }
@@ -89,11 +90,14 @@ export function QuickAdd() {
   </>
 }
 
-function QuickAddFlow({ recipe, onClose, onDone }: { recipe: Recipe; onClose: () => void; onDone: (msg: string) => void }) {
+function QuickAddFlow({ recipe, onClose, onDone: finish }: { recipe: Recipe; onClose: () => void; onDone: (msg: string) => void }) {
   const { state, status, actions } = useHub(!IS_MEMBERS)
   const [step, setStep] = useState<'menu' | 'idea' | 'plan' | 'list'>('menu')
-  if (status !== 'ready' || !state) return null
-  if (step === 'idea') return <IdeaSheet recipe={recipe} actions={actions} onClose={onClose} onDone={onDone} />
+  const [hidden, setHidden] = useState(false)
+  // Hide the sheet right away but stay mounted a moment so the change finishes saving before this unmounts.
+  const onDone = (msg: string) => { setHidden(true); window.setTimeout(() => finish(msg), 400) }
+  if (hidden || status !== 'ready' || !state) return null
+  if (step === 'idea') return <IdeaSheet recipe={recipe} state={state} actions={actions} onClose={onClose} onDone={onDone} />
   if (step === 'plan') return <PlanSheet recipe={recipe} state={state} actions={actions} onClose={onClose} onDone={onDone} />
   if (step === 'list') return <ListSheet recipe={recipe} state={state} actions={actions} onClose={onClose} onDone={onDone} />
   const row = 'flex w-full items-center gap-3 rounded-xl border border-border px-4 py-3.5 text-left text-sm font-bold text-primary hover:border-primary/50'

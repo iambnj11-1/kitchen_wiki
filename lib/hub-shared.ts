@@ -73,3 +73,7 @@ export const dkey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).
 export const addDays = (d: Date, n: number) => { const x = new Date(d); x.setDate(x.getDate() + n); return x }
 export const weekStart = (d: Date) => addDays(d, -((d.getDay() + 6) % 7))
 export const fmtDay = (d: Date) => d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
+
+/** True when this dish or note is already waiting on the Ideas list (ideas given a day don't count). */
+export const hasIdea = (ideas: Idea[] | undefined, entry: Entry) =>
+  (ideas ?? []).some(i => i.assigned === null && ('recipe' in entry ? 'recipe' in i.entry && i.entry.recipe === entry.recipe : 'note' in i.entry && i.entry.note.trim().toLowerCase() === entry.note.trim().toLowerCase()))
