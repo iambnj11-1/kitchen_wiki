@@ -1,13 +1,13 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { ArrowLeft, BookOpen, Check, ChefHat, Clock3, Heart, Menu, Search, X, Utensils, Wheat, CakeSlice, CupSoda, Salad, CookingPot, Printer, Users, BookmarkCheck, Flame, Soup, Wrench, House, Copy, Camera, Sparkles, ArrowUpRight, ChevronDown } from 'lucide-react'
+import { ArrowLeft, BookOpen, Check, ChefHat, Clock3, Heart, Menu, Search, X, Utensils, Wheat, CakeSlice, CupSoda, Salad, CookingPot, Printer, Share2, Users, BookmarkCheck, Flame, Soup, Wrench, House, Copy, Camera, Sparkles, ArrowUpRight, ChevronDown } from 'lucide-react'
 import { recipes, categories, tags, withBase, type Ingredient, type Recipe } from '@/lib/recipes'
 import { useFavorites } from '@/lib/favorites'
 import { CookMode } from './cook-mode'
 import { BottomNav } from '@/components/hub/common'
 import { TopNav, categoryIcon, categoryMenuLabel } from '@/components/top-nav'
-import { RecipeActions } from '@/components/hub/recipe-actions'
+import { RecipeActions, tile } from '@/components/hub/recipe-actions'
 import './recipe-print.css'
 
 const quickTags = ['Faves', 'Keto', 'Quick', 'One-Pot', 'Breakfast', 'Instant Pot', 'Kid-Friendly', 'Oven']
@@ -100,6 +100,11 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
   const toggleAllIngredients = () => {
     setChecked(allIngredientsChecked ? [] : recipe.ingredients.map((_, index) => index))
   }
+  const share = async () => {
+    const url = window.location.href
+    if (navigator.share) { try { await navigator.share({ title: recipe.name, url }); return } catch (e) { if ((e as Error).name === 'AbortError') return } }
+    copyLink()
+  }
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href)
@@ -126,11 +131,10 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
               {stats.map(stat => <div key={stat.label} className="min-w-0 px-1 py-3 sm:px-2 sm:py-4"><p className="text-xs text-muted-foreground">{stat.label}</p><p className="mt-1 break-words text-[13px] font-bold leading-tight sm:text-base">{stat.value}</p></div>)}
             </div>
             <p className="mx-auto mt-5 max-w-[520px] font-serif text-base italic leading-relaxed text-muted-foreground sm:text-lg">{recipe.tagline ?? recipe.notes}</p>
-            <div className="no-print mt-5 flex flex-wrap items-center justify-center gap-3">
-              <button onClick={() => toggle(recipe.slug)} className="flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground"><BookmarkCheck className="size-4" />{saved ? 'Recipe saved' : 'Save recipe'}</button>
+            <div className="no-print mx-auto mt-5 flex max-w-md items-stretch gap-2">
               <RecipeActions recipe={recipe} />
-              <button onClick={() => window.print()} aria-label="Print recipe" title="Print recipe" className="flex size-11 items-center justify-center rounded-full border border-border text-foreground transition hover:border-primary hover:text-primary"><Printer className="size-4" /></button>
-              <button onClick={copyLink} aria-label={copied ? 'Link copied' : 'Copy recipe link'} title={copied ? 'Link copied' : 'Copy link'} className="flex size-11 items-center justify-center rounded-full border border-border text-foreground transition hover:border-primary hover:text-primary"><Copy className="size-4" /></button>
+              <button onClick={() => window.print()} aria-label="Print recipe" className={`${tile} border-border bg-card text-primary hover:border-primary/50`}><Printer className="size-5" />Print</button>
+              <button onClick={share} aria-label={copied ? 'Link copied' : 'Share recipe'} className={`${tile} border-border bg-card text-primary hover:border-primary/50`}>{copied ? <Check className="size-5" /> : <Share2 className="size-5" />}{copied ? 'Copied' : 'Share'}</button>
             </div>
           </section>
           <div className="recipe-divider no-print mt-8 border-t border-border" />
