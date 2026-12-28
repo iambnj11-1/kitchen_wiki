@@ -10,7 +10,7 @@ import { TopNav, categoryIcon, categoryMenuLabel } from '@/components/top-nav'
 import { RecipeActions } from '@/components/hub/recipe-actions'
 import './recipe-print.css'
 
-const quickTags = ['Faves', 'Quick', 'One-Pot', 'Breakfast', 'Instant Pot', 'Kid-Friendly', 'Oven']
+const quickTags = ['Faves', 'Keto', 'Quick', 'One-Pot', 'Breakfast', 'Instant Pot', 'Kid-Friendly', 'Oven']
 const tagLabel = (t: string) => (t === 'Quick' ? 'Under 30' : t)
 const categoryLabel = (category: string) => category === 'Baked Goods & Breads' ? 'BREADS' : category === 'Condiments & Sauces' ? 'SAUCES' : category === 'Techniques & Skills' ? 'TECHNIQUES' : category === 'Home & Non-Food' ? 'HOME' : category.toUpperCase()
 
