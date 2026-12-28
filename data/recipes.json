@@ -6740,5 +6740,63 @@
     ],
     "tips": [],
     "guide": false
+  },
+  {
+    "slug": "instant-pot-sweet-potatoes",
+    "photo": "",
+    "name": "Instant Pot Sweet Potatoes",
+    "category": "Sides",
+    "difficulty": "Easy",
+    "time": "40 min",
+    "servings": null,
+    "times": [
+      {
+        "label": "Pressure cook",
+        "value": "12–30 min, by size"
+      },
+      {
+        "label": "Natural release",
+        "value": "10 min"
+      }
+    ],
+    "tags": [
+      "Instant Pot"
+    ],
+    "notes": "",
+    "tagline": "Whole sweet potatoes steamed on the trivet in the Instant Pot.",
+    "ingredients": [
+      {
+        "amount": "",
+        "name": "sweet potatoes, whole"
+      },
+      {
+        "amount": "1 cup",
+        "name": "cold water (1½ cups for an 8-quart pot)"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Prep and pierce",
+        "text": "Scrub the sweet potatoes clean and pierce each one 6–8 times with a fork or knife."
+      },
+      {
+        "title": "Set up the pot",
+        "text": "Place the metal trivet in the bottom of the Instant Pot and add 1 cup of cold water (1½ cups for an 8-quart pot)."
+      },
+      {
+        "title": "Arrange",
+        "text": "Place the whole sweet potatoes on the trivet in a single layer."
+      },
+      {
+        "title": "Pressure cook",
+        "text": "Secure the lid, set the valve to Sealing, and cook on High pressure based on size: 12–15 minutes for small, 15–20 minutes for medium, or 25–30 minutes for large."
+      },
+      {
+        "title": "Release and serve",
+        "text": "Allow a 10-minute natural pressure release, quick-release any remaining pressure, and remove with tongs."
+      }
+    ],
+    "tips": [],
+    "guide": false
   }
 ]
