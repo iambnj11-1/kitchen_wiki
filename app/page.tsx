@@ -10,7 +10,10 @@ import { TopNav, categoryIcon, categoryMenuLabel } from '@/components/top-nav'
 import { RecipeActions, tile } from '@/components/hub/recipe-actions'
 import './recipe-print.css'
 
-const quickTags = ['Faves', 'Keto', 'Quick', 'One-Pot', 'Breakfast', 'Instant Pot', 'Kid-Friendly', 'Oven']
+const quickTags = ['Faves', 'Keto', 'Quick', 'Instant Pot', 'Oven']
+// Tags that still exist on recipes (and in the editor) but no longer get a filter pill.
+const hiddenFilterTags = ['Freezer-Friendly', 'Meal Prep', 'High-Protein', 'Kid-Friendly', 'Make-Ahead']
+const dishTypes = ['Mains', 'Sides', 'Snacks', 'Desserts', 'Beverages', 'Baked Goods & Breads', 'Condiments & Sauces']
 const tagLabel = (t: string) => (t === 'Quick' ? 'Under 30' : t)
 const categoryLabel = (category: string) => category === 'Baked Goods & Breads' ? 'BREADS' : category === 'Condiments & Sauces' ? 'SAUCES' : category === 'Techniques & Skills' ? 'TECHNIQUES' : category === 'Home & Non-Food' ? 'HOME' : category.toUpperCase()
 
@@ -234,7 +237,8 @@ export default function Page() {
   }, [])
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('All recipes')
-  const [tag, setTag] = useState('')
+  const [sel, setSel] = useState<string[]>([])
+  const [types, setTypes] = useState<string[]>([])
   const [showAllTags, setShowAllTags] = useState(false)
   const [showAll, setShowAll] = useState(false)
   // Keep the filters in the address so a refresh (or a shared link) stays on the same page instead of going home.
@@ -243,7 +247,8 @@ export default function Page() {
     const q = new URLSearchParams(window.location.search)
     const c = q.get('c')
     if (c && (c === 'Favorites' || recipes.some(r => r.category === c))) setCategory(c)
-    setTag(q.get('t') ?? '')
+    setSel((q.get('t') ?? '').split(',').filter(t => t === 'Faves' || (tags.includes(t) && !hiddenFilterTags.includes(t))))
+    setTypes((q.get('ty') ?? '').split(',').filter(t => dishTypes.includes(t)))
     setSearch(q.get('q') ?? '')
     setShowAll(q.get('all') === '1')
     setUrlReady(true)
@@ -252,12 +257,13 @@ export default function Page() {
     if (!urlReady) return
     const q = new URLSearchParams()
     if (category !== 'All recipes') q.set('c', category)
-    if (tag) q.set('t', tag)
+    if (sel.length) q.set('t', sel.join(','))
+    if (types.length) q.set('ty', types.join(','))
     if (search) q.set('q', search)
     if (showAll) q.set('all', '1')
     const qs = q.toString()
     window.history.replaceState(window.history.state, '', window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash)
-  }, [urlReady, category, tag, search, showAll])
+  }, [urlReady, category, sel, types, search, showAll])
   const heroRef = useRef<HTMLElement>(null)
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -268,8 +274,10 @@ export default function Page() {
   }, [])
   const { slugs: favSlugs, count: favCount } = useFavorites()
   const words = useMemo(() => search.toLowerCase().split(/[\s,]+/).filter(w => w.length > 1).map(w => w.replace(/s$/, '')), [search])
+  const isType = (c: string) => dishTypes.includes(c)
+  const activeTypes = isType(category) ? [category] : types
   const { matches, partials } = useMemo(() => {
-    const inScope = recipes.filter(recipe => (category === 'All recipes' || (category === 'Favorites' ? favSlugs.includes(recipe.slug) : recipe.category === category)) && (!tag || (tag === 'Faves' ? favSlugs.includes(recipe.slug) : recipe.tags.includes(tag))))
+    const inScope = recipes.filter(recipe => (category === 'All recipes' || isType(category) || (category === 'Favorites' ? favSlugs.includes(recipe.slug) : recipe.category === category)) && (!activeTypes.length || activeTypes.includes(recipe.category)) && sel.every(t => (t === 'Faves' ? favSlugs.includes(recipe.slug) : recipe.tags.includes(t))))
     if (!words.length) return { matches: inScope.map(recipe => ({ recipe, missing: [] as string[] })), partials: [] as { recipe: Recipe; missing: string[] }[] }
     const scored = inScope.map(recipe => {
       const hay = `${recipe.name} ${recipe.category} ${recipe.tags.join(' ')} ${recipe.ingredients.map(i => i.name).join(' ')}`.toLowerCase()
@@ -279,14 +287,23 @@ export default function Page() {
     const full = scored.filter(r => !r.missing.length)
     const part = scored.filter(r => r.missing.length && r.hit >= Math.ceil(words.length / 2)).sort((x, y) => y.hit - x.hit)
     return { matches: full, partials: part }
-  }, [words, category, tag, favSlugs])
+  }, [words, category, sel, activeTypes, favSlugs])
   const filtered = matches
   const featured = useMemo(() => recipes.filter(r => r.photo && isFood(r.category)).slice(0, 6), [])
   const heroPhotos = useMemo(() => recipes.filter(r => r.photo && isFood(r.category)).slice(6, 8), [])
-  const home = !words.length && !tag && category === 'All recipes' && !showAll
+  const home = !words.length && !sel.length && !activeTypes.length && category === 'All recipes' && !showAll
   const showFeatured = home
-  const changeCategory = (item: string) => { setCategory(item); setTag(''); setShowAll(false); window.scrollTo({ top: 0 }) }
-  if (selectedRecipe) return <RecipeDetail recipe={selectedRecipe} onBack={() => setSelectedRecipe(null)} onNavigate={item => { setCategory(item); setTag(''); setShowAll(false); setSelectedRecipe(null) }} />
+  const changeCategory = (item: string) => { setCategory(item); setSel([]); setTypes([]); setShowAll(false); window.scrollTo({ top: 0 }) }
+  const toggleTag = (t: string) => setSel(cur => (cur.includes(t) ? cur.filter(x => x !== t) : [...cur, t]))
+  const toggleType = (t: string) => {
+    const next = activeTypes.includes(t) ? activeTypes.filter(x => x !== t) : [...activeTypes, t]
+    if (category !== 'Favorites') setCategory('All recipes')
+    setTypes(next)
+    setShowAll(true)
+  }
+  const pill = (on: boolean) => `rounded-full border px-4 py-2 text-xs font-semibold transition ${on ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground hover:border-primary/50'}`
+  const filterTags = tags.filter(t => !hiddenFilterTags.includes(t))
+  if (selectedRecipe) return <RecipeDetail recipe={selectedRecipe} onBack={() => setSelectedRecipe(null)} onNavigate={item => { setCategory(item); setSel([]); setTypes([]); setShowAll(false); setSelectedRecipe(null) }} />
 
   return <main className={`min-h-screen bg-card text-foreground pb-20 md:pb-0`}>
     <div className="min-h-screen">
@@ -308,10 +325,12 @@ export default function Page() {
             </div>}
           </section>
           {!home && <>
-          <div id="all-recipes" className="mt-9 flex scroll-mt-6 items-end justify-between"><h2 className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">{words.length ? 'Matches' : category === 'All recipes' ? 'All recipes' : categoryMenuLabel(category)}</h2><span className="pb-1 text-xs text-muted-foreground">{filtered.length} recipes</span></div>
+          <div id="all-recipes" className="mt-9 flex scroll-mt-6 items-end justify-between"><h2 className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">{words.length ? 'Matches' : activeTypes.length ? activeTypes.map(categoryMenuLabel).join(' & ') : category === 'All recipes' ? 'All recipes' : categoryMenuLabel(category)}</h2><span className="pb-1 text-xs text-muted-foreground">{filtered.length} recipes</span></div>
           <div className="mt-4 flex flex-wrap gap-2" aria-label="Filter by tag">
-            <button onClick={() => { setTag(''); setShowAll(true) }} className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${!tag ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground hover:border-primary/50'}`}>All</button>
-            {(showAllTags ? tags.filter(t => t !== 'Make-Ahead') : quickTags.filter(t => t === 'Faves' || tags.includes(t))).map(item => <button key={item} onClick={() => setTag(tag === item ? '' : item)} className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${tag === item ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground hover:border-primary/50'}`}>{tagLabel(item)}</button>)}
+            <button onClick={() => { setSel([]); setTypes([]); setCategory(c => (c === 'Favorites' ? c : 'All recipes')); setShowAll(true) }} className={pill(!sel.length && !activeTypes.length)}>All</button>
+            {dishTypes.map(item => <button key={item} aria-pressed={activeTypes.includes(item)} onClick={() => toggleType(item)} className={pill(activeTypes.includes(item))}>{categoryMenuLabel(item)}</button>)}
+            <span aria-hidden className="mx-1 w-px self-stretch bg-border" />
+            {(showAllTags ? filterTags : quickTags.filter(t => t === 'Faves' || filterTags.includes(t))).map(item => <button key={item} aria-pressed={sel.includes(item)} onClick={() => toggleTag(item)} className={pill(sel.includes(item))}>{tagLabel(item)}</button>)}
             <button onClick={() => setShowAllTags(!showAllTags)} className="rounded-full px-3 py-2 text-xs font-semibold text-primary underline decoration-primary/40 underline-offset-4">{showAllTags ? 'Fewer filters' : 'All tags +'}</button>
           </div>
           </>}
@@ -327,7 +346,7 @@ export default function Page() {
             {partials.map(({ recipe, missing }, i) => <Reveal key={recipe.name} delay={(i % 3) * 90}><RecipeCard recipe={recipe} note={`Missing: ${missing.join(', ')}`} onSelect={() => { setSelectedRecipe(recipe); window.scrollTo({ top: 0 }) }} /></Reveal>)}
           </div>
         </section>}
-        {!filtered.length && !partials.length && <div className="mx-auto mt-10 max-w-[1280px] rounded-xl border border-border px-6 py-14 text-center"><Search className="mx-auto size-6 text-muted-foreground" /><p className="mt-3 text-sm text-muted-foreground">{category === 'Favorites' && !search && !tag ? 'No favorites yet. Tap the heart on a recipe to save it here.' : 'No recipes found. Try another search or filter.'}</p></div>}
+        {!filtered.length && !partials.length && <div className="mx-auto mt-10 max-w-[1280px] rounded-xl border border-border px-6 py-14 text-center"><Search className="mx-auto size-6 text-muted-foreground" /><p className="mt-3 text-sm text-muted-foreground">{category === 'Favorites' && !search && !sel.length && !types.length ? 'No favorites yet. Tap the heart on a recipe to save it here.' : 'No recipes found. Try another search or filter.'}</p></div>}
         </>}
         <footer className="mx-auto mt-12 max-w-[1280px] border-t border-border pt-5 text-center text-xs text-muted-foreground">Good food, no fuss. A little recipe box for your kitchen.</footer>
       </div>
