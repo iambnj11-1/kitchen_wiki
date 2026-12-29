@@ -6817,66 +6817,62 @@
       },
       {
         "label": "Soak",
-        "value": "30–60 min"
+        "value": "30 min – 1 hr"
       }
     ],
     "tagline": "Clean after every 5–10 uses, or sooner if white mineral scale builds up on the bottom.",
     "ingredients": [
       {
         "amount": "",
-        "name": "White distilled vinegar (5% acidity), or citric acid powder"
+        "name": "White distilled vinegar, or food-grade citric acid / distiller cleaning powder"
       },
       {
         "amount": "",
-        "name": "Warm tap water"
+        "name": "Warm or hot water"
       },
       {
         "amount": "",
-        "name": "Mild dish soap (for the carafe only)"
+        "name": "Mild dish soap (for the collection bottle)"
       },
       {
         "amount": "",
-        "name": "Soft sponge or microfiber cloth (non-abrasive)"
-      },
-      {
-        "amount": "",
-        "name": "Soft-bristled brush (for tight corners)"
+        "name": "Soft brush, cloth or non-abrasive sponge"
       }
     ],
     "steps": [
       {
         "title": "Unplug and cool",
-        "text": "Disconnect the power cord and let the boiling chamber cool for at least 30 minutes before opening the lid."
+        "text": "Disconnect the power cord and let the distiller cool completely before handling or opening."
       },
       {
-        "title": "Fill with cleaning solution",
-        "text": "With vinegar: pour equal parts white vinegar and warm water into the stainless-steel chamber until the scale is covered. With citric acid: fill with warm water past the scale line and stir in 2–4 tablespoons of citric acid crystals. Never fill past the MAX line."
+        "title": "Empty and rinse",
+        "text": "Pour out any remaining water from the stainless steel boiling chamber, rinse with clean water, and wipe the exterior with a damp cloth."
       },
       {
-        "title": "Soak or heat to loosen scale",
-        "text": "Light buildup: let it soak with the top lid off for 30–60 minutes. Heavy crust: leave the top lid off, plug in the base, and press Reset/Start. Let the solution heat and bubble for 10–15 minutes, then unplug and let it cool for 20 minutes."
+        "title": "Add descaling solution",
+        "text": "Pour in a 50/50 mix of white distilled vinegar and warm or hot water (or food-grade citric acid / distiller cleaning powder in hot water) to cover mineral buildup without exceeding the MAX line."
       },
       {
-        "title": "Scrub and empty",
-        "text": "Pour the used solution down the sink. Gently wipe away the loosened residue with a soft sponge or brush. Don't use steel wool, metal scrapers or abrasive pads. They scratch the steel and make future scale stick faster."
+        "title": "Soak",
+        "text": "Let the solution soak for 30 minutes to 1 hour (or longer for heavy buildup). For stubborn scale, briefly heat for 5–10 minutes, then unplug and continue soaking."
+      },
+      {
+        "title": "Scrub gently",
+        "text": "Use a soft brush, cloth, or non-abrasive sponge to loosen remaining deposits. Avoid steel wool, abrasive cleaners, or bleach."
       },
       {
         "title": "Rinse thoroughly",
-        "text": "Rinse the inside of the boiling chamber 3–4 times with clean water. Keep water away from the exterior power socket and bottom vents."
+        "text": "Drain the solution and rinse the boiling chamber multiple times with clean water until all residue and vinegar odor are gone. Wipe electrical plugs dry if damp."
       },
       {
-        "title": "Clean the lid, exterior and carafe",
-        "text": "Wipe the underside of the condenser lid and the outer housing with a damp microfiber cloth. Wash the collection carafe in warm, soapy water and rinse well. Replace the activated carbon filter sachet in the spout every 3–4 weeks (remove it before cleaning)."
-      },
-      {
-        "title": "Run a flush cycle",
-        "text": "Reassemble the unit, fill with clean water and run one full distillation cycle. Discard this first batch of water to clear any leftover vinegar taste or smell."
+        "title": "Clean collection bottle and replace filter",
+        "text": "Wash the 4L bottle with warm water and mild dish soap, rinse, and air-dry. Replace the activated carbon filter sachet inside the water outlet nozzle every 2–3 months (or 30–40 cycles)."
       }
     ],
     "tips": [
-      "Never heat vinegar or citric acid with the top condenser lid attached. The acidic steam damages the internal cooling coils and ruins the carbon filter.",
-      "Never submerge the main boiling base in water.",
-      "Replace the carbon filter sachet every 3–4 weeks."
+      "To finish, run one plain-water cycle and discard the first batch.",
+      "When heating the descaling solution, keep the top condenser lid off. Acidic steam can damage the cooling coils and the carbon filter.",
+      "Never submerge the main boiling base in water."
     ]
   }
 ]
