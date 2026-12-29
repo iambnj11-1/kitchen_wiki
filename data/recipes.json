@@ -6798,5 +6798,85 @@
     ],
     "tips": [],
     "guide": false
+  },
+  {
+    "slug": "rysun-water-distiller-cleaning-guide",
+    "photo": "",
+    "difficulty": "Easy",
+    "servings": null,
+    "tags": [],
+    "notes": "Clean after every 5–10 uses, or sooner if white mineral scale builds up on the bottom.",
+    "category": "Home & Non-Food",
+    "guide": false,
+    "name": "Rysun Water Distiller Cleaning Guide",
+    "time": "15 min + soak",
+    "times": [
+      {
+        "label": "Active",
+        "value": "~15 min"
+      },
+      {
+        "label": "Soak",
+        "value": "30–60 min"
+      }
+    ],
+    "tagline": "Clean after every 5–10 uses, or sooner if white mineral scale builds up on the bottom.",
+    "ingredients": [
+      {
+        "amount": "",
+        "name": "White distilled vinegar (5% acidity), or citric acid powder"
+      },
+      {
+        "amount": "",
+        "name": "Warm tap water"
+      },
+      {
+        "amount": "",
+        "name": "Mild dish soap (for the carafe only)"
+      },
+      {
+        "amount": "",
+        "name": "Soft sponge or microfiber cloth (non-abrasive)"
+      },
+      {
+        "amount": "",
+        "name": "Soft-bristled brush (for tight corners)"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Unplug and cool",
+        "text": "Disconnect the power cord and let the boiling chamber cool for at least 30 minutes before opening the lid."
+      },
+      {
+        "title": "Fill with cleaning solution",
+        "text": "With vinegar: pour equal parts white vinegar and warm water into the stainless-steel chamber until the scale is covered. With citric acid: fill with warm water past the scale line and stir in 2–4 tablespoons of citric acid crystals. Never fill past the MAX line."
+      },
+      {
+        "title": "Soak or heat to loosen scale",
+        "text": "Light buildup: let it soak with the top lid off for 30–60 minutes. Heavy crust: leave the top lid off, plug in the base, and press Reset/Start. Let the solution heat and bubble for 10–15 minutes, then unplug and let it cool for 20 minutes."
+      },
+      {
+        "title": "Scrub and empty",
+        "text": "Pour the used solution down the sink. Gently wipe away the loosened residue with a soft sponge or brush. Don't use steel wool, metal scrapers or abrasive pads. They scratch the steel and make future scale stick faster."
+      },
+      {
+        "title": "Rinse thoroughly",
+        "text": "Rinse the inside of the boiling chamber 3–4 times with clean water. Keep water away from the exterior power socket and bottom vents."
+      },
+      {
+        "title": "Clean the lid, exterior and carafe",
+        "text": "Wipe the underside of the condenser lid and the outer housing with a damp microfiber cloth. Wash the collection carafe in warm, soapy water and rinse well. Replace the activated carbon filter sachet in the spout every 3–4 weeks (remove it before cleaning)."
+      },
+      {
+        "title": "Run a flush cycle",
+        "text": "Reassemble the unit, fill with clean water and run one full distillation cycle. Discard this first batch of water to clear any leftover vinegar taste or smell."
+      }
+    ],
+    "tips": [
+      "Never heat vinegar or citric acid with the top condenser lid attached. The acidic steam damages the internal cooling coils and ruins the carbon filter.",
+      "Never submerge the main boiling base in water.",
+      "Replace the carbon filter sachet every 3–4 weeks."
+    ]
   }
 ]
