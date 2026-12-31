@@ -5,13 +5,13 @@ import { BookOpen, CakeSlice, ChefHat, ChevronDown, CookingPot, CupSoda, Heart, 
 import { appHref } from '@/lib/app-links'
 
 export const categoryIcon: Record<string, typeof ChefHat> = {
-  'All recipes': BookOpen, Favorites: Heart, Mains: CookingPot, Sides: Salad, 'Condiments & Sauces': Soup,
+  'All recipes': BookOpen, Favorites: Heart, Mains: CookingPot, Sides: Salad, 'Sauces & Seasonings': Soup,
   'Baked Goods & Breads': Wheat, Desserts: CakeSlice, Beverages: CupSoda, Snacks: Utensils,
   'Techniques & Skills': Wrench, 'Home & Non-Food': House,
 }
-export const categoryMenuLabel = (item: string) => item === 'Condiments & Sauces' ? 'Sauces' : item === 'Baked Goods & Breads' ? 'Breads' : item === 'Techniques & Skills' ? 'Techniques' : item === 'Home & Non-Food' ? 'Home' : item
+export const categoryMenuLabel = (item: string) => item === 'Baked Goods & Breads' ? 'Breads' : item === 'Techniques & Skills' ? 'Techniques' : item === 'Home & Non-Food' ? 'Home' : item
 
-const recipeMenu = ['Mains', 'Sides', 'Condiments & Sauces', 'Baked Goods & Breads', 'Desserts', 'Beverages', 'Snacks']
+const recipeMenu = ['Mains', 'Sides', 'Sauces & Seasonings', 'Baked Goods & Breads', 'Desserts', 'Beverages', 'Snacks']
 
 export function TopNav({ category, favCount, onNavigate, current = 'home' }: { category: string; favCount: number; onNavigate: (category: string) => void; current?: 'home' | 'list' | 'plan' | 'cook' | 'pantry' }) {
   const [open, setOpen] = useState(false)
