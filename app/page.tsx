@@ -1,5 +1,6 @@
 'use client'
 
+import { flushSync } from 'react-dom'
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { ArrowLeft, BookOpen, Check, ChefHat, Clock3, Heart, Menu, Search, X, Utensils, Wheat, CakeSlice, CupSoda, Salad, CookingPot, Printer, Share2, Plus, Users, BookmarkCheck, Flame, Soup, Wrench, House, Copy, Camera, Sparkles, ArrowUpRight, ChevronDown } from 'lucide-react'
 import { recipes, categories, tags, withBase, type Ingredient, type Recipe } from '@/lib/recipes'
@@ -77,7 +78,7 @@ function RecipeCard({ recipe, onSelect, note }: { recipe: Recipe; onSelect: () =
 }
 
 
-function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: () => void; onNavigate: (category: string) => void }) {
+function RecipeDetail({ recipe, onBack, onSearch, onNavigate }: { recipe: Recipe; onBack: () => void; onSearch: () => void; onNavigate: (category: string) => void }) {
   const [checked, setChecked] = useState<number[]>([])
   const { has, toggle, count: favCount } = useFavorites()
   const saved = has(recipe.slug)
@@ -124,7 +125,7 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
     <div className="min-h-screen">
       <TopNav category={recipe.category} favCount={favCount} onNavigate={onNavigate} />
       <div className="min-w-0 flex-1 bg-card">
-        <div className="no-print mx-auto max-w-[1280px] px-5 pb-1 pt-5 sm:px-8 md:px-10"><button onClick={onBack} className="flex items-center gap-2 text-sm text-muted-foreground transition hover:text-foreground"><ArrowLeft className="size-4" />Back to all recipes</button></div>
+        <div className="no-print mx-auto max-w-[1280px] px-5 pb-1 pt-5 sm:px-8 md:px-10"><div className="flex items-center justify-between"><button onClick={onBack} className="flex items-center gap-2 text-sm text-muted-foreground transition hover:text-foreground"><ArrowLeft className="size-4" />Back to all recipes</button><button onClick={onSearch} aria-label="Search recipes" className="flex size-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition hover:border-primary/50 hover:text-foreground"><Search className="size-5" /></button></div></div>
         <div className="recipe-content-container mx-auto max-w-[1280px] px-5 pb-10 sm:px-8 md:px-10">
           <div className="recipe-banner h-[200px] overflow-hidden rounded-xl bg-muted sm:h-[260px] lg:h-[320px]">
             <RecipePhoto recipe={recipe} className="size-full object-cover" />
@@ -305,7 +306,7 @@ export default function Page() {
   }
   const pill = (on: boolean) => `rounded-full border px-3 py-2 text-xs font-semibold transition ${on ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground hover:border-primary/50'}`
   const filterTags = tags.filter(t => !hiddenFilterTags.includes(t))
-  if (selectedRecipe) return <RecipeDetail recipe={selectedRecipe} onBack={() => setSelectedRecipe(null)} onNavigate={item => { setCategory(item); setSel([]); setTypes([]); setShowAll(false); setSelectedRecipe(null) }} />
+  if (selectedRecipe) return <RecipeDetail recipe={selectedRecipe} onBack={() => setSelectedRecipe(null)} onSearch={() => { flushSync(() => setSelectedRecipe(null)); window.scrollTo(0, 0); document.querySelector<HTMLInputElement>('input[aria-label^="Search recipes"]')?.focus() }} onNavigate={item => { setCategory(item); setSel([]); setTypes([]); setShowAll(false); setSelectedRecipe(null) }} />
 
   return <main className={`min-h-screen bg-card text-foreground pb-20 md:pb-0`}>
     <div className="min-h-screen">
