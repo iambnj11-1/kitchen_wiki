@@ -8249,5 +8249,225 @@
     "makeAhead": [
       "Keep in an airtight container in the fridge for up to 4 days. Reheat in a 350°F oven or toaster oven for a few minutes."
     ]
+  },
+  {
+    "slug": "homemade-spaghetti-meat-sauce",
+    "photo": "",
+    "name": "Homemade Spaghetti Meat Sauce",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "1 hr 10 min",
+    "servings": 4,
+    "yield": "4 servings",
+    "times": [
+      {
+        "label": "Prep",
+        "value": "10 min"
+      },
+      {
+        "label": "Brown",
+        "value": "10 min"
+      },
+      {
+        "label": "Simmer",
+        "value": "45 min"
+      },
+      {
+        "label": "Finish",
+        "value": "5 min"
+      }
+    ],
+    "tags": [
+      "Kid Friendly"
+    ],
+    "notes": "Slow-simmered, old-fashioned meat sauce. Not tested yet, so adjust the salt and sweetness to taste.",
+    "tagline": "Slow-simmered meat sauce with the deep, cooked-all-day flavor of grandma's spaghetti.",
+    "ingredients": [
+      {
+        "group": "Sauce",
+        "amount": "1 tbsp",
+        "name": "olive oil"
+      },
+      {
+        "group": "Sauce",
+        "amount": "1 lb",
+        "name": "ground beef"
+      },
+      {
+        "group": "Sauce",
+        "amount": "1",
+        "name": "small onion, diced"
+      },
+      {
+        "group": "Sauce",
+        "amount": "3 cloves",
+        "name": "garlic, minced"
+      },
+      {
+        "group": "Sauce",
+        "amount": "2 tbsp",
+        "name": "tomato paste"
+      },
+      {
+        "group": "Sauce",
+        "amount": "1/4 cup",
+        "name": "red wine (optional)"
+      },
+      {
+        "group": "Sauce",
+        "amount": "1 can (28 oz)",
+        "name": "crushed tomatoes"
+      },
+      {
+        "group": "Sauce",
+        "amount": "1 tsp",
+        "name": "dried basil"
+      },
+      {
+        "group": "Sauce",
+        "amount": "1 tsp",
+        "name": "dried oregano"
+      },
+      {
+        "group": "Sauce",
+        "amount": "1 tbsp",
+        "name": "fresh parsley, chopped"
+      },
+      {
+        "group": "Sauce",
+        "amount": "1/2 tsp",
+        "name": "salt"
+      },
+      {
+        "group": "Sauce",
+        "amount": "1/4 tsp",
+        "name": "black pepper"
+      },
+      {
+        "group": "Sauce",
+        "amount": "1 tsp",
+        "name": "sugar, only if the sauce tastes sharp"
+      },
+      {
+        "group": "Sauce",
+        "amount": "1 tbsp",
+        "name": "butter"
+      },
+      {
+        "group": "To serve",
+        "amount": "12 oz",
+        "name": "spaghetti"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Brown the beef",
+        "text": "",
+        "details": [
+          "Heat the olive oil in a large pot or deep skillet over medium heat.",
+          "Add the ground beef and break it up as it browns, about 8 to 10 minutes.",
+          "Drain off any extra grease."
+        ]
+      },
+      {
+        "title": "Cook the onion and garlic",
+        "text": "",
+        "details": [
+          "Add the diced onion and cook about 4 minutes, until soft.",
+          "Stir in the garlic and cook for 30 seconds."
+        ]
+      },
+      {
+        "title": "Toast the tomato paste",
+        "text": "",
+        "details": [
+          "Push the meat to the side and add the tomato paste.",
+          "Cook it, stirring, for 1 to 2 minutes, until it darkens.",
+          "If using wine, pour it in and scrape up the browned bits from the bottom."
+        ],
+        "callout": {
+          "label": "Why?",
+          "text": "Cooking the paste before the tomatoes go in takes away the raw tinny taste and builds a deeper, slow-cooked flavor."
+        }
+      },
+      {
+        "title": "Add tomatoes and seasoning",
+        "text": "",
+        "details": [
+          "Stir in the crushed tomatoes, basil, oregano, salt and pepper.",
+          "Bring to a gentle bubble, then turn the heat to low."
+        ]
+      },
+      {
+        "title": "Simmer low and slow",
+        "text": "",
+        "details": [
+          "Cover partly and simmer at least 45 minutes, stirring now and then.",
+          "Add a splash of water if it gets too thick."
+        ],
+        "callout": {
+          "label": "Important",
+          "text": "Don't rush this step. The long, low simmer is what makes it taste homemade."
+        }
+      },
+      {
+        "title": "Finish the sauce",
+        "text": "",
+        "details": [
+          "Taste and adjust the salt and pepper.",
+          "If it tastes sharp, stir in the teaspoon of sugar.",
+          "Stir in the butter and the parsley."
+        ]
+      },
+      {
+        "title": "Cook the spaghetti and serve",
+        "text": "",
+        "details": [
+          "Boil the spaghetti in well-salted water until just tender, following the package time.",
+          "Drain and toss with a few spoonfuls of sauce.",
+          "Top with more sauce and serve hot."
+        ]
+      }
+    ],
+    "guide": true,
+    "card": [
+      {
+        "title": "Brown the beef",
+        "text": "Brown the beef in olive oil over medium heat, break it up, and drain the extra grease."
+      },
+      {
+        "title": "Onion and garlic",
+        "text": "Cook the diced onion about 4 minutes, then the garlic for 30 seconds."
+      },
+      {
+        "title": "Toast the paste",
+        "text": "Cook the tomato paste 1 to 2 minutes until it darkens. Add the wine, if using, and scrape the pot."
+      },
+      {
+        "title": "Tomatoes and seasoning",
+        "text": "Add the crushed tomatoes, basil, oregano, salt and pepper. Bring to a bubble, then turn to low."
+      },
+      {
+        "title": "Simmer",
+        "text": "Simmer partly covered at least 45 minutes, stirring now and then."
+      },
+      {
+        "title": "Finish",
+        "text": "Taste, add sugar if sharp, then stir in the butter and parsley."
+      },
+      {
+        "title": "Serve",
+        "text": "Toss cooked spaghetti with a little sauce, then top with more."
+      }
+    ],
+    "closing": "Serve hot!",
+    "tips": [
+      "Simmer longer for a deeper flavor. An hour is even better.",
+      "Use the sauce for lasagna or on bread with cheese."
+    ],
+    "makeAhead": [
+      "The flavor gets better overnight. Keep the sauce in the fridge up to 5 days or freeze up to 3 months.",
+      "Reheat gently on the stove, adding a splash of water if needed."
+    ]
   }
 ]
