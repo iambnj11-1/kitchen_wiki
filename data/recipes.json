@@ -317,7 +317,8 @@
       "Cooked chicken can be refrigerated in an airtight container for up to 3 days. Reheat on a wire rack in a 375°F oven until heated through and crispy."
     ],
     "slug": "copycat-popeyes-crispy-chicken-sandwiches",
-    "calories": 790
+    "calories": 790,
+    "guide": true
   },
   {
     "slug": "cheesy-chicken-broccoli-and-rice-casserole",
@@ -2046,7 +2047,53 @@
       "Let the pork chops finish in the gravy. That's what keeps them nice and tender.",
       "Approx. 300–400 calories per serving."
     ],
-    "guide": true
+    "guide": true,
+    "card": [
+      {
+        "title": "Pat dry",
+        "text": "Pat pork chops dry."
+      },
+      {
+        "title": "Preheat the skillet",
+        "text": "Preheat a skillet over medium-high heat."
+      },
+      {
+        "title": "Season",
+        "text": "Season with salt, pepper, and garlic powder."
+      },
+      {
+        "title": "Sear the chops",
+        "text": "Cook in a hot skillet 3–4 minutes per side."
+      },
+      {
+        "title": "Set aside",
+        "text": "Remove pork chops and set aside."
+      },
+      {
+        "title": "Start the roux",
+        "text": "In same skillet, add butter and flour."
+      },
+      {
+        "title": "Stir",
+        "text": "Stir 1 minute."
+      },
+      {
+        "title": "Add the liquid",
+        "text": "Slowly whisk in water or broth."
+      },
+      {
+        "title": "Season the gravy",
+        "text": "Season with salt and pepper."
+      },
+      {
+        "title": "Simmer",
+        "text": "Simmer until thick."
+      },
+      {
+        "title": "Finish in the gravy",
+        "text": "Return pork chops to gravy for 2–3 minutes."
+      }
+    ]
   },
   {
     "slug": "basic-rustic-loaf-rosemary-garlic-thyme",
@@ -2285,7 +2332,7 @@
         "value": "15–30 min"
       }
     ],
-    "guide": false,
+    "guide": true,
     "tagline": "Quick seasoning pastes for chicken thighs (or other proteins) before roasting. Not true marinades: no long acid soak needed. 15–30 min while the oven preheats is plenty.",
     "ingredients": [
       {
@@ -2451,6 +2498,16 @@
     ],
     "tips": [
       "Biggest flavor boost: plenty of seasoning, hot preheated pan, a few minutes under the broiler."
+    ],
+    "card": [
+      {
+        "title": "Pick a paste and mix",
+        "text": "Stir the ingredients for the paste you want together in a small bowl."
+      },
+      {
+        "title": "Coat and rest",
+        "text": "Rub it over the chicken thighs and let sit 15–30 minutes while the oven preheats."
+      }
     ]
   },
   {
@@ -3381,6 +3438,28 @@
     "tips": [
       "Yes, the carrots sit in the water while pressure cooking.",
       "Approx. 80–120 calories per serving."
+    ],
+    "card": [
+      {
+        "title": "Load the pot",
+        "text": "Add carrots, water, 2 tbsp butter, and salt to Instant Pot."
+      },
+      {
+        "title": "Pressure cook",
+        "text": "Cook on High Pressure for 4 minutes."
+      },
+      {
+        "title": "Quick release",
+        "text": "Quick release."
+      },
+      {
+        "title": "Switch to Sauté",
+        "text": "Switch to Sauté."
+      },
+      {
+        "title": "Finish with butter",
+        "text": "Add remaining butter and cook 2–3 minutes until glossy."
+      }
     ]
   },
   {
@@ -3455,6 +3534,32 @@
     "tips": [
       "No soaking needed.",
       "Approx. 200–250 calories per serving."
+    ],
+    "card": [
+      {
+        "title": "Peel and cut",
+        "text": "Peel and cut potatoes into chunks."
+      },
+      {
+        "title": "Cover with water",
+        "text": "Put in a pot and cover with cold salted water."
+      },
+      {
+        "title": "Boil",
+        "text": "Boil until very fork-tender, about 15–20 minutes."
+      },
+      {
+        "title": "Drain and dry",
+        "text": "Drain and return to the hot pot for 1 minute."
+      },
+      {
+        "title": "Add the extras",
+        "text": "Add butter, milk, salt, and pepper."
+      },
+      {
+        "title": "Mash",
+        "text": "Mash until smooth."
+      }
     ]
   },
   {
@@ -3514,6 +3619,46 @@
       }
     ],
     "steps": [
+      {
+        "title": "Hard-boil the eggs",
+        "text": "",
+        "details": [
+          "Place eggs in a pot, cover with cold water by an inch.",
+          "Bring to a boil, then cover, remove from heat, and let sit 10–12 minutes.",
+          "This gentle finish keeps the yolks creamy instead of chalky."
+        ]
+      },
+      {
+        "title": "Cool and peel",
+        "text": "",
+        "details": [
+          "Transfer eggs to an ice bath for 5 minutes, then peel.",
+          "The ice bath stops the cooking and makes peeling much easier."
+        ]
+      },
+      {
+        "title": "Halve and scoop",
+        "text": "Slice eggs lengthwise, pop the yolks into a bowl, and set the whites aside on a plate."
+      },
+      {
+        "title": "Mash and mix",
+        "text": "",
+        "details": [
+          "Mash the yolks smooth, then stir in mayo, mustard, vinegar, most of the bacon, and most of the chives.",
+          "Season with salt and pepper.",
+          "Taste: it should be tangy and rich, not one-note."
+        ]
+      },
+      {
+        "title": "Fill the whites",
+        "text": "Spoon or pipe the yolk mixture back into the egg white halves, mounding it slightly."
+      },
+      {
+        "title": "Garnish and serve",
+        "text": "Top with the reserved bacon, chives, and a light dusting of paprika if using."
+      }
+    ],
+    "card": [
       {
         "title": "Hard-boil the eggs",
         "text": "Place eggs in a pot, cover with cold water by an inch. Bring to a boil, then cover, remove from heat, and let sit 10–12 minutes. This gentle finish keeps the yolks creamy instead of chalky."
@@ -3581,6 +3726,16 @@
         "title": "Top or dip",
         "text": "Top or dip with peanut butter."
       }
+    ],
+    "card": [
+      {
+        "title": "Slice",
+        "text": "Slice the banana."
+      },
+      {
+        "title": "Top or dip",
+        "text": "Top or dip with peanut butter."
+      }
     ]
   },
   {
@@ -3620,6 +3775,16 @@
       }
     ],
     "steps": [
+      {
+        "title": "Spoon the yogurt",
+        "text": "Spoon Greek yogurt into a cup or bowl."
+      },
+      {
+        "title": "Top",
+        "text": "Top with frozen fruit and a sprinkle of chia seeds."
+      }
+    ],
+    "card": [
       {
         "title": "Spoon the yogurt",
         "text": "Spoon Greek yogurt into a cup or bowl."
@@ -3678,6 +3843,16 @@
         "title": "Peel and season",
         "text": "Peel and sprinkle with Slap Ya Mama, salt and pepper, or paprika, whatever you're feeling."
       }
+    ],
+    "card": [
+      {
+        "title": "Boil",
+        "text": "Boil a dozen eggs at once."
+      },
+      {
+        "title": "Peel and season",
+        "text": "Peel and sprinkle with Slap Ya Mama, salt and pepper, or paprika, whatever you're feeling."
+      }
     ]
   },
   {
@@ -3721,6 +3896,12 @@
       }
     ],
     "steps": [
+      {
+        "title": "Mix and eat",
+        "text": "Mix and eat."
+      }
+    ],
+    "card": [
       {
         "title": "Mix and eat",
         "text": "Mix and eat."
@@ -3771,6 +3952,16 @@
         "title": "Salt",
         "text": "Salt to taste."
       }
+    ],
+    "card": [
+      {
+        "title": "Pop",
+        "text": "Pop kernels on the stovetop or in an air popper."
+      },
+      {
+        "title": "Salt",
+        "text": "Salt to taste."
+      }
     ]
   },
   {
@@ -3782,11 +3973,60 @@
     "notes": "",
     "category": "Techniques & Skills",
     "time": "—",
-    "guide": false,
+    "guide": true,
     "ingredients": [],
     "name": "Drying Citrus Peels",
     "tagline": "Convert leftover citrus peels into a shelf-stable ingredient that can be turned into seasonings, baking ingredients, teas, and flavor enhancers.",
     "steps": [
+      {
+        "title": "Best fruits",
+        "text": "Lemons, limes, oranges, grapefruit."
+      },
+      {
+        "title": "Preparation",
+        "text": "",
+        "details": [
+          "1.",
+          "Squeeze fruit.",
+          "2.",
+          "Scrape remaining pulp from peel.",
+          "3.",
+          "Remove damaged or moldy sections.",
+          "4.",
+          "Cut peels into small strips if desired."
+        ]
+      },
+      {
+        "title": "Air dry",
+        "text": "Spread peels in a single layer in a well-ventilated area, turn occasionally, dry until brittle."
+      },
+      {
+        "title": "Oven dry",
+        "text": "Lowest oven temp, spread on baking sheet, dry until crisp."
+      },
+      {
+        "title": "Dehydrator",
+        "text": "Arrange in a single layer, dry until brittle."
+      },
+      {
+        "title": "Storage",
+        "text": "",
+        "details": [
+          "Whole dried peels go in mason jars, vacuum-sealed bags, or airtight containers, with several months shelf life if kept dry.",
+          "For peel powder, grind dried peels and store in an airtight jar away from heat and moisture."
+        ]
+      }
+    ],
+    "tips": [
+      "Recommended system: one jar for peels currently drying, one for long-term dried storage, one for finished products (citrus powder/salt/sugar).",
+      "Seasonings: citrus powder, lemon pepper, citrus salt, citrus BBQ rub, fish seasoning.",
+      "Baking: citrus sugar, muffins, pancakes, cakes, cookies.",
+      "Drinks: tea blends, herbal tea additions, cocktail garnish.",
+      "Cooking: rice seasoning, soup enhancement, bean flavoring, roasted vegetables, pasta finishing dust.",
+      "Household: potpourri, vinegar cleaner, refrigerator deodorizer.",
+      "Daily: juice fruit, remove seeds, scrape pulp into bowl, put peels into drying container. Weekly: move dried peels to storage jar, grind accumulated peels into powder."
+    ],
+    "card": [
       {
         "title": "Best fruits",
         "text": "Lemons, limes, oranges, grapefruit."
@@ -3811,15 +4051,6 @@
         "title": "Storage",
         "text": "Whole dried peels go in mason jars, vacuum-sealed bags, or airtight containers, with several months shelf life if kept dry. For peel powder, grind dried peels and store in an airtight jar away from heat and moisture."
       }
-    ],
-    "tips": [
-      "Recommended system: one jar for peels currently drying, one for long-term dried storage, one for finished products (citrus powder/salt/sugar).",
-      "Seasonings: citrus powder, lemon pepper, citrus salt, citrus BBQ rub, fish seasoning.",
-      "Baking: citrus sugar, muffins, pancakes, cakes, cookies.",
-      "Drinks: tea blends, herbal tea additions, cocktail garnish.",
-      "Cooking: rice seasoning, soup enhancement, bean flavoring, roasted vegetables, pasta finishing dust.",
-      "Household: potpourri, vinegar cleaner, refrigerator deodorizer.",
-      "Daily: juice fruit, remove seeds, scrape pulp into bowl, put peels into drying container. Weekly: move dried peels to storage jar, grind accumulated peels into powder."
     ]
   },
   {
@@ -3831,11 +4062,36 @@
     "notes": "",
     "category": "Techniques & Skills",
     "time": "—",
-    "guide": false,
+    "guide": true,
     "ingredients": [],
     "name": "Emulsions",
     "tagline": "Suspending fat droplets (oil) evenly in a liquid (like egg yolk or lemon juice) so they don't separate.",
     "steps": [
+      {
+        "title": "Why it matters",
+        "text": "Base skill behind mayonnaise, hollandaise, vinaigrettes, and aioli."
+      },
+      {
+        "title": "Key principle",
+        "text": "",
+        "details": [
+          "Add the fat slowly, whisking constantly.",
+          "Rushing it is what breaks the emulsion."
+        ]
+      },
+      {
+        "title": "Common failure",
+        "text": "",
+        "details": [
+          "Sauce \"breaks\" (looks curdled or watery).",
+          "Fix by starting with a fresh egg yolk and slowly whisking in the broken mixture."
+        ]
+      }
+    ],
+    "tips": [
+      "Used in: Homemade Mayonnaise."
+    ],
+    "card": [
       {
         "title": "Why it matters",
         "text": "Base skill behind mayonnaise, hollandaise, vinaigrettes, and aioli."
@@ -3848,9 +4104,6 @@
         "title": "Common failure",
         "text": "Sauce \"breaks\" (looks curdled or watery). Fix by starting with a fresh egg yolk and slowly whisking in the broken mixture."
       }
-    ],
-    "tips": [
-      "Used in: Homemade Mayonnaise."
     ]
   },
   {
@@ -3862,11 +4115,48 @@
     "notes": "",
     "category": "Techniques & Skills",
     "time": "—",
-    "guide": false,
+    "guide": true,
     "ingredients": [],
     "name": "Freezing Citrus Pulp",
     "tagline": "Preserve leftover pulp and juice as ready-to-use flavor cubes.",
     "steps": [
+      {
+        "title": "Prepare",
+        "text": "Squeeze fruit, remove seeds, scrape remaining pulp from peel, and collect pulp and leftover juice."
+      },
+      {
+        "title": "Fill the tray",
+        "text": "",
+        "details": [
+          "Fill ice cube trays with pulp.",
+          "Add juice as needed."
+        ]
+      },
+      {
+        "title": "Freeze",
+        "text": "Freeze solid."
+      },
+      {
+        "title": "Bag and label",
+        "text": "",
+        "details": [
+          "Transfer cubes to freezer bag.",
+          "Label and date."
+        ]
+      }
+    ],
+    "tips": [
+      "Best fruits: lemons, limes, oranges, grapefruit.",
+      "Recommended: gallon freezer bag, labeled \"Citrus Flavor Cubes,\" use oldest cubes first. Keep one container for fresh pulp awaiting freezing, one for frozen cubes.",
+      "Marinades: chicken, fish, pork, shrimp.",
+      "Sauces: pan sauce, honey-citrus glaze, citrus butter sauce, mustard-citrus sauce.",
+      "Rice/grains: lemon rice, lime rice, citrus quinoa, citrus couscous.",
+      "Soups/beans: bean brightener, chili finisher, soup enhancer.",
+      "Dressings: vinaigrettes, citrus ranch, citrus yogurt dressing.",
+      "Beverages: tea, water flavoring, smoothies, lemonade.",
+      "Daily: juice fruit, remove seeds, scrape pulp into bowl, put into ice cube tray. Weekly: transfer frozen cubes to freezer bag."
+    ],
+    "card": [
       {
         "title": "Prepare",
         "text": "Squeeze fruit, remove seeds, scrape remaining pulp from peel, and collect pulp and leftover juice."
@@ -3883,17 +4173,6 @@
         "title": "Bag and label",
         "text": "Transfer cubes to freezer bag. Label and date."
       }
-    ],
-    "tips": [
-      "Best fruits: lemons, limes, oranges, grapefruit.",
-      "Recommended: gallon freezer bag, labeled \"Citrus Flavor Cubes,\" use oldest cubes first. Keep one container for fresh pulp awaiting freezing, one for frozen cubes.",
-      "Marinades: chicken, fish, pork, shrimp.",
-      "Sauces: pan sauce, honey-citrus glaze, citrus butter sauce, mustard-citrus sauce.",
-      "Rice/grains: lemon rice, lime rice, citrus quinoa, citrus couscous.",
-      "Soups/beans: bean brightener, chili finisher, soup enhancer.",
-      "Dressings: vinaigrettes, citrus ranch, citrus yogurt dressing.",
-      "Beverages: tea, water flavoring, smoothies, lemonade.",
-      "Daily: juice fruit, remove seeds, scrape pulp into bowl, put into ice cube tray. Weekly: transfer frozen cubes to freezer bag."
     ]
   },
   {
@@ -3905,11 +4184,43 @@
     "notes": "",
     "category": "Techniques & Skills",
     "time": "—",
-    "guide": false,
+    "guide": true,
     "ingredients": [],
     "name": "Preheated Sheet Pan Roasting",
     "tagline": "Preheating the sheet pan before the food hits it, so browning starts on contact instead of after several minutes of ambient heat-up.",
     "steps": [
+      {
+        "title": "Preheat with the pan inside",
+        "text": "Preheat the oven to the target temperature with the sheet pan already inside."
+      },
+      {
+        "title": "Season the food",
+        "text": "Toss food with oil and seasoning while the pan heats."
+      },
+      {
+        "title": "Arrange on the hot pan",
+        "text": "",
+        "details": [
+          "Carefully pull the hot pan out and arrange food in a single layer.",
+          "It should sizzle on contact."
+        ]
+      },
+      {
+        "title": "Bake",
+        "text": "Return to the oven and bake as normal."
+      },
+      {
+        "title": "Broil to finish",
+        "text": "Broil for the last few minutes if extra color is wanted."
+      }
+    ],
+    "tips": [
+      "The sudden heat sears the food's underside immediately, giving a browned, cast-iron-style crust without extra fat or stovetop searing.",
+      "Use oven mitts. The pan is fully heated, not just warm.",
+      "Works well for chicken thighs, vegetables, and other foods where you want quick browning without pan-searing first.",
+      "Used in: Oven-Roasted Chicken Thighs."
+    ],
+    "card": [
       {
         "title": "Preheat with the pan inside",
         "text": "Preheat the oven to the target temperature with the sheet pan already inside."
@@ -3930,12 +4241,6 @@
         "title": "Broil to finish",
         "text": "Broil for the last few minutes if extra color is wanted."
       }
-    ],
-    "tips": [
-      "The sudden heat sears the food's underside immediately, giving a browned, cast-iron-style crust without extra fat or stovetop searing.",
-      "Use oven mitts. The pan is fully heated, not just warm.",
-      "Works well for chicken thighs, vegetables, and other foods where you want quick browning without pan-searing first.",
-      "Used in: Oven-Roasted Chicken Thighs."
     ]
   },
   {
@@ -3947,11 +4252,52 @@
     "notes": "",
     "category": "Techniques & Skills",
     "time": "—",
-    "guide": false,
+    "guide": true,
     "ingredients": [],
     "name": "Pressure Cooking",
     "tagline": "Cooking food in a sealed pot under high steam pressure, which raises the boiling point of water and dramatically speeds up cooking.",
     "steps": [
+      {
+        "title": "Why it matters",
+        "text": "Turns hours-long braises, soups, and stews into 20–30 minute meals without sacrificing tenderness."
+      },
+      {
+        "title": "Key principle",
+        "text": "",
+        "details": [
+          "The pot needs enough liquid to build steam (usually at least 1 cup) and the valve must be fully sealed before cooking starts.",
+          "Avoid overfilling: stay under the max fill line, especially with foods that expand or foam (grains, beans, noodles)."
+        ]
+      },
+      {
+        "title": "Quick release",
+        "text": "",
+        "details": [
+          "Manually vent the steam right away.",
+          "Best for vegetables, seafood, pasta."
+        ]
+      },
+      {
+        "title": "Natural release",
+        "text": "",
+        "details": [
+          "Let pressure drop on its own over 10–20+ minutes.",
+          "Best for meats and beans."
+        ]
+      },
+      {
+        "title": "Common failure",
+        "text": "\"Burn\" warning or scorched bottom, usually from not enough liquid, or thick sauce/cheese/tomato paste sitting directly on the bottom without being stirred in."
+      },
+      {
+        "title": "Altitude",
+        "text": "Above 3,000 ft, increase cook time by roughly 5% for every additional 1,000 ft."
+      }
+    ],
+    "tips": [
+      "Used in: Instant Pot Chicken & Dumplings, Instant Pot Lasagna Soup, Melt-in-Your-Mouth Instant Pot Beef Brisket Point."
+    ],
+    "card": [
       {
         "title": "Why it matters",
         "text": "Turns hours-long braises, soups, and stews into 20–30 minute meals without sacrificing tenderness."
@@ -3976,9 +4322,6 @@
         "title": "Altitude",
         "text": "Above 3,000 ft, increase cook time by roughly 5% for every additional 1,000 ft."
       }
-    ],
-    "tips": [
-      "Used in: Instant Pot Chicken & Dumplings, Instant Pot Lasagna Soup, Melt-in-Your-Mouth Instant Pot Beef Brisket Point."
     ]
   },
   {
@@ -3990,7 +4333,7 @@
     "notes": "",
     "category": "Techniques & Skills",
     "time": "5 min",
-    "guide": false,
+    "guide": true,
     "ingredients": [],
     "name": "Roux & Pan Gravy",
     "times": [
@@ -4003,7 +4346,11 @@
     "steps": [
       {
         "title": "Sear and set aside",
-        "text": "Sear or cook your meat, then remove it and set aside. Don't wipe out the pan."
+        "text": "",
+        "details": [
+          "Sear or cook your meat, then remove it and set aside.",
+          "Don't wipe out the pan."
+        ]
       },
       {
         "title": "Melt the butter",
@@ -4031,6 +4378,32 @@
       "Standard ratio: 1 tbsp butter + 1 tbsp flour thickens about 1 cup of liquid.",
       "Returning cooked meat to the finished gravy to simmer keeps it moist and tender.",
       "Used in: Tender Pork Chops with Homemade Gravy."
+    ],
+    "card": [
+      {
+        "title": "Sear and set aside",
+        "text": "Sear or cook your meat, then remove it and set aside. Don't wipe out the pan."
+      },
+      {
+        "title": "Melt the butter",
+        "text": "Add butter to the same pan and let it melt, scraping up any browned bits."
+      },
+      {
+        "title": "Add the flour",
+        "text": "Add an equal amount of flour and stir constantly for about a minute."
+      },
+      {
+        "title": "Whisk in liquid",
+        "text": "Slowly whisk in warm liquid (broth, water, or milk) a little at a time to avoid lumps."
+      },
+      {
+        "title": "Simmer",
+        "text": "Simmer, whisking occasionally, until it thickens to a gravy consistency."
+      },
+      {
+        "title": "Season",
+        "text": "Season with salt and pepper to taste."
+      }
     ]
   },
   {
@@ -4042,11 +4415,37 @@
     "notes": "",
     "category": "Techniques & Skills",
     "time": "—",
-    "guide": false,
+    "guide": true,
     "ingredients": [],
     "name": "Storing Citrus in Water",
     "tagline": "Storing lemons and limes fully submerged in cold water, refrigerated, instead of leaving them loose in the crisper drawer.",
     "steps": [
+      {
+        "title": "Fill a container",
+        "text": "Fill a clean container with cold water."
+      },
+      {
+        "title": "Submerge",
+        "text": "",
+        "details": [
+          "Submerge the lemons and limes completely.",
+          "They can be stored together in the same container."
+        ]
+      },
+      {
+        "title": "Cover and chill",
+        "text": "Cover with a lid and refrigerate."
+      },
+      {
+        "title": "Change the water",
+        "text": "Change the water every week or so for longer-term storage."
+      }
+    ],
+    "tips": [
+      "Citrus shrivels in the fridge mainly from moisture loss. Submerging fruit in water stops that and can roughly double shelf life: lemons that normally last 3–4 weeks can go a month or longer.",
+      "Check periodically. If any fruit turns soft, moldy, or develops an off smell, remove it right away."
+    ],
+    "card": [
       {
         "title": "Fill a container",
         "text": "Fill a clean container with cold water."
@@ -4063,10 +4462,6 @@
         "title": "Change the water",
         "text": "Change the water every week or so for longer-term storage."
       }
-    ],
-    "tips": [
-      "Citrus shrivels in the fridge mainly from moisture loss. Submerging fruit in water stops that and can roughly double shelf life: lemons that normally last 3–4 weeks can go a month or longer.",
-      "Check periodically. If any fruit turns soft, moldy, or develops an off smell, remove it right away."
     ]
   },
   {
@@ -4080,7 +4475,7 @@
     ],
     "notes": "General surface cleaner, top go-to.",
     "category": "Home & Non-Food",
-    "guide": false,
+    "guide": true,
     "name": "All-Purpose Vinegar & Water Cleaning Spray",
     "time": "5 min",
     "times": [
@@ -4120,6 +4515,20 @@
     ],
     "tips": [
       "Avoid using on marble or granite. The acid etches natural stone."
+    ],
+    "card": [
+      {
+        "title": "Combine",
+        "text": "Combine vinegar and water in a spray bottle."
+      },
+      {
+        "title": "Shake",
+        "text": "Shake to mix."
+      },
+      {
+        "title": "Spray and wipe",
+        "text": "Spray on counters and general surfaces, wipe clean."
+      }
     ]
   },
   {
@@ -4132,7 +4541,7 @@
     ],
     "notes": "",
     "category": "Home & Non-Food",
-    "guide": false,
+    "guide": true,
     "name": "Baking Soda Carpet Deodorizer",
     "time": "30+ min",
     "times": [
@@ -4161,6 +4570,20 @@
         "title": "Vacuum",
         "text": "Vacuum thoroughly."
       }
+    ],
+    "card": [
+      {
+        "title": "Sprinkle",
+        "text": "Sprinkle baking soda generously and evenly over carpet."
+      },
+      {
+        "title": "Let sit",
+        "text": "Let sit at least 30 minutes (longer for stronger odors)."
+      },
+      {
+        "title": "Vacuum",
+        "text": "Vacuum thoroughly."
+      }
     ]
   },
   {
@@ -4174,7 +4597,7 @@
     ],
     "notes": "",
     "category": "Home & Non-Food",
-    "guide": false,
+    "guide": true,
     "name": "Baking Soda Scrub Paste",
     "time": "5 min",
     "times": [
@@ -4207,6 +4630,20 @@
         "title": "Scrub and rinse",
         "text": "Scrub with a sponge or brush and rinse."
       }
+    ],
+    "card": [
+      {
+        "title": "Mix a paste",
+        "text": "Mix baking soda with water until it forms a paste."
+      },
+      {
+        "title": "Apply",
+        "text": "Apply to sinks, tubs, or stains."
+      },
+      {
+        "title": "Scrub and rinse",
+        "text": "Scrub with a sponge or brush and rinse."
+      }
     ]
   },
   {
@@ -4220,7 +4657,7 @@
     ],
     "notes": "",
     "category": "Home & Non-Food",
-    "guide": false,
+    "guide": true,
     "name": "Citrus-Infused Vinegar Degreaser",
     "time": "2 weeks (infusion) + 5 min",
     "times": [
@@ -4265,6 +4702,24 @@
     "tips": [
       "Great for stovetop grease.",
       "Do not use on stone countertops."
+    ],
+    "card": [
+      {
+        "title": "Pack the jar",
+        "text": "Pack citrus scraps into a jar."
+      },
+      {
+        "title": "Cover with vinegar",
+        "text": "Cover completely with vinegar."
+      },
+      {
+        "title": "Steep",
+        "text": "Seal and let steep 2 weeks, shaking occasionally."
+      },
+      {
+        "title": "Strain",
+        "text": "Strain out solids; use the vinegar as a degreaser, cleaning spray, or diluted glass cleaner."
+      }
     ]
   },
   {
@@ -4278,7 +4733,7 @@
     ],
     "notes": "",
     "category": "Home & Non-Food",
-    "guide": false,
+    "guide": true,
     "name": "DIY Homemade Grease-Cutting Dish Soap",
     "time": "15 min",
     "times": [
@@ -4347,6 +4802,32 @@
       "Avoid mixing in surface cleaners like LA's Totally Awesome. It's not formulated as food-safe for dishware.",
       "One bar of Castile soap (~4–5 oz) dissolved in water yields roughly 32–48 oz of liquid soap.",
       "Cost after the first batch: mainly just $1.25 per new bar of Castile soap, since the Borax box lasts many batches."
+    ],
+    "card": [
+      {
+        "title": "Grate the soap",
+        "text": "Grate the full bar of Castile soap."
+      },
+      {
+        "title": "Dissolve",
+        "text": "Dissolve the grated soap into hot water, stirring until fully melted/combined."
+      },
+      {
+        "title": "Add the Borax or washing soda",
+        "text": "Stir in the Borax or washing soda until dissolved."
+      },
+      {
+        "title": "Add vinegar",
+        "text": "Add a splash of white vinegar."
+      },
+      {
+        "title": "Optional extras",
+        "text": "Optionally stir in the glycerin and/or rubbing alcohol."
+      },
+      {
+        "title": "Cool and bottle",
+        "text": "Let cool, then pour into an empty dish soap bottle (e.g., a reused 38 oz Dawn bottle)."
+      }
     ]
   },
   {
@@ -4360,7 +4841,7 @@
     ],
     "notes": "",
     "category": "Home & Non-Food",
-    "guide": false,
+    "guide": true,
     "name": "Essential Oil Cotton Balls for Shoes & Drawers",
     "time": "5 min",
     "times": [
@@ -4393,6 +4874,20 @@
         "title": "Refresh",
         "text": "Refresh with more oil every couple weeks."
       }
+    ],
+    "card": [
+      {
+        "title": "Add oil",
+        "text": "Add a few drops of essential oil to each cotton ball."
+      },
+      {
+        "title": "Tuck them in",
+        "text": "Tuck into shoes, drawers, or small enclosed spaces."
+      },
+      {
+        "title": "Refresh",
+        "text": "Refresh with more oil every couple weeks."
+      }
     ]
   },
   {
@@ -4406,7 +4901,7 @@
     ],
     "notes": "",
     "category": "Home & Non-Food",
-    "guide": false,
+    "guide": true,
     "name": "Hydrogen Peroxide Grout & Tile Brightener",
     "time": "15 min",
     "times": [
@@ -4439,6 +4934,20 @@
         "title": "Scrub and rinse",
         "text": "Scrub with a grout brush and rinse."
       }
+    ],
+    "card": [
+      {
+        "title": "Apply",
+        "text": "Spray hydrogen peroxide directly onto grout lines, or mix with baking soda for a paste on tougher stains."
+      },
+      {
+        "title": "Let sit",
+        "text": "Let sit 10–15 minutes."
+      },
+      {
+        "title": "Scrub and rinse",
+        "text": "Scrub with a grout brush and rinse."
+      }
     ]
   },
   {
@@ -4452,7 +4961,7 @@
     ],
     "notes": "",
     "category": "Home & Non-Food",
-    "guide": false,
+    "guide": true,
     "name": "Lemon & Baking Soda Cutting Board Scrub",
     "time": "10 min",
     "times": [
@@ -4485,6 +4994,20 @@
         "title": "Rinse and dry",
         "text": "Rinse and let air dry."
       }
+    ],
+    "card": [
+      {
+        "title": "Sprinkle",
+        "text": "Sprinkle baking soda over the cutting board."
+      },
+      {
+        "title": "Scrub",
+        "text": "Scrub with the cut side of the lemon."
+      },
+      {
+        "title": "Rinse and dry",
+        "text": "Rinse and let air dry."
+      }
     ]
   },
   {
@@ -4498,7 +5021,7 @@
     ],
     "notes": "",
     "category": "Home & Non-Food",
-    "guide": false,
+    "guide": true,
     "name": "Olive Oil & Vinegar Furniture Polish",
     "time": "10 min",
     "times": [
@@ -4531,6 +5054,20 @@
         "title": "Rub with the grain",
         "text": "Rub onto wood furniture in the direction of the grain."
       }
+    ],
+    "card": [
+      {
+        "title": "Combine",
+        "text": "Combine in a bottle and shake well."
+      },
+      {
+        "title": "Apply to a cloth",
+        "text": "Apply a small amount to a soft cloth."
+      },
+      {
+        "title": "Rub with the grain",
+        "text": "Rub onto wood furniture in the direction of the grain."
+      }
     ]
   },
   {
@@ -4544,7 +5081,7 @@
     ],
     "notes": "",
     "category": "Home & Non-Food",
-    "guide": false,
+    "guide": true,
     "name": "Open Baking Soda Box (Fridge Deodorizer)",
     "time": "1 min",
     "times": [
@@ -4569,6 +5106,16 @@
         "title": "Replace",
         "text": "Replace every 1–3 months for best odor absorption."
       }
+    ],
+    "card": [
+      {
+        "title": "Open and place",
+        "text": "Open the box and place it in the back of the fridge."
+      },
+      {
+        "title": "Replace",
+        "text": "Replace every 1–3 months for best odor absorption."
+      }
     ]
   },
   {
@@ -4582,7 +5129,7 @@
     ],
     "notes": "",
     "category": "Home & Non-Food",
-    "guide": false,
+    "guide": true,
     "name": "Rubbing Alcohol Disinfecting Spray",
     "time": "5 min",
     "times": [
@@ -4615,6 +5162,16 @@
     "tips": [
       "Not EPA-registered like a commercial disinfectant, but effective for everyday use.",
       "Don't dilute too much or it loses disinfecting power."
+    ],
+    "card": [
+      {
+        "title": "Fill the bottle",
+        "text": "Pour alcohol into a spray bottle, add oil if using."
+      },
+      {
+        "title": "Spray",
+        "text": "Shake and spray directly on high-touch surfaces."
+      }
     ]
   },
   {
@@ -4627,7 +5184,7 @@
     ],
     "notes": "",
     "category": "Home & Non-Food",
-    "guide": false,
+    "guide": true,
     "name": "Simmered Citrus & Cinnamon Stovetop Scent",
     "time": "1-2 hours",
     "times": [
@@ -4664,6 +5221,20 @@
         "title": "Save for later",
         "text": "Refrigerate leftover mixture and reuse for a day or two."
       }
+    ],
+    "card": [
+      {
+        "title": "Add to a pot",
+        "text": "Add citrus peels and cinnamon sticks to a pot of water."
+      },
+      {
+        "title": "Simmer",
+        "text": "Simmer on low, uncovered, for 1–2 hours, topping off water as needed."
+      },
+      {
+        "title": "Save for later",
+        "text": "Refrigerate leftover mixture and reuse for a day or two."
+      }
     ]
   },
   {
@@ -4677,7 +5248,7 @@
     ],
     "notes": "",
     "category": "Home & Non-Food",
-    "guide": false,
+    "guide": true,
     "name": "Vinegar & Hot Water Floor Mop Solution",
     "time": "5 min",
     "times": [
@@ -4710,6 +5281,20 @@
         "title": "Air dry",
         "text": "Let air dry."
       }
+    ],
+    "card": [
+      {
+        "title": "Mix",
+        "text": "Mix vinegar into a bucket of hot water."
+      },
+      {
+        "title": "Mop",
+        "text": "Mop floors as usual."
+      },
+      {
+        "title": "Air dry",
+        "text": "Let air dry."
+      }
     ]
   },
   {
@@ -4723,7 +5308,7 @@
     ],
     "notes": "",
     "category": "Home & Non-Food",
-    "guide": false,
+    "guide": true,
     "name": "Vinegar Glass & Mirror Cleaner",
     "time": "5 min",
     "times": [
@@ -4752,6 +5337,20 @@
         "title": "Wipe",
         "text": "Wipe with a lint-free cloth or newspaper for a streak-free finish."
       }
+    ],
+    "card": [
+      {
+        "title": "Mix",
+        "text": "Mix in a spray bottle."
+      },
+      {
+        "title": "Spray",
+        "text": "Spray on glass or mirrors."
+      },
+      {
+        "title": "Wipe",
+        "text": "Wipe with a lint-free cloth or newspaper for a streak-free finish."
+      }
     ]
   },
   {
@@ -4765,7 +5364,7 @@
     ],
     "notes": "",
     "category": "Home & Non-Food",
-    "guide": false,
+    "guide": true,
     "name": "Vinegar Soak for Showerheads & Faucets",
     "time": "1 hour+ soak",
     "times": [
@@ -4798,6 +5397,20 @@
         "title": "Scrub and rinse",
         "text": "Remove, scrub gently if needed, and rinse with water."
       }
+    ],
+    "card": [
+      {
+        "title": "Set up the soak",
+        "text": "Fill a bag with vinegar and secure it around the showerhead so it's fully submerged, or soak faucet parts directly in a bowl of vinegar."
+      },
+      {
+        "title": "Soak",
+        "text": "Let soak at least 1 hour (overnight for heavy buildup)."
+      },
+      {
+        "title": "Scrub and rinse",
+        "text": "Remove, scrub gently if needed, and rinse with water."
+      }
     ]
   },
   {
@@ -4811,7 +5424,7 @@
     ],
     "notes": "",
     "category": "Home & Non-Food",
-    "guide": false,
+    "guide": true,
     "name": "Vodka & Essential Oil Room Spray",
     "time": "5 min",
     "times": [
@@ -4852,6 +5465,20 @@
     "tips": [
       "Store out of direct sunlight to preserve scent.",
       "In a hot car, scent may fade faster in direct sun."
+    ],
+    "card": [
+      {
+        "title": "Combine",
+        "text": "Combine all ingredients in a spray bottle."
+      },
+      {
+        "title": "Shake well",
+        "text": "Shake well before each use (oil and water separate)."
+      },
+      {
+        "title": "Mist",
+        "text": "Mist into the air, on fabric, or in the car."
+      }
     ]
   },
   {
@@ -4987,7 +5614,8 @@
       "Want more vegetables? Add extra carrots and broccoli.",
       "Want a richer broth? Stir in 1–2 tablespoons of butter at the end.",
       "Using cooked rice? Don't pressure cook it. Add it with the turkey and broccoli at the end."
-    ]
+    ],
+    "guide": true
   },
   {
     "name": "One-Gallon Honey Mead",
@@ -5123,7 +5751,8 @@
         "title": "Rack and bottle",
         "text": "Rack, stabilize if you are back-sweetening, then bottle or age."
       }
-    ]
+    ],
+    "guide": true
   },
   {
     "slug": "single-banana-blueberry-keto-style-waffle",
@@ -5187,6 +5816,47 @@
     "steps": [
       {
         "title": "Mash the banana",
+        "text": "",
+        "details": [
+          "Mash the banana until it's basically puree.",
+          "No chunks, so it cooks evenly."
+        ]
+      },
+      {
+        "title": "Mix the wet ingredients",
+        "text": "Mix the egg, coconut oil, Greek yogurt or almond milk, vanilla, and monk fruit."
+      },
+      {
+        "title": "Add the dry ingredients",
+        "text": "Stir in the almond flour and baking powder until you get a thick batter, like muffin batter."
+      },
+      {
+        "title": "Rest the batter",
+        "text": "Let it rest 2–3 minutes so the almond flour absorbs the moisture."
+      },
+      {
+        "title": "Fold in the blueberries",
+        "text": "Gently fold in the blueberries last."
+      },
+      {
+        "title": "Cook in the Ninja Belgian waffle maker",
+        "text": "",
+        "details": [
+          "Preheat fully and lightly grease (coconut oil works fine).",
+          "Pour the batter in the center and don't overfill, it expands.",
+          "Cook until deep golden brown and the steam slows down."
+        ]
+      }
+    ],
+    "tips": [
+      "Don't open the waffle maker early or the waffle will tear. Almond flour waffles set slower than regular batter.",
+      "Too thick: add a splash of almond milk. Too runny: add 1 tbsp almond flour. Not crispy enough: cook an extra 1–2 minutes.",
+      "You get a soft, slightly cake-like Belgian waffle with banana sweetness, blueberry bursts, and light crisp edges if you cook it long enough."
+    ],
+    "guide": true,
+    "card": [
+      {
+        "title": "Mash the banana",
         "text": "Mash the banana until it's basically puree. No chunks, so it cooks evenly."
       },
       {
@@ -5209,13 +5879,7 @@
         "title": "Cook in the Ninja Belgian waffle maker",
         "text": "Preheat fully and lightly grease (coconut oil works fine). Pour the batter in the center and don't overfill, it expands. Cook until deep golden brown and the steam slows down."
       }
-    ],
-    "tips": [
-      "Don't open the waffle maker early or the waffle will tear. Almond flour waffles set slower than regular batter.",
-      "Too thick: add a splash of almond milk. Too runny: add 1 tbsp almond flour. Not crispy enough: cook an extra 1–2 minutes.",
-      "You get a soft, slightly cake-like Belgian waffle with banana sweetness, blueberry bursts, and light crisp edges if you cook it long enough."
-    ],
-    "guide": false
+    ]
   },
   {
     "slug": "berry-lime-blended-keto-boost",
@@ -5263,7 +5927,13 @@
     "tips": [
       "Net carbs: about 5–6 per serving."
     ],
-    "guide": false
+    "guide": true,
+    "card": [
+      {
+        "title": "Blend",
+        "text": "Add everything to the blender and blend until smooth."
+      }
+    ]
   },
   {
     "slug": "instant-pot-creamy-spinach-chicken-thighs",
@@ -5332,6 +6002,68 @@
     "steps": [
       {
         "title": "Season the chicken",
+        "text": "",
+        "details": [
+          "Pat the thighs dry.",
+          "Season both sides with salt, pepper, paprika, onion powder, and garlic."
+        ]
+      },
+      {
+        "title": "Sauté (optional but recommended)",
+        "text": "",
+        "details": [
+          "Set the Instant Pot to Sauté and add the oil or butter.",
+          "Brown the chicken 2–3 minutes per side.",
+          "Remove and set aside."
+        ]
+      },
+      {
+        "title": "Deglaze",
+        "text": "",
+        "details": [
+          "Pour in the chicken broth.",
+          "Scrape up any browned bits to avoid a burn warning."
+        ]
+      },
+      {
+        "title": "Pressure cook",
+        "text": "",
+        "details": [
+          "Add the chicken back in.",
+          "Place the cream cheese cubes on top without stirring.",
+          "Seal the lid and Pressure Cook on High for 8 minutes."
+        ]
+      },
+      {
+        "title": "Release the pressure",
+        "text": "Natural release for 5 minutes, then quick release."
+      },
+      {
+        "title": "Make it creamy",
+        "text": "Stir until the cream cheese melts into a smooth sauce."
+      },
+      {
+        "title": "Add the spinach",
+        "text": "",
+        "details": [
+          "Stir in the spinach.",
+          "It wilts in 1–2 minutes from the heat.",
+          "Add the parmesan, if using, and stir until thickened."
+        ]
+      },
+      {
+        "title": "Taste and adjust",
+        "text": "Add salt, pepper, or chili flakes as needed."
+      }
+    ],
+    "tips": [
+      "Serve over cauliflower rice, with zucchini noodles, or on its own with a side of roasted broccoli.",
+      "Keeps 4 days in the fridge. Reheats well, add a splash of broth if it's thick."
+    ],
+    "guide": true,
+    "card": [
+      {
+        "title": "Season the chicken",
         "text": "Pat the thighs dry. Season both sides with salt, pepper, paprika, onion powder, and garlic."
       },
       {
@@ -5362,12 +6094,7 @@
         "title": "Taste and adjust",
         "text": "Add salt, pepper, or chili flakes as needed."
       }
-    ],
-    "tips": [
-      "Serve over cauliflower rice, with zucchini noodles, or on its own with a side of roasted broccoli.",
-      "Keeps 4 days in the fridge. Reheats well, add a splash of broth if it's thick."
-    ],
-    "guide": false
+    ]
   },
   {
     "slug": "lemon-garlic-olive-oil-dressing",
@@ -5411,7 +6138,13 @@
     "tips": [
       "Keeps 4–5 days."
     ],
-    "guide": false
+    "guide": true,
+    "card": [
+      {
+        "title": "Mix",
+        "text": "Whisk or shake everything in a jar."
+      }
+    ]
   },
   {
     "slug": "smoky-bean-bowl-sauce",
@@ -5459,7 +6192,17 @@
       }
     ],
     "tips": [],
-    "guide": false
+    "guide": true,
+    "card": [
+      {
+        "title": "Warm the spices",
+        "text": "Warm the oil and spices slightly to bloom them."
+      },
+      {
+        "title": "Finish and drizzle",
+        "text": "Stir in the lime juice and salt, then drizzle over the bowl."
+      }
+    ]
   },
   {
     "slug": "honey-lime-vinaigrette",
@@ -5500,7 +6243,13 @@
       }
     ],
     "tips": [],
-    "guide": false
+    "guide": true,
+    "card": [
+      {
+        "title": "Shake",
+        "text": "Shake everything well in a jar."
+      }
+    ]
   },
   {
     "slug": "garlic-lemon-pan-sauce",
@@ -5550,7 +6299,21 @@
       }
     ],
     "tips": [],
-    "guide": false
+    "guide": true,
+    "card": [
+      {
+        "title": "Sauté the garlic",
+        "text": "In the same pan the salmon cooked in, sauté the garlic in the oil for 30 seconds."
+      },
+      {
+        "title": "Add the lemon",
+        "text": "Add the lemon juice and chili flakes, if using."
+      },
+      {
+        "title": "Spoon over",
+        "text": "Spoon the sauce over the salmon."
+      }
+    ]
   },
   {
     "slug": "coconut-ginger-drizzle",
@@ -5588,7 +6351,13 @@
       }
     ],
     "tips": [],
-    "guide": false
+    "guide": true,
+    "card": [
+      {
+        "title": "Warm gently",
+        "text": "Warm everything gently, then drizzle."
+      }
+    ]
   },
   {
     "slug": "seed-crunch-topper",
@@ -5624,7 +6393,13 @@
     "tips": [
       "Store dry for the week."
     ],
-    "guide": false
+    "guide": true,
+    "card": [
+      {
+        "title": "Toast",
+        "text": "Toast the seeds lightly in a dry pan."
+      }
+    ]
   },
   {
     "slug": "keto-turkey-burgers",
@@ -5699,6 +6474,34 @@
     "steps": [
       {
         "title": "Cook the patties",
+        "text": "",
+        "details": [
+          "Air fry the frozen patties at 375°F for 10–12 minutes, flipping halfway.",
+          "Or cook in a greased skillet over medium heat for about 5–6 minutes per side until cooked through."
+        ]
+      },
+      {
+        "title": "Melt the cheese",
+        "text": "Lay a slice of cheese on each patty during the last minute."
+      },
+      {
+        "title": "Fry the egg",
+        "text": "Fry an egg in a separate pan, if using."
+      },
+      {
+        "title": "Make the sauce and wrap",
+        "text": "",
+        "details": [
+          "Mix the mayo, mustard, paprika, and garlic powder.",
+          "Wrap the burgers in crisp romaine leaves with the sauce, sliced avocado, and the fried egg."
+        ]
+      }
+    ],
+    "tips": [],
+    "guide": true,
+    "card": [
+      {
+        "title": "Cook the patties",
         "text": "Air fry the frozen patties at 375°F for 10–12 minutes, flipping halfway. Or cook in a greased skillet over medium heat for about 5–6 minutes per side until cooked through."
       },
       {
@@ -5713,9 +6516,7 @@
         "title": "Make the sauce and wrap",
         "text": "Mix the mayo, mustard, paprika, and garlic powder. Wrap the burgers in crisp romaine leaves with the sauce, sliced avocado, and the fried egg."
       }
-    ],
-    "tips": [],
-    "guide": false
+    ]
   },
   {
     "slug": "cajun-sausage-pepper-skillet",
@@ -5784,7 +6585,25 @@
       }
     ],
     "tips": [],
-    "guide": false
+    "guide": true,
+    "card": [
+      {
+        "title": "Heat the pan",
+        "text": "Heat the oil or butter in a large skillet over medium-high heat."
+      },
+      {
+        "title": "Add the sausage and peppers",
+        "text": "Toss in the sliced sausage and the frozen peppers and onions straight from the bag."
+      },
+      {
+        "title": "Season",
+        "text": "Sprinkle with Slap Ya Mama and garlic powder."
+      },
+      {
+        "title": "Cook",
+        "text": "Cook 8–10 minutes, stirring occasionally, until the liquid cooks off, the veggies are tender, and the sausage gets browned edges."
+      }
+    ]
   },
   {
     "slug": "loaded-tex-mex-taco-bowls",
@@ -5868,6 +6687,30 @@
     "steps": [
       {
         "title": "Brown the meat",
+        "text": "",
+        "details": [
+          "Brown the ground meat in a skillet over medium-high heat, breaking it up as it cooks.",
+          "Drain any excess grease."
+        ]
+      },
+      {
+        "title": "Season",
+        "text": "",
+        "details": [
+          "Stir in the chili powder, cumin, garlic powder, onion powder, and water.",
+          "Simmer 2–3 minutes until thickened."
+        ]
+      },
+      {
+        "title": "Build the bowls",
+        "text": "Divide the shredded lettuce into bowls, pile the hot meat on top, and load up with cheese, sour cream, salsa, and avocado."
+      }
+    ],
+    "tips": [],
+    "guide": true,
+    "card": [
+      {
+        "title": "Brown the meat",
         "text": "Brown the ground meat in a skillet over medium-high heat, breaking it up as it cooks. Drain any excess grease."
       },
       {
@@ -5878,9 +6721,7 @@
         "title": "Build the bowls",
         "text": "Divide the shredded lettuce into bowls, pile the hot meat on top, and load up with cheese, sour cream, salsa, and avocado."
       }
-    ],
-    "tips": [],
-    "guide": false
+    ]
   },
   {
     "slug": "instant-pot-smoky-pulled-pork-bowls",
@@ -5974,6 +6815,38 @@
       },
       {
         "title": "Pressure cook",
+        "text": "",
+        "details": [
+          "Lock the lid and cook on High Pressure for 60 minutes.",
+          "Let the pressure release naturally for 15 minutes, then quick-release the rest."
+        ]
+      },
+      {
+        "title": "Shred",
+        "text": "Shred the meat with two forks right in the pot juices."
+      },
+      {
+        "title": "Make the slaw and serve",
+        "text": "",
+        "details": [
+          "Toss the coleslaw mix with the mayo, vinegar, and salt.",
+          "Serve the pulled pork right over the slaw."
+        ]
+      }
+    ],
+    "tips": [],
+    "guide": true,
+    "card": [
+      {
+        "title": "Season the pork",
+        "text": "Rub the pork chunks with the smoked paprika, garlic powder, onion powder, salt, and pepper."
+      },
+      {
+        "title": "Load the pot",
+        "text": "Pour the broth into the Instant Pot and place the pork inside."
+      },
+      {
+        "title": "Pressure cook",
         "text": "Lock the lid and cook on High Pressure for 60 minutes. Let the pressure release naturally for 15 minutes, then quick-release the rest."
       },
       {
@@ -5984,9 +6857,7 @@
         "title": "Make the slaw and serve",
         "text": "Toss the coleslaw mix with the mayo, vinegar, and salt. Serve the pulled pork right over the slaw."
       }
-    ],
-    "tips": [],
-    "guide": false
+    ]
   },
   {
     "slug": "5-minute-garlic-butter-skillet-shrimp",
@@ -6052,7 +6923,11 @@
       },
       {
         "title": "Cook",
-        "text": "Cook for 2 minutes, flip each shrimp, and cook another 1–2 minutes until pink and opaque. Don't overcook or they get rubbery."
+        "text": "",
+        "details": [
+          "Cook for 2 minutes, flip each shrimp, and cook another 1–2 minutes until pink and opaque.",
+          "Don't overcook or they get rubbery."
+        ]
       },
       {
         "title": "Finish",
@@ -6062,7 +6937,25 @@
     "tips": [
       "Great over steamed broccoli or cauliflower rice."
     ],
-    "guide": false
+    "guide": true,
+    "card": [
+      {
+        "title": "Melt the butter",
+        "text": "Melt the butter in a skillet over medium-high heat."
+      },
+      {
+        "title": "Add the shrimp",
+        "text": "Add the shrimp in a single layer and season with the garlic powder, red pepper flakes, salt, and pepper."
+      },
+      {
+        "title": "Cook",
+        "text": "Cook for 2 minutes, flip each shrimp, and cook another 1–2 minutes until pink and opaque. Don't overcook or they get rubbery."
+      },
+      {
+        "title": "Finish",
+        "text": "Pull off the heat, squeeze the lemon juice over the top, and toss to coat."
+      }
+    ]
   },
   {
     "slug": "the-carnivore-crunch",
@@ -6117,7 +7010,13 @@
     "tips": [
       "If using pork rinds, add them right before eating so they stay crisp."
     ],
-    "guide": false
+    "guide": true,
+    "card": [
+      {
+        "title": "Mix",
+        "text": "Toss everything together in a bowl and portion into snack bags."
+      }
+    ]
   },
   {
     "slug": "dark-chocolate-sea-salt-crunch",
@@ -6170,11 +7069,21 @@
     "steps": [
       {
         "title": "Mix and store",
-        "text": "Mix all the ingredients together in a bowl. Store in an airtight container or snack bags in a cool spot."
+        "text": "",
+        "details": [
+          "Mix all the ingredients together in a bowl.",
+          "Store in an airtight container or snack bags in a cool spot."
+        ]
       }
     ],
     "tips": [],
-    "guide": false
+    "guide": true,
+    "card": [
+      {
+        "title": "Mix and store",
+        "text": "Mix all the ingredients together in a bowl. Store in an airtight container or snack bags in a cool spot."
+      }
+    ]
   },
   {
     "slug": "chili-lime-smokehouse-mix",
@@ -6259,7 +7168,25 @@
       }
     ],
     "tips": [],
-    "guide": false
+    "guide": true,
+    "card": [
+      {
+        "title": "Preheat",
+        "text": "Preheat the oven to 325°F."
+      },
+      {
+        "title": "Coat",
+        "text": "Toss the nuts and seeds with the melted butter or oil and all the spices until evenly coated."
+      },
+      {
+        "title": "Roast",
+        "text": "Spread on a baking sheet and roast for 10–12 minutes, stirring halfway."
+      },
+      {
+        "title": "Cool",
+        "text": "Let cool completely before bagging so it crisps up."
+      }
+    ]
   },
   {
     "slug": "buffalo-chicken-lettuce-wraps",
@@ -6313,7 +7240,21 @@
     "tips": [
       "No amounts yet. Add them after you make it."
     ],
-    "guide": false
+    "guide": true,
+    "card": [
+      {
+        "title": "Shred the chicken",
+        "text": "Pick up a plain store-bought rotisserie chicken and shred the meat."
+      },
+      {
+        "title": "Toss",
+        "text": "Toss the shredded chicken with buffalo sauce and a little ranch or blue cheese."
+      },
+      {
+        "title": "Wrap",
+        "text": "Spoon into lettuce leaves and serve."
+      }
+    ]
   },
   {
     "slug": "crack-chicken",
@@ -6599,7 +7540,25 @@
     "tips": [
       "About 1g net carb per serving."
     ],
-    "guide": false
+    "guide": true,
+    "card": [
+      {
+        "title": "Season",
+        "text": "Pat the thighs dry and season with salt, pepper, oregano, and thyme."
+      },
+      {
+        "title": "Sear",
+        "text": "Sear skin-side down in the olive oil over medium-high heat for 6–7 minutes until crispy."
+      },
+      {
+        "title": "Flip and add the lemon",
+        "text": "Flip and add the garlic, lemon juice, and zest."
+      },
+      {
+        "title": "Finish",
+        "text": "Cook 8–10 minutes more, or finish at 400°F, until the internal temperature reaches 165°F."
+      }
+    ]
   },
   {
     "slug": "cajun-smoked-sausage-veggies",
@@ -6659,7 +7618,11 @@
       },
       {
         "title": "Sauté the veggies",
-        "text": "Melt the butter. Sauté the peppers, zucchini, and onion with the Cajun seasoning 6–8 minutes until tender-crisp."
+        "text": "",
+        "details": [
+          "Melt the butter.",
+          "Sauté the peppers, zucchini, and onion with the Cajun seasoning 6–8 minutes until tender-crisp."
+        ]
       },
       {
         "title": "Finish",
@@ -6669,7 +7632,25 @@
     "tips": [
       "About 6g net carbs per serving."
     ],
-    "guide": false
+    "guide": true,
+    "card": [
+      {
+        "title": "Heat the skillet",
+        "text": "Heat a cast iron skillet over medium-high heat."
+      },
+      {
+        "title": "Brown the sausage",
+        "text": "Brown the sausage slices 3–4 minutes, then set aside."
+      },
+      {
+        "title": "Sauté the veggies",
+        "text": "Melt the butter. Sauté the peppers, zucchini, and onion with the Cajun seasoning 6–8 minutes until tender-crisp."
+      },
+      {
+        "title": "Finish",
+        "text": "Return the sausage to the skillet, toss 2 minutes, and serve."
+      }
+    ]
   },
   {
     "slug": "chicken-fajitas",
@@ -6718,6 +7699,32 @@
     "steps": [
       {
         "title": "Sear the chicken",
+        "text": "",
+        "details": [
+          "Toss the chicken with 1 tbsp of the oil and half the seasoning.",
+          "Sear in a hot skillet 5–6 minutes until cooked through, then remove."
+        ]
+      },
+      {
+        "title": "Cook the veggies",
+        "text": "",
+        "details": [
+          "Add the remaining oil, peppers, onion, and the rest of the seasoning.",
+          "Cook 5–6 minutes."
+        ]
+      },
+      {
+        "title": "Finish",
+        "text": "Return the chicken, squeeze fresh lime over the top, and serve in lettuce wraps or bowls."
+      }
+    ],
+    "tips": [
+      "About 7g net carbs per serving."
+    ],
+    "guide": true,
+    "card": [
+      {
+        "title": "Sear the chicken",
         "text": "Toss the chicken with 1 tbsp of the oil and half the seasoning. Sear in a hot skillet 5–6 minutes until cooked through, then remove."
       },
       {
@@ -6728,11 +7735,7 @@
         "title": "Finish",
         "text": "Return the chicken, squeeze fresh lime over the top, and serve in lettuce wraps or bowls."
       }
-    ],
-    "tips": [
-      "About 7g net carbs per serving."
-    ],
-    "guide": false
+    ]
   },
   {
     "slug": "salmon-with-zucchini",
@@ -6797,13 +7800,35 @@
       },
       {
         "title": "Bake",
-        "text": "Bake 12–15 minutes until the salmon flakes easily and the zucchini is tender. Serve with lemon."
+        "text": "",
+        "details": [
+          "Bake 12–15 minutes until the salmon flakes easily and the zucchini is tender.",
+          "Serve with lemon."
+        ]
       }
     ],
     "tips": [
       "About 4g net carbs per serving."
     ],
-    "guide": false
+    "guide": true,
+    "card": [
+      {
+        "title": "Preheat",
+        "text": "Preheat the oven to 400°F (200°C)."
+      },
+      {
+        "title": "Load the pan",
+        "text": "Place the salmon and zucchini on a lined sheet pan and drizzle with the oil or butter."
+      },
+      {
+        "title": "Season",
+        "text": "Season with the garlic, Italian seasoning, salt, and pepper."
+      },
+      {
+        "title": "Bake",
+        "text": "Bake 12–15 minutes until the salmon flakes easily and the zucchini is tender. Serve with lemon."
+      }
+    ]
   },
   {
     "slug": "bacon-egg-cups",
@@ -6873,7 +7898,29 @@
       }
     ],
     "tips": [],
-    "guide": false
+    "guide": true,
+    "card": [
+      {
+        "title": "Preheat and grease",
+        "text": "Preheat the oven to 400°F (200°C) and grease a 6-cup muffin tin."
+      },
+      {
+        "title": "Line with bacon",
+        "text": "Line each muffin cup with 2 strips of bacon, crisscrossed."
+      },
+      {
+        "title": "Add the onion",
+        "text": "Toss a spoonful of finely diced onion into each cup."
+      },
+      {
+        "title": "Crack the eggs",
+        "text": "Crack 1 raw egg into each bacon cup and season with salt, pepper, and whatever spices you like."
+      },
+      {
+        "title": "Bake",
+        "text": "Bake at 400°F for 15–20 minutes, until the bacon is crispy and the egg whites are set."
+      }
+    ]
   },
   {
     "slug": "instant-pot-sweet-potatoes",
@@ -6931,7 +7978,29 @@
       }
     ],
     "tips": [],
-    "guide": false
+    "guide": true,
+    "card": [
+      {
+        "title": "Prep and pierce",
+        "text": "Scrub the sweet potatoes clean and pierce each one 6–8 times with a fork or knife."
+      },
+      {
+        "title": "Set up the pot",
+        "text": "Place the metal trivet in the bottom of the Instant Pot and add 1 cup of cold water (1½ cups for an 8-quart pot)."
+      },
+      {
+        "title": "Arrange",
+        "text": "Place the whole sweet potatoes on the trivet in a single layer."
+      },
+      {
+        "title": "Pressure cook",
+        "text": "Secure the lid, set the valve to Sealing, and cook on High pressure based on size: 12–15 minutes for small, 15–20 minutes for medium, or 25–30 minutes for large."
+      },
+      {
+        "title": "Release and serve",
+        "text": "Allow a 10-minute natural pressure release, quick-release any remaining pressure, and remove with tongs."
+      }
+    ]
   },
   {
     "slug": "rysun-water-distiller-cleaning-guide",
@@ -6941,7 +8010,7 @@
     "tags": [],
     "notes": "Clean after every 5–10 uses, or sooner if white mineral scale builds up on the bottom.",
     "category": "Home & Non-Food",
-    "guide": false,
+    "guide": true,
     "name": "Rysun Water Distiller Cleaning Guide",
     "time": "15 min + soak",
     "times": [
@@ -6988,6 +8057,57 @@
       },
       {
         "title": "Soak",
+        "text": "",
+        "details": [
+          "Let the solution soak for 30 minutes to 1 hour (or longer for heavy buildup).",
+          "For stubborn scale, briefly heat for 5–10 minutes, then unplug and continue soaking."
+        ]
+      },
+      {
+        "title": "Scrub gently",
+        "text": "",
+        "details": [
+          "Use a soft brush, cloth, or non-abrasive sponge to loosen remaining deposits.",
+          "Avoid steel wool, abrasive cleaners, or bleach."
+        ]
+      },
+      {
+        "title": "Rinse thoroughly",
+        "text": "",
+        "details": [
+          "Drain the solution and rinse the boiling chamber multiple times with clean water until all residue and vinegar odor are gone.",
+          "Wipe electrical plugs dry if damp."
+        ]
+      },
+      {
+        "title": "Clean collection bottle and replace filter",
+        "text": "",
+        "details": [
+          "Wash the 4L bottle with warm water and mild dish soap, rinse, and air-dry.",
+          "Replace the activated carbon filter sachet inside the water outlet nozzle every 2–3 months (or 30–40 cycles)."
+        ]
+      }
+    ],
+    "tips": [
+      "To finish, run one plain-water cycle and discard the first batch.",
+      "When heating the descaling solution, keep the top condenser lid off. Acidic steam can damage the cooling coils and the carbon filter.",
+      "Never submerge the main boiling base in water."
+    ],
+    "card": [
+      {
+        "title": "Unplug and cool",
+        "text": "Disconnect the power cord and let the distiller cool completely before handling or opening."
+      },
+      {
+        "title": "Empty and rinse",
+        "text": "Pour out any remaining water from the stainless steel boiling chamber, rinse with clean water, and wipe the exterior with a damp cloth."
+      },
+      {
+        "title": "Add descaling solution",
+        "text": "Pour in a 50/50 mix of white distilled vinegar and warm or hot water (or food-grade citric acid / distiller cleaning powder in hot water) to cover mineral buildup without exceeding the MAX line."
+      },
+      {
+        "title": "Soak",
         "text": "Let the solution soak for 30 minutes to 1 hour (or longer for heavy buildup). For stubborn scale, briefly heat for 5–10 minutes, then unplug and continue soaking."
       },
       {
@@ -7002,11 +8122,6 @@
         "title": "Clean collection bottle and replace filter",
         "text": "Wash the 4L bottle with warm water and mild dish soap, rinse, and air-dry. Replace the activated carbon filter sachet inside the water outlet nozzle every 2–3 months (or 30–40 cycles)."
       }
-    ],
-    "tips": [
-      "To finish, run one plain-water cycle and discard the first batch.",
-      "When heating the descaling solution, keep the top condenser lid off. Acidic steam can damage the cooling coils and the carbon filter.",
-      "Never submerge the main boiling base in water."
     ]
   }
 ]
