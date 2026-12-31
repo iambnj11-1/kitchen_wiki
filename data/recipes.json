@@ -8469,5 +8469,186 @@
       "The flavor gets better overnight. Keep the sauce in the fridge up to 5 days or freeze up to 3 months.",
       "Reheat gently on the stove, adding a splash of water if needed."
     ]
+  },
+  {
+    "slug": "classic-meatloaf",
+    "photo": "",
+    "name": "Classic Meatloaf",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "1 hr 5 min",
+    "servings": 4,
+    "yield": "4 servings",
+    "times": [
+      {
+        "label": "Prep",
+        "value": "10 min"
+      },
+      {
+        "label": "Bake",
+        "value": "45 min"
+      },
+      {
+        "label": "Rest",
+        "value": "10 min"
+      }
+    ],
+    "tags": [
+      "Kid Friendly"
+    ],
+    "notes": "Simple one-pound meatloaf with a sweet ketchup glaze. Not tested yet, so adjust to your family's taste.",
+    "tagline": "A simple, classic meatloaf with a sweet, tangy ketchup glaze.",
+    "ingredients": [
+      {
+        "group": "Meatloaf",
+        "amount": "1 lb",
+        "name": "ground beef"
+      },
+      {
+        "group": "Meatloaf",
+        "amount": "1",
+        "name": "egg"
+      },
+      {
+        "group": "Meatloaf",
+        "amount": "1/4 cup",
+        "name": "breadcrumbs"
+      },
+      {
+        "group": "Meatloaf",
+        "amount": "1/4 cup",
+        "name": "milk"
+      },
+      {
+        "group": "Meatloaf",
+        "amount": "1/2",
+        "name": "onion, diced"
+      },
+      {
+        "group": "Meatloaf",
+        "amount": "1 tsp",
+        "name": "salt"
+      },
+      {
+        "group": "Meatloaf",
+        "amount": "1/4 tsp",
+        "name": "black pepper"
+      },
+      {
+        "group": "Meatloaf",
+        "amount": "1/2 tsp",
+        "name": "garlic powder"
+      },
+      {
+        "group": "Glaze",
+        "amount": "1/4 cup",
+        "name": "ketchup"
+      },
+      {
+        "group": "Glaze",
+        "amount": "1 tbsp",
+        "name": "brown sugar"
+      },
+      {
+        "group": "Glaze",
+        "amount": "1 1/2 tsp",
+        "name": "yellow mustard"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Heat the oven",
+        "text": "",
+        "details": [
+          "Heat the oven to 350°F.",
+          "Grease a baking dish or line it with foil."
+        ]
+      },
+      {
+        "title": "Make the glaze",
+        "text": "",
+        "details": [
+          "Stir the ketchup, brown sugar and mustard together in a small bowl.",
+          "Set it aside."
+        ]
+      },
+      {
+        "title": "Mix the meatloaf",
+        "text": "",
+        "details": [
+          "In a large bowl, combine the ground beef, egg, breadcrumbs, milk, onion, salt, pepper and garlic powder.",
+          "Mix with your hands just until combined."
+        ],
+        "callout": {
+          "label": "Important",
+          "text": "Don't overmix. Mixing too much makes the meatloaf dense and tough."
+        }
+      },
+      {
+        "title": "Shape and glaze",
+        "text": "",
+        "details": [
+          "Shape the meat into a loaf in the baking dish.",
+          "Spread half of the glaze over the top."
+        ]
+      },
+      {
+        "title": "Bake",
+        "text": "",
+        "details": [
+          "Bake for 35 minutes.",
+          "Spread on the rest of the glaze.",
+          "Bake 10 more minutes, until the center reaches 160°F."
+        ]
+      },
+      {
+        "title": "Rest and slice",
+        "text": "",
+        "details": [
+          "Let the meatloaf rest 10 minutes before slicing.",
+          "Slice and serve."
+        ],
+        "callout": {
+          "label": "Why?",
+          "text": "Resting lets the juices settle back in, so the slices stay moist and hold together."
+        }
+      }
+    ],
+    "guide": true,
+    "card": [
+      {
+        "title": "Heat the oven",
+        "text": "Heat the oven to 350°F and grease a baking dish."
+      },
+      {
+        "title": "Make the glaze",
+        "text": "Stir the ketchup, brown sugar and mustard together."
+      },
+      {
+        "title": "Mix",
+        "text": "Combine the beef, egg, breadcrumbs, milk, onion and seasonings by hand, just until mixed."
+      },
+      {
+        "title": "Shape and glaze",
+        "text": "Shape into a loaf in the dish and spread half the glaze on top."
+      },
+      {
+        "title": "Bake",
+        "text": "Bake 35 minutes, add the rest of the glaze, and bake 10 more until it reads 160°F."
+      },
+      {
+        "title": "Rest",
+        "text": "Rest 10 minutes, then slice."
+      }
+    ],
+    "closing": "Serve warm!",
+    "tips": [
+      "A meat thermometer is the easy way to tell it's done: 160°F in the center.",
+      "Double everything for a bigger family and bake about 15 minutes longer."
+    ],
+    "makeAhead": [
+      "Leftovers keep in the fridge 3 to 4 days and make great sandwiches.",
+      "Reheat slices covered in a 300°F oven, or in the microwave."
+    ]
   }
 ]
