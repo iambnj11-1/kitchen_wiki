@@ -7258,7 +7258,7 @@
   },
   {
     "slug": "crack-chicken",
-    "photo": "",
+    "photo": "/images/crack-chicken-hero.jpg",
     "name": "Instant Pot Crack Chicken",
     "category": "Mains",
     "difficulty": "Easy",
@@ -7340,7 +7340,17 @@
         "callout": {
           "label": "Why?",
           "text": "The liquid on the bottom keeps the pot from giving you a \"Burn\" notice."
-        }
+        },
+        "photos": [
+          {
+            "src": "/images/crack-chicken-photo-1.jpg",
+            "caption": "Chicken breasts laid in the pot"
+          },
+          {
+            "src": "/images/crack-chicken-photo-2.jpg",
+            "caption": "Ranch seasoning sprinkled on top"
+          }
+        ]
       },
       {
         "title": "Pressure cook",
@@ -7354,7 +7364,13 @@
         "callout": {
           "label": "Frozen or thick?",
           "text": "Frozen chicken breasts work without thawing. Cook for 12 minutes instead of 10. Do the same if the breasts are very thick."
-        }
+        },
+        "photos": [
+          {
+            "src": "/images/crack-chicken-photo-3.jpg",
+            "caption": "Lid on, High Pressure for 10 minutes"
+          }
+        ]
       },
       {
         "title": "Release the pressure",
@@ -7394,7 +7410,13 @@
         "callout": {
           "label": "Important",
           "text": "Cut the cream cheese into cubes first. It melts faster and doesn't leave clumps."
-        }
+        },
+        "photos": [
+          {
+            "src": "/images/crack-chicken-photo-4.jpg",
+            "caption": "Stirred until creamy and combined"
+          }
+        ]
       },
       {
         "title": "Add the cheddar and bacon",
@@ -7418,7 +7440,13 @@
         "callout": {
           "label": "Done",
           "text": "Enjoy your Instant Pot crack chicken!"
-        }
+        },
+        "photos": [
+          {
+            "src": "/images/crack-chicken-photo-5.jpg",
+            "caption": "Served hot"
+          }
+        ]
       }
     ],
     "tips": [
