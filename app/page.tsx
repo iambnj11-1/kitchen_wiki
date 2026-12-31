@@ -126,8 +126,13 @@ function RecipeDetail({ recipe, onBack, onNavigate }: { recipe: Recipe; onBack: 
       <div className="min-w-0 flex-1 bg-card">
         <div className="no-print mx-auto max-w-[1280px] px-5 pb-1 pt-5 sm:px-8 md:px-10"><button onClick={onBack} className="flex items-center gap-2 text-sm text-muted-foreground transition hover:text-foreground"><ArrowLeft className="size-4" />Back to all recipes</button></div>
         <div className="recipe-content-container mx-auto max-w-[1280px] px-5 pb-10 sm:px-8 md:px-10">
-          <div className="recipe-banner h-[200px] overflow-hidden rounded-xl bg-muted sm:h-[260px] lg:h-[320px]">
-            <RecipePhoto recipe={recipe} className="size-full object-cover" />
+          <div className="relative">
+            <div className="recipe-banner h-[200px] overflow-hidden rounded-xl bg-muted sm:h-[260px] lg:h-[320px]">
+              <RecipePhoto recipe={recipe} className="size-full object-cover" />
+            </div>
+            <button onClick={() => toggle(recipe.slug)} aria-pressed={has(recipe.slug)} aria-label={has(recipe.slug) ? `Remove ${recipe.name} from favorites` : `Add ${recipe.name} to favorites`} className="no-print absolute right-3 top-3 flex size-11 items-center justify-center rounded-full border border-border bg-card/95 text-primary shadow-sm transition hover:border-primary/50">
+              <Heart className={`size-5 ${has(recipe.slug) ? 'fill-primary' : ''}`} />
+            </button>
           </div>
           <section className="recipe-summary mx-auto mt-7 max-w-3xl text-center">
             <p className="text-[10px] font-bold tracking-[0.2em] text-primary">{categoryLabel(recipe.category)}</p>
