@@ -8123,5 +8123,131 @@
         "text": "Wash the 4L bottle with warm water and mild dish soap, rinse, and air-dry. Replace the activated carbon filter sachet inside the water outlet nozzle every 2–3 months (or 30–40 cycles)."
       }
     ]
+  },
+  {
+    "slug": "keto-cottage-cheese-cheddar-biscuits",
+    "photo": "",
+    "name": "Keto Cottage Cheese Cheddar Biscuits",
+    "category": "Baked Goods & Breads",
+    "difficulty": "Easy",
+    "time": "30 min",
+    "servings": 6,
+    "yield": "6 biscuits",
+    "times": [
+      {
+        "label": "Prep",
+        "value": "10 min"
+      },
+      {
+        "label": "Bake",
+        "value": "15–18 min"
+      }
+    ],
+    "tags": [
+      "Keto",
+      "High-Protein"
+    ],
+    "notes": "Starter version, not tested yet. Adjust and tell me how it turns out.",
+    "tagline": "Soft, cheesy drop biscuits made with almond flour and cottage cheese.",
+    "ingredients": [
+      {
+        "amount": "1 cup",
+        "name": "almond flour"
+      },
+      {
+        "amount": "1/2 cup",
+        "name": "cottage cheese"
+      },
+      {
+        "amount": "1",
+        "name": "egg"
+      },
+      {
+        "amount": "1 cup",
+        "name": "shredded cheddar"
+      },
+      {
+        "amount": "1 tsp",
+        "name": "baking powder"
+      },
+      {
+        "amount": "1/2 tsp",
+        "name": "garlic powder"
+      },
+      {
+        "amount": "1/4 tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "2 tbsp",
+        "name": "butter, melted"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Heat the oven",
+        "text": "",
+        "details": [
+          "Heat the oven to 400°F.",
+          "Line a baking sheet with parchment paper."
+        ]
+      },
+      {
+        "title": "Mix the dough",
+        "text": "",
+        "details": [
+          "In a bowl, stir together the almond flour, baking powder, garlic powder and salt.",
+          "Add the cottage cheese, egg, cheddar and melted butter.",
+          "Stir until it forms a thick, scoopable dough."
+        ],
+        "callout": {
+          "label": "Tip",
+          "text": "Let the dough sit for 5 minutes. Almond flour thickens as it rests."
+        }
+      },
+      {
+        "title": "Scoop",
+        "text": "",
+        "details": [
+          "Scoop 6 mounds onto the baking sheet, spaced a couple of inches apart.",
+          "Pat the tops lightly so they hold together."
+        ]
+      },
+      {
+        "title": "Bake",
+        "text": "",
+        "details": [
+          "Bake 15 to 18 minutes, until golden on top.",
+          "Cool on the pan for 5 minutes before moving them."
+        ]
+      }
+    ],
+    "guide": true,
+    "card": [
+      {
+        "title": "Heat the oven",
+        "text": "Heat the oven to 400°F and line a baking sheet."
+      },
+      {
+        "title": "Mix the dough",
+        "text": "Stir the dry ingredients, then add the cottage cheese, egg, cheddar and butter until thick and scoopable."
+      },
+      {
+        "title": "Scoop",
+        "text": "Drop 6 mounds onto the pan."
+      },
+      {
+        "title": "Bake",
+        "text": "Bake 15–18 minutes until golden. Cool 5 minutes."
+      }
+    ],
+    "closing": "Serve warm!",
+    "tips": [
+      "Small-curd cottage cheese blends in best.",
+      "Add a pinch of cayenne or chopped chives for extra flavor."
+    ],
+    "makeAhead": [
+      "Keep in an airtight container in the fridge for up to 4 days. Reheat in a 350°F oven or toaster oven for a few minutes."
+    ]
   }
 ]
