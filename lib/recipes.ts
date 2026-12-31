@@ -45,5 +45,5 @@ export const recipes: Recipe[] = (generated as unknown as Recipe[]).map(r => ({
   tags: r.tags ?? [],
 }))
 
-export const categories = ['Mains', 'Sides', 'Condiments & Sauces', 'Baked Goods & Breads', 'Desserts', 'Beverages', 'Snacks', 'Techniques & Skills', 'Home & Non-Food']
+export const categories = ['Mains', 'Sides', 'Sauces & Seasonings', 'Baked Goods & Breads', 'Desserts', 'Beverages', 'Snacks', 'Techniques & Skills', 'Home & Non-Food']
 export const tags = ['Keto', 'Instant Pot', 'Air Fryer', 'Oven', 'Stovetop', 'No-Cook', 'Freezer-Friendly', 'Meal Prep', 'High-Protein', 'Kid-Friendly', 'Quick', 'Make-Ahead']
