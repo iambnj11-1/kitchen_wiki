@@ -15,9 +15,9 @@ const quickTags = ['Keto', 'Instant Pot', 'Faves']
 const quickTypes = ['Mains', 'Sides', 'Snacks', 'Beverages']
 // Tags that still exist on recipes (and in the editor) but no longer get a filter pill.
 const hiddenFilterTags = ['Freezer-Friendly', 'Meal Prep', 'High-Protein', 'Kid-Friendly', 'Make-Ahead']
-const dishTypes = ['Mains', 'Sides', 'Snacks', 'Desserts', 'Beverages', 'Baked Goods & Breads', 'Condiments & Sauces']
+const dishTypes = ['Mains', 'Sides', 'Snacks', 'Desserts', 'Beverages', 'Baked Goods & Breads', 'Sauces & Seasonings']
 const tagLabel = (t: string) => (t === 'Quick' ? 'Under 30' : t)
-const categoryLabel = (category: string) => category === 'Baked Goods & Breads' ? 'BREADS' : category === 'Condiments & Sauces' ? 'SAUCES' : category === 'Techniques & Skills' ? 'TECHNIQUES' : category === 'Home & Non-Food' ? 'HOME' : category.toUpperCase()
+const categoryLabel = (category: string) => category === 'Baked Goods & Breads' ? 'BREADS' : category === 'Techniques & Skills' ? 'TECHNIQUES' : category === 'Home & Non-Food' ? 'HOME' : category.toUpperCase()
 
 
 
