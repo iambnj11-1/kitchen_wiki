@@ -8678,5 +8678,204 @@
       "Leftovers keep in the fridge 3 to 4 days and make great sandwiches.",
       "Reheat slices covered in a 300°F oven, or in the microwave."
     ]
+  },
+  {
+    "slug": "loaded-sheet-pan-nachos",
+    "photo": "",
+    "name": "Loaded Sheet Pan Nachos",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "40 min",
+    "servings": 6,
+    "yield": "6 servings",
+    "times": [
+      {
+        "label": "Prep",
+        "value": "15 min"
+      },
+      {
+        "label": "Cook",
+        "value": "10 min"
+      },
+      {
+        "label": "Bake",
+        "value": "12–15 min"
+      }
+    ],
+    "tags": [],
+    "notes": "Layered sheet pan nachos with homemade taco seasoning and fresh pico. Not tested yet, so adjust to taste.",
+    "tagline": "Two layers of crunchy chips, taco beef, refried beans and melty cheese, topped with fresh pico.",
+    "ingredients": [
+      {
+        "group": "Beef and beans",
+        "amount": "1 lb",
+        "name": "ground beef"
+      },
+      {
+        "group": "Beef and beans",
+        "amount": "1/2",
+        "name": "onion, diced"
+      },
+      {
+        "group": "Beef and beans",
+        "amount": "2 cloves",
+        "name": "garlic, minced"
+      },
+      {
+        "group": "Beef and beans",
+        "amount": "1 batch (about 2 tbsp)",
+        "name": "Homemade Taco Seasoning"
+      },
+      {
+        "group": "Beef and beans",
+        "amount": "1 can (15 oz)",
+        "name": "refried beans"
+      },
+      {
+        "group": "Pan",
+        "amount": "1 large bag (about 13 oz)",
+        "name": "thick tortilla chips"
+      },
+      {
+        "group": "Pan",
+        "amount": "3 cups",
+        "name": "shredded cheese, half Monterey Jack and half cheddar, shredded from blocks"
+      },
+      {
+        "group": "Pan",
+        "amount": "",
+        "name": "Pickled jalapeños, patted dry (optional)"
+      },
+      {
+        "group": "To finish",
+        "amount": "1 batch (about 2 cups)",
+        "name": "Pico de Gallo (Fresh Salsa)"
+      },
+      {
+        "group": "To finish",
+        "amount": "",
+        "name": "Sour cream"
+      },
+      {
+        "group": "To finish",
+        "amount": "",
+        "name": "Avocado or guacamole (optional)"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Make the pico",
+        "text": "",
+        "details": [
+          "Make a batch of Pico de Gallo (Fresh Salsa) and let it rest.",
+          "Drain off the extra liquid before using."
+        ]
+      },
+      {
+        "title": "Heat the oven",
+        "text": "",
+        "details": [
+          "Heat the oven to 400°F.",
+          "Line a large sheet pan with parchment or foil."
+        ]
+      },
+      {
+        "title": "Cook the beef",
+        "text": "",
+        "details": [
+          "In a large skillet over medium heat, cook the onion until soft, about 5 minutes.",
+          "Add the ground beef, break it up, and cook until no longer pink.",
+          "Drain off the fat."
+        ],
+        "callout": {
+          "label": "Why?",
+          "text": "Draining the fat keeps the chips from turning greasy and soggy."
+        }
+      },
+      {
+        "title": "Season and add the beans",
+        "text": "",
+        "details": [
+          "Stir in the garlic and cook for 30 seconds.",
+          "Add the taco seasoning and ¼ to ½ cup water, and simmer for 2 minutes.",
+          "Stir in the refried beans until warm and mixed."
+        ]
+      },
+      {
+        "title": "Layer the pan",
+        "text": "",
+        "details": [
+          "Spread half the chips on the pan.",
+          "Top with half the beef and bean mixture, half the cheese and half the jalapeños.",
+          "Repeat with a second layer."
+        ],
+        "callout": {
+          "label": "Important",
+          "text": "Layering means every chip gets cheese and toppings, not just the top ones."
+        }
+      },
+      {
+        "title": "Bake",
+        "text": "",
+        "details": [
+          "Bake 12 to 15 minutes, until the cheese is melted and bubbly.",
+          "For browned edges, broil for 1 minute. Watch it closely."
+        ]
+      },
+      {
+        "title": "Top and serve",
+        "text": "",
+        "details": [
+          "Spoon the pico over the hot nachos.",
+          "Add sour cream and avocado.",
+          "Serve right away."
+        ],
+        "callout": {
+          "label": "Tip",
+          "text": "Cold toppings go on after baking so the pico doesn't turn watery and the chips stay crisp."
+        }
+      }
+    ],
+    "guide": true,
+    "card": [
+      {
+        "title": "Pico",
+        "text": "Make the Pico de Gallo and drain off the liquid."
+      },
+      {
+        "title": "Oven",
+        "text": "Heat the oven to 400°F and line a sheet pan."
+      },
+      {
+        "title": "Beef",
+        "text": "Cook the onion, then the beef. Drain the fat."
+      },
+      {
+        "title": "Season",
+        "text": "Add the garlic, taco seasoning and a little water, then stir in the refried beans."
+      },
+      {
+        "title": "Layer",
+        "text": "Chips, half the beef mix, half the cheese, half the jalapeños. Repeat once."
+      },
+      {
+        "title": "Bake",
+        "text": "Bake 12–15 minutes until bubbly."
+      },
+      {
+        "title": "Top",
+        "text": "Add the pico, sour cream and avocado. Serve right away."
+      }
+    ],
+    "closing": "Dig in!",
+    "tips": [
+      "Shred your own cheese. Bagged cheese has a coating that keeps it from melting smooth.",
+      "Thick restaurant-style chips hold up best.",
+      "For extra crisp chips, bake the first layer of chips with a little cheese for 3 minutes before adding the rest."
+    ],
+    "makeAhead": [
+      "The beef and bean mixture keeps in the fridge up to 4 days. Reheat it before layering.",
+      "Nachos are best eaten right away."
+    ]
   }
 ]
