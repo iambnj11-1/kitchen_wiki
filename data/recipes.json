@@ -8878,5 +8878,186 @@
       "The beef and bean mixture keeps in the fridge up to 4 days. Reheat it before layering.",
       "Nachos are best eaten right away."
     ]
+  },
+  {
+    "slug": "crispy-baked-chicken-wings",
+    "photo": "",
+    "name": "Crispy Baked Chicken Wings",
+    "category": "Mains",
+    "difficulty": "Easy",
+    "time": "1 hr 20 min",
+    "servings": 4,
+    "yield": "4 servings (about 2 lbs)",
+    "times": [
+      {
+        "label": "Prep",
+        "value": "10 min"
+      },
+      {
+        "label": "Low bake",
+        "value": "30 min"
+      },
+      {
+        "label": "Hot bake",
+        "value": "30–40 min"
+      }
+    ],
+    "tags": [],
+    "notes": "Low-then-high oven method for the crispiest skin. Not tested yet, so adjust the seasoning and bake time to your oven.",
+    "tagline": "Oven wings that come out crackly and golden, tossed in garlic butter.",
+    "ingredients": [
+      {
+        "group": "Wings",
+        "amount": "2 lbs",
+        "name": "chicken wings, split into flats and drumettes"
+      },
+      {
+        "group": "Wings",
+        "amount": "1 tbsp",
+        "name": "baking powder (aluminum-free)"
+      },
+      {
+        "group": "Wings",
+        "amount": "1 tsp",
+        "name": "salt"
+      },
+      {
+        "group": "Wings",
+        "amount": "1/2 tsp",
+        "name": "black pepper"
+      },
+      {
+        "group": "Garlic butter sauce",
+        "amount": "4 tbsp",
+        "name": "butter"
+      },
+      {
+        "group": "Garlic butter sauce",
+        "amount": "3 cloves",
+        "name": "garlic, minced"
+      },
+      {
+        "group": "Garlic butter sauce",
+        "amount": "1/2 tsp",
+        "name": "smoked paprika, or 1 tsp Cajun seasoning"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Dry the wings",
+        "text": "",
+        "details": [
+          "Pat the wings very dry with paper towels.",
+          "Dry skin is the secret to crispy skin."
+        ],
+        "callout": {
+          "label": "Tip",
+          "text": "For the best skin, leave the seasoned wings uncovered on a rack in the fridge for an hour or more before baking."
+        }
+      },
+      {
+        "title": "Season",
+        "text": "",
+        "details": [
+          "In a large bowl, toss the wings with the baking powder, salt and pepper until evenly coated."
+        ],
+        "callout": {
+          "label": "Why?",
+          "text": "Baking powder helps the skin brown and crisp. Use aluminum-free, or it can leave a bitter taste."
+        }
+      },
+      {
+        "title": "Set up the pan",
+        "text": "",
+        "details": [
+          "Line a sheet pan with foil.",
+          "Set a wire rack on top and spread the wings on the rack in a single layer.",
+          "Heat the oven to 250°F."
+        ]
+      },
+      {
+        "title": "Bake low",
+        "text": "",
+        "details": [
+          "Bake at 250°F for 30 minutes.",
+          "Don't flip them yet."
+        ],
+        "callout": {
+          "label": "Why?",
+          "text": "The low heat slowly renders the fat out of the skin so it can crisp up later instead of staying rubbery."
+        }
+      },
+      {
+        "title": "Bake hot",
+        "text": "",
+        "details": [
+          "Raise the oven to 425°F.",
+          "Bake 30 to 40 minutes, flipping once halfway.",
+          "They're done when the skin is deep golden and crackly."
+        ]
+      },
+      {
+        "title": "Make the garlic butter",
+        "text": "",
+        "details": [
+          "While the wings finish, melt the butter in a small pan over medium-low heat.",
+          "Add the garlic and cook about 1 minute, until fragrant.",
+          "Stir in the smoked paprika or Cajun seasoning."
+        ]
+      },
+      {
+        "title": "Toss and serve",
+        "text": "",
+        "details": [
+          "Put the hot wings in a large bowl and pour the garlic butter over them.",
+          "Toss to coat and serve right away."
+        ],
+        "callout": {
+          "label": "Important",
+          "text": "Toss in the sauce right when they come out so the skin stays crisp."
+        }
+      }
+    ],
+    "guide": true,
+    "card": [
+      {
+        "title": "Dry",
+        "text": "Pat the wings very dry."
+      },
+      {
+        "title": "Season",
+        "text": "Toss with the baking powder, salt and pepper."
+      },
+      {
+        "title": "Pan",
+        "text": "Spread on a rack over a foil-lined sheet pan. Heat the oven to 250°F."
+      },
+      {
+        "title": "Bake low",
+        "text": "Bake at 250°F for 30 minutes."
+      },
+      {
+        "title": "Bake hot",
+        "text": "Raise to 425°F and bake 30–40 minutes, flipping once, until deep golden."
+      },
+      {
+        "title": "Sauce",
+        "text": "Melt the butter, cook the garlic 1 minute, and stir in the paprika or Cajun seasoning."
+      },
+      {
+        "title": "Toss",
+        "text": "Toss the hot wings in the sauce and serve."
+      }
+    ],
+    "closing": "Serve hot!",
+    "tips": [
+      "Use about 1 tbsp baking powder for every 2 lbs of wings.",
+      "Want buffalo? Melt the butter and stir in 1/2 cup hot sauce instead.",
+      "Dip them in ranch or blue cheese dressing."
+    ],
+    "makeAhead": [
+      "Season the wings and leave them uncovered in the fridge up to a day ahead.",
+      "Reheat leftovers on a rack at 400°F for 10 minutes to re-crisp."
+    ]
   }
 ]
