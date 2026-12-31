@@ -6322,72 +6322,87 @@
     "name": "Crack Chicken",
     "category": "Mains",
     "difficulty": "Easy",
-    "time": "25 min",
-    "servings": 4,
-    "yield": "4 servings",
-    "times": [],
+    "time": "35 min",
+    "servings": 6,
+    "yield": "6 servings",
+    "times": [
+      {
+        "label": "Prep",
+        "value": "5 min"
+      },
+      {
+        "label": "Cook",
+        "value": "10 min + pressure build and release"
+      }
+    ],
     "tags": [
       "Keto",
-      "Stovetop",
-      "Quick",
+      "Instant Pot",
       "High-Protein"
     ],
     "notes": "",
-    "tagline": "Shredded chicken in a creamy ranch, bacon, and cheddar sauce. About 4g net carbs per serving.",
+    "tagline": "Budget-friendly Instant Pot shredded chicken in a creamy ranch, bacon, and cheddar sauce, built from cheap store-brand staples.",
     "ingredients": [
       {
         "amount": "2 lbs",
-        "name": "boneless, skinless chicken breasts"
+        "name": "boneless, skinless chicken breasts (family packs or frozen bags are cheapest; add 2 minutes to the cook time if frozen)"
       },
       {
-        "amount": "¼ cup",
-        "name": "water or broth"
+        "amount": "1 packet (1 oz)",
+        "name": "dry ranch seasoning mix (store brand works great)"
+      },
+      {
+        "amount": "½ cup",
+        "name": "chicken broth, or water with ½ tsp chicken bouillon"
       },
       {
         "amount": "8 oz",
-        "name": "cream cheese, cubed"
-      },
-      {
-        "amount": "1 packet",
-        "name": "ranch seasoning"
-      },
-      {
-        "amount": "6 strips",
-        "name": "cooked bacon, crumbled"
+        "name": "cream cheese, softened and cut into 6–8 cubes (store-brand full-fat)"
       },
       {
         "amount": "1 cup",
-        "name": "shredded cheddar"
+        "name": "shredded cheddar cheese (shred an 8 oz block yourself)"
       },
       {
-        "amount": "¼ cup",
-        "name": "sliced green onions"
+        "amount": "4–5 slices",
+        "name": "bacon, cooked and crumbled (\"ends and pieces\" packs are cheapest)"
+      },
+      {
+        "amount": "",
+        "name": "Optional: sliced green onions, for garnish"
       }
     ],
     "steps": [
       {
-        "title": "Cook the chicken",
-        "text": "Place the chicken in a skillet with the water or broth. Cover and cook 12–15 minutes until it reaches 165°F."
+        "title": "Load the Instant Pot",
+        "text": "Pour the broth (or water and bouillon) into the bottom of the liner so you don't get a Burn notice. Lay the chicken breasts flat in the liquid, then sprinkle the ranch seasoning evenly over the top."
       },
       {
-        "title": "Shred",
-        "text": "Shred the chicken in the pan."
+        "title": "Pressure cook",
+        "text": "Lock the lid, set the valve to Sealing, and cook on High Pressure for 10 minutes. Use 12 minutes if the breasts are very thick or frozen."
+      },
+      {
+        "title": "Release the pressure",
+        "text": "When the timer finishes, let the pressure release naturally for 5 minutes, then carefully flip the valve to Venting to release the rest. The 5-minute rest keeps lean chicken breast tender instead of stringy."
+      },
+      {
+        "title": "Shred the chicken",
+        "text": "Remove the lid. Shred the chicken right in the pot with two forks, or put a hand mixer's beaters in on low speed for about 15 seconds."
       },
       {
         "title": "Make it creamy",
-        "text": "Stir in the cream cheese and ranch seasoning until melted."
+        "text": "Set the Instant Pot to Sauté (Low), or leave it on Keep Warm since the leftover heat is usually enough. Add the cubed cream cheese and stir continuously for 2–3 minutes until it melts into a smooth sauce."
       },
       {
-        "title": "Add the bacon and cheese",
-        "text": "Fold in the bacon and cheddar. Cover for 2 minutes to melt."
-      },
-      {
-        "title": "Serve",
-        "text": "Top with the green onions and serve."
+        "title": "Finish and serve",
+        "text": "Stir in the shredded cheddar and crumbled bacon until the cheddar is melted and everything is well combined. Top with green onions if you like."
       }
     ],
     "tips": [
-      "About 4g net carbs per serving."
+      "Frozen chicken works without thawing: just add 2 minutes to the cook time.",
+      "Shredding your own cheddar from a block is cheaper than pre-shredded and melts smoother, with no anti-caking starch.",
+      "Serve over sautéed shredded green cabbage (cook it in bacon grease or butter), over steamed frozen broccoli or cauliflower, or scooped into romaine or iceberg lettuce boats.",
+      "Keeps 4–5 days in the fridge, which makes it a good make-ahead lunch."
     ],
     "guide": false
   },
