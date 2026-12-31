@@ -6318,7 +6318,7 @@
   {
     "slug": "crack-chicken",
     "photo": "",
-    "name": "Crack Chicken",
+    "name": "Instant Pot Crack Chicken",
     "category": "Mains",
     "difficulty": "Easy",
     "time": "35 min",
@@ -6331,7 +6331,15 @@
       },
       {
         "label": "Cook",
-        "value": "10 min + pressure build and release"
+        "value": "10 min"
+      },
+      {
+        "label": "Release",
+        "value": "5 min"
+      },
+      {
+        "label": "Finish",
+        "value": "5 min"
       }
     ],
     "tags": [
@@ -6339,71 +6347,183 @@
       "Instant Pot",
       "High-Protein"
     ],
-    "notes": "",
-    "tagline": "Budget-friendly Instant Pot shredded chicken in a creamy ranch, bacon, and cheddar sauce, built from cheap store-brand staples.",
+    "notes": "Budget-friendly: store-brand ranch, cream cheese and cheddar work great, and frozen chicken is fine.",
+    "tagline": "Fall-apart Instant Pot chicken in a creamy ranch, bacon, and cheddar sauce.",
     "ingredients": [
       {
+        "group": "Chicken",
         "amount": "2 lbs",
-        "name": "boneless, skinless chicken breasts (family packs or frozen bags are cheapest; add 2 minutes to the cook time if frozen)"
+        "name": "boneless, skinless chicken breasts"
       },
       {
+        "group": "Chicken",
         "amount": "1 packet (1 oz)",
-        "name": "dry ranch seasoning mix (store brand works great)"
+        "name": "dry ranch seasoning mix"
       },
       {
+        "group": "Chicken",
         "amount": "½ cup",
-        "name": "chicken broth, or water with ½ tsp chicken bouillon"
+        "name": "chicken broth (or ½ cup water plus ½ tsp chicken bouillon)"
       },
       {
+        "group": "Creamy sauce",
         "amount": "8 oz",
-        "name": "cream cheese, softened and cut into 6–8 cubes (store-brand full-fat)"
+        "name": "cream cheese, softened and cut into 6–8 cubes"
       },
       {
+        "group": "Creamy sauce",
         "amount": "1 cup",
-        "name": "shredded cheddar cheese (shred an 8 oz block yourself)"
+        "name": "shredded cheddar cheese"
       },
       {
+        "group": "Creamy sauce",
         "amount": "4–5 slices",
-        "name": "bacon, cooked and crumbled (\"ends and pieces\" packs are cheapest)"
+        "name": "bacon, cooked and crumbled"
       },
       {
+        "group": "Garnish",
         "amount": "",
-        "name": "Optional: sliced green onions, for garnish"
+        "name": "Sliced green onions (optional)"
       }
     ],
     "steps": [
       {
         "title": "Load the Instant Pot",
-        "text": "Pour the broth (or water and bouillon) into the bottom of the liner so you don't get a Burn notice. Lay the chicken breasts flat in the liquid, then sprinkle the ranch seasoning evenly over the top."
+        "text": "",
+        "details": [
+          "Pour the broth into the bottom of the Instant Pot liner. If you're using water, stir in the bouillon.",
+          "Lay the chicken breasts flat in the liquid, in a single layer if you can.",
+          "Sprinkle the ranch seasoning evenly over the top of the chicken.",
+          "Don't stir anything."
+        ],
+        "callout": {
+          "label": "Why?",
+          "text": "The liquid on the bottom keeps the pot from giving you a \"Burn\" notice."
+        }
       },
       {
         "title": "Pressure cook",
-        "text": "Lock the lid, set the valve to Sealing, and cook on High Pressure for 10 minutes. Use 12 minutes if the breasts are very thick or frozen."
+        "text": "",
+        "details": [
+          "Lock the lid.",
+          "Set the valve to Sealing.",
+          "Select High Pressure and set the time to 10 minutes.",
+          "The pot takes about 10 minutes to come up to pressure before the countdown starts."
+        ],
+        "callout": {
+          "label": "Frozen or thick?",
+          "text": "Frozen chicken breasts work without thawing. Cook for 12 minutes instead of 10. Do the same if the breasts are very thick."
+        }
       },
       {
         "title": "Release the pressure",
-        "text": "When the timer finishes, let the pressure release naturally for 5 minutes, then carefully flip the valve to Venting to release the rest. The 5-minute rest keeps lean chicken breast tender instead of stringy."
+        "text": "",
+        "details": [
+          "When the timer finishes, leave the valve alone for 5 minutes. This is a natural release.",
+          "After 5 minutes, carefully flip the valve to Venting.",
+          "Wait until the float valve drops before you open the lid."
+        ],
+        "callout": {
+          "label": "Why?",
+          "text": "The 5-minute rest keeps lean chicken breast tender instead of stringy."
+        }
       },
       {
         "title": "Shred the chicken",
-        "text": "Remove the lid. Shred the chicken right in the pot with two forks, or put a hand mixer's beaters in on low speed for about 15 seconds."
+        "text": "",
+        "details": [
+          "Carefully remove the lid, tilting it away from your face.",
+          "Shred the chicken right in the pot with two forks.",
+          "Or put a hand mixer's beaters in the pot and run it on low for about 15 seconds."
+        ],
+        "callout": {
+          "label": "Tip",
+          "text": "The hand mixer shreds the whole batch almost instantly."
+        }
       },
       {
         "title": "Make it creamy",
-        "text": "Set the Instant Pot to Sauté (Low), or leave it on Keep Warm since the leftover heat is usually enough. Add the cubed cream cheese and stir continuously for 2–3 minutes until it melts into a smooth sauce."
+        "text": "",
+        "details": [
+          "Set the Instant Pot to Sauté on Low, or leave it on Keep Warm.",
+          "Add the cubed cream cheese.",
+          "Stir continuously for 2–3 minutes.",
+          "Keep stirring until the cream cheese is completely melted into a smooth sauce."
+        ],
+        "callout": {
+          "label": "Important",
+          "text": "Cut the cream cheese into cubes first. It melts faster and doesn't leave clumps."
+        }
       },
       {
-        "title": "Finish and serve",
-        "text": "Stir in the shredded cheddar and crumbled bacon until the cheddar is melted and everything is well combined. Top with green onions if you like."
+        "title": "Add the cheddar and bacon",
+        "text": "",
+        "details": [
+          "Stir in the shredded cheddar.",
+          "Stir in the crumbled bacon.",
+          "Mix until the cheddar is melted and everything is well combined.",
+          "Top with sliced green onions if you like."
+        ]
+      },
+      {
+        "title": "Serve it",
+        "text": "",
+        "details": [
+          "Spoon it over sautéed shredded green cabbage cooked in bacon grease or butter.",
+          "Or spoon it over steamed frozen broccoli or cauliflower.",
+          "Or scoop it into romaine or iceberg lettuce boats.",
+          "Or eat it straight from a bowl with a spoon."
+        ],
+        "callout": {
+          "label": "Done",
+          "text": "Enjoy your Instant Pot crack chicken!"
+        }
       }
     ],
     "tips": [
-      "Frozen chicken works without thawing: just add 2 minutes to the cook time.",
-      "Shredding your own cheddar from a block is cheaper than pre-shredded and melts smoother, with no anti-caking starch.",
-      "Serve over sautéed shredded green cabbage (cook it in bacon grease or butter), over steamed frozen broccoli or cauliflower, or scooped into romaine or iceberg lettuce boats.",
-      "Keeps 4–5 days in the fridge, which makes it a good make-ahead lunch."
+      "Cube the cream cheese so it melts smoothly.",
+      "Don't skip the liquid on the bottom of the pot.",
+      "Let the pressure release naturally for 5 minutes before venting.",
+      "Store-brand ranch packets, cream cheese and cheddar work just as well as name brands.",
+      "Shredding your own cheddar from a block is cheaper and melts smoother than pre-shredded.",
+      "\"Ends and pieces\" bacon packs are usually the cheapest and work well since you crumble it anyway."
     ],
-    "guide": false
+    "guide": true,
+    "card": [
+      {
+        "title": "Load the Instant Pot",
+        "text": "Pour the broth into the liner. Lay the chicken flat in it and sprinkle the ranch packet over the top."
+      },
+      {
+        "title": "Pressure cook",
+        "text": "Lock the lid, set the valve to Sealing, and cook on High Pressure for 10 minutes (12 if frozen or very thick)."
+      },
+      {
+        "title": "Release the pressure",
+        "text": "Natural release for 5 minutes, then flip the valve to Venting."
+      },
+      {
+        "title": "Shred the chicken",
+        "text": "Shred it right in the pot with two forks, or run a hand mixer on low for about 15 seconds."
+      },
+      {
+        "title": "Make it creamy",
+        "text": "Set to Sauté Low or Keep Warm. Stir in the cubed cream cheese for 2–3 minutes until smooth."
+      },
+      {
+        "title": "Add the cheddar and bacon",
+        "text": "Stir in the cheddar and bacon until melted and combined. Top with green onions."
+      },
+      {
+        "title": "Serve it",
+        "text": "Spoon over sautéed cabbage, steamed broccoli or cauliflower, or into lettuce boats."
+      }
+    ],
+    "closing": "Serve hot!",
+    "makeAhead": [
+      "Leftovers keep in an airtight container in the fridge for 4–5 days, which makes them an easy lunch.",
+      "Reheat in the microwave, adding a splash of water or broth if the sauce is thick."
+    ]
   },
   {
     "slug": "lemon-herb-chicken-thighs",
