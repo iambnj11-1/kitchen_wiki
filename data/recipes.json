@@ -2759,11 +2759,11 @@
       }
     ],
     "guide": true,
-    "yield": "~3 tbsp",
+    "yield": "about 2 tbsp (one packet)",
     "tagline": "A pantry-spice taco blend you can mix in a minute.",
     "ingredients": [
       {
-        "amount": "1 tsp",
+        "amount": "1 tbsp",
         "name": "chili powder"
       },
       {
@@ -2771,8 +2771,8 @@
         "name": "cumin"
       },
       {
-        "amount": "½ tsp",
-        "name": "paprika"
+        "amount": "1 tsp",
+        "name": "smoked paprika"
       },
       {
         "amount": "½ tsp",
@@ -2783,20 +2783,20 @@
         "name": "onion powder"
       },
       {
-        "amount": "¼ tsp",
+        "amount": "½ tsp",
         "name": "oregano"
       },
       {
-        "amount": "¼ tsp",
+        "amount": "½ tsp",
         "name": "salt"
       },
       {
-        "amount": "",
-        "name": "Pinch black pepper"
+        "amount": "¼ tsp",
+        "name": "black pepper"
       },
       {
         "amount": "",
-        "name": "Pinch cayenne (optional)"
+        "name": "Pinch cayenne (optional, for heat)"
       }
     ],
     "steps": [
@@ -2826,8 +2826,9 @@
       }
     ],
     "tips": [
-      "Use about 2 tbsp per 1 lb ground meat, with ¼–½ cup water while cooking.",
-      "Keeps for several months in a sealed pantry container."
+      "Use all of it (about 2 tbsp) per 1 lb ground meat, with ¼–½ cup water while cooking.",
+      "Keeps for several months in a sealed pantry container.",
+      "Double or triple it and keep a jar on hand."
     ]
   },
   {
